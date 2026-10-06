@@ -1,0 +1,1 @@
+<sub>🛡️ SA-CCR Calculator v1.1.0 · Basel CRE52 core + EU CRR layer · CRR text: consolidated version 26-06-2026 · Wiki generated 2026-10-06 from the reference run · Calculation aid, not legal advice.</sub>
