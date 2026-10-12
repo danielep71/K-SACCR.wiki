@@ -1,1 +1,1 @@
-<sub>🛡️ SA-CCR Calculator v1.1.0 · Basel CRE52 core + EU CRR layer · CRR text: consolidated version 26-06-2026 · Wiki generated 2026-10-06 from the reference run · Calculation aid, not legal advice.</sub>
+SA-CCR Benchmark · v1.0.0 under development · Windows Excel 64-bit target. Published Basel checks and illustrative regressions are distinct; CRR numerical certification is not claimed. See [Validation Approach](Validation-Approach.md) and [Open Items and Limitations](Open-Items-and-Limitations.md).

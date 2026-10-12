@@ -1,51 +1,56 @@
-# 🚧 Open Items & Limitations
+# 🚧 Open Items and Limitations
 
-![open verifications: 5](https://img.shields.io/badge/open%20verifications-5-e3a008?style=flat-square) ![not implemented: 8](https://img.shields.io/badge/not%20implemented-8-6e7781?style=flat-square)
+> **Guide, not policy:** [Methodology](../methodology/README.md) owns supported scope; linked GitHub issues own current delivery status.
 
-## 🔎 Verification backlog
+## Snapshot: October 12, 2026
 
-| Priority | Item | Current treatment | To close |
-|:-:|---|---|---|
-| ![high](https://img.shields.io/badge/high-d73a49?style=flat-square) | **CRR Art. 280e supervisory factor for climatic conditions** | 18 % placeholder, flagged red on `Params` | Read the value as text in the EUR-Lex consolidated CRR |
-| ![medium](https://img.shields.io/badge/medium-e3a008?style=flat-square) | Art. 280c rule for **unrated** reference names | user picks the CQS | Confirm wording; optionally automate |
-| ![medium](https://img.shields.io/badge/medium-e3a008?style=flat-square) | Art. 277a wording for the **other-risks hedging set** | one hedging set per primary risk driver | Confirm wording |
-| ![low](https://img.shields.io/badge/low-6e7781?style=flat-square) | Art. 280a text | assumed identical to CRE52.57 | Re-read |
-| ![low](https://img.shields.io/badge/low-6e7781?style=flat-square) | Basel posted-VM wording (CRE52.2) and inflation FAQ | from the review note | Re-read in CRE52 FAQs |
+The reviewed baseline is #166, commit `21978de6e783df697611be09290dc135d8edd065`. This page is a dated guide; issue state can change after publication.
 
-> [!CAUTION]
-> Until the climatic-conditions factor is confirmed, results of netting sets with `CLIMATIC` trades are **indicative only**. Only the mapping (own hedging set) is tested.
+### Current release work
 
-## ⛔ Not implemented
+| Issue | Remaining work |
+| --- | --- |
+| [#165](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/165) | Randomised inputs for the formula tests, by button and in the harness |
+| [#161](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/161) | Align numerical fixture validation with whole-business-day input rules |
+| [#160](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/160) | Require an explicit VB_Name before accepting download-folder modules |
+| [#159](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/159) | Preserve cp1252 text when replacing workbook document modules |
+| [#152](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/152) | Track named Params ranges in the input fingerprint and stale-results dependencies |
+| [#147](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/147) | Complete reporting-currency validation and input-range boundary tests |
+| [#145](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/145) | Detect full-name EBA Q&A prose citations while allowing source-register definitions |
+| [#144](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/144) | Ignore block-commented source-root declarations before selecting the active list |
+| [#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120) | Define and validate digital-option collar sizing and cap before claiming support |
+| [#60](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/60) | Refactor the imported engine to the repository's architecture and house style |
+| [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46) | Certify and package the first usable Excel release |
+| [#45](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/45) | Add reproducible run evidence and bank-result reconciliation |
+| [#42](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/42) | Define safe public UDF domains and consistent error contracts |
+| [#40](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/40) | Specify and test date, FX-notional and option conventions |
+| [#34](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/34) | Integrate the prototype as reviewable VBA source and a reproducible workbook |
 
-| | Area | Reference |
-|:-:|---|---|
-| ✖️ | Simplified SA-CCR and Original Exposure Method | CRR Art. 273a, 281, 282 |
-| ✖️ | Collateral haircuts and eligibility | CRR Art. 276, 223 — enter collateral after haircuts |
-| ✖️ | Several margin agreements in one netting set | CRR Art. 274(4) · CRE52.74 |
-| ✖️ | One margin agreement over several netting sets | CRR Art. 275(3), 278 |
-| ✖️ | Automatic risk-driver identification | Del. Reg. (EU) 2021/931 |
-| ✖️ | Zero EAD for sold options, cap at unpaid premia | CRR Art. 274(5), 274(7) |
-| ✖️ | Decomposition of option combinations | CRR Art. 274(6) |
-| ✖️ | SFTs, CVA, RWA | out of scope |
+### Delivered baselines
 
-## 📐 Engine conventions to keep in mind
+Economic-trade grouping (#38/#156), automatic calibration classification (#41/#154), and the FormulaTest layout (#162–#167) are delivered. The climatic factor is no longer labeled an unconfirmed placeholder. Remaining follow-up issues are not waived by closing these baselines.
 
-| | Convention |
-|:-:|---|
-| 📅 | Year fractions = calendar days / 365; MPOR and floors in business days / 250. The CRR refers to the relevant business-day convention. |
-| 💶 | All amounts converted to the reporting currency with the FX table on `Params`. |
-| 🛡️ | VM and NICA are netting-set totals; + held / − posted. |
-| 🧾 | Excluded trades never stop a run — check `Checks` after each calculation. |
+## Operational and product limits
 
-## 🗺️ Roadmap
+- Windows 64-bit Excel is the supported target; Mac and web Excel are unsupported.
+- CRR numerical validation and independent second-source evidence are not claimed for v1.0.0.
+- User mapping, input completeness, collateral eligibility/haircuts, supplied FX rates, and the applicable legal netting arrangements remain external responsibilities.
+- Multiple/shared margin agreements are unsupported under the declared input contract.
+- Generic option-leg support does not complete digital-option sizing/cap validation.
+- Optional sold-option and sold-protection reductions are not automatically applied.
+- Module synchronization does not migrate workbook layouts. SourceDir identity/encoding and Params fingerprint issues remain open.
+- Invalid or incomplete netting sets have withheld results; do not use an apparently successful partial total.
 
-- [ ] Confirm Art. 280e climatic factor and remove the placeholder flag
-- [ ] CRE99 margin-agreement test series
-- [ ] Multiple margin agreements / shared margin agreement
-- [ ] Simplified SA-CCR and OEM with Art. 273a eligibility test
-- [ ] Collateral haircut module (CRR Art. 223)
+## Later milestones
 
+| Milestone | Planned work |
+| --- | --- |
+| v1.1.0 | Independent comparison (#100), diagnostic codes (#81), optional FX quote/freeze workflow (#157) |
+| v1.2.0 | Simplified SA-CCR (#107) |
+| v1.3.0 | Original Exposure Method (#111) |
+| v1.4.0 | CCP exposures and default-fund treatment (#112) |
+| v1.5.0 | SFT exposures (#113) |
+| v1.6.0 | CVA (#114) |
+| v1.7.0 | RWA (#115) |
 
----
-
-<table width="100%"><tr><td align="left"><a href="Test-Catalogue">◀ Test Catalogue</a></td><td align="center"><a href="Home">🏠 Home</a></td><td align="right"></td></tr></table>
+Milestone assignment is planning, not implementation, release publication, or authorization for a new branch.

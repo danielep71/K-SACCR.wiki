@@ -1,89 +1,41 @@
 # 🚀 Getting Started
 
-![platform: Excel desktop · Windows / Mac](https://img.shields.io/badge/platform-Excel%20desktop%20%C2%B7%20Windows%20%2F%20Mac-217346?style=flat-square) ![macros: required](https://img.shields.io/badge/macros-required-e3a008?style=flat-square) ![references: none](https://img.shields.io/badge/references-none-2ea44f?style=flat-square) ![setup time: ≈ 2 minutes](https://img.shields.io/badge/setup%20time-%E2%89%88%202%20minutes-0969da?style=flat-square)
+> **Guide, not policy:** [Installation](../../INSTALLATION.md) owns setup, supported hosts, import, recovery, and execution.
 
-## 1 · Requirements
+## 1. Use the supported host
 
-| Item | Requirement |
-|---|---|
-| 💻 Excel | Desktop Excel with VBA (Windows or Mac). No add-ins, no library references. |
-| 🔐 Macros | Must be enabled for the workbook. |
-| 🧩 Dependencies | None — no `Scripting.Dictionary`, no `WorksheetFunction`; normal CDF is implemented in VBA. |
+The supported target is Microsoft 365 or Excel 2016 and later on **Windows 64-bit**. Windows 32-bit is best effort and not certified. Mac, Excel for the web, and Excel 2013 or earlier are not supported. Use the default VBA/Excel/Office references specified in Installation.
 
-## 2 · Open the workbook
+## 2. Build from one source commit
 
-1. Download `SACCR_Calculator.xlsm` from the [Releases](../releases) page.
-2. If Excel shows **“Microsoft has blocked macros from running”**: close the file → right-click it → **Properties** → tick **Unblock** → **OK** → reopen.
-3. Click **Enable Content**.
-4. Optional: press <kbd>Alt</kbd>+<kbd>F11</kbd> → **Debug ▸ Compile VBAProject**. It should complete without messages.
+There is no published v1.0.0 workbook to download yet.
 
-> [!TIP]
-> The project is stored as source code only, so Excel compiles it on first open. If your environment strips or blocks it, import the five `.bas` files from `SACCR_VBA_source.zip` (VBA editor → **File ▸ Import File…**). The buttons call macros by name and keep working.
+1. Clone the repository and select `release/1.0.0`.
+2. Run `python tools/check.py`.
+3. Open `src/workbook/SACCR_Template.xlsx` and save a separate development copy as `.xlsm`.
+4. Import the standard modules following Installation. Populate the existing sheet and ThisWorkbook document modules; do not import them as additional classes.
+5. Include the current test modules for a development workbook.
+6. Run **Debug → Compile VBAProject**, then run the applicable suites and record the exact commit and Excel environment.
 
-## 3 · First run
+Follow your organization's macro policy. A successful import or compile is not numerical validation.
 
-| Step | Where | Action |
-|:-:|---|---|
-| ① | `Params` | Set **AsOfDate**, **ReportingCcy** and the default **Regime** (`CRR` or `BCBS`). |
-| ② | `NettingSets` | One row per legally enforceable netting set: margin flags, MPOR drivers, VM, NICA, TH, MTA, optional regime override. |
-| ③ | `Trades` | One row per trade (row 5 onwards). Dropdowns guide asset class, sub-class, instrument, direction and nature. |
-| ④ | any sheet | Click **▶ Run SA-CCR** (macro `RunSACCR`). |
-| ⑤ | `Results` → `Checks` | Read the EAD per netting set, then review excluded trades and warnings. |
-| ⑥ | `TestCatalogue` | Confirm **28 passed, 0 failed** after any change to the engine. |
+## 3. Run a synthetic portfolio
 
-## 4 · Input conventions
+| Step | Action |
+| --- | --- |
+| Params | Set valuation date, reporting currency, regime, parameter values, and supplied numeric FX rates |
+| NettingSets | Enter netting-set identity, margin terms, collateral, and applicable regime |
+| Trades | Enter unique leg IDs; group decompositions with Economic trade ID and designate one MtM leg |
+| Validate | Run `ValidateInputs` and inspect Checks |
+| Calculate | Run `RunSACCR` |
+| Review | Inspect Results status, invalid/withheld populations, parameter class, Checks, and intermediates |
 
-| Field | Convention |
-|---|---|
-| ↕️ **Direction** | Long / Short in the primary risk driver. IR: long = pay fixed. FX: long the first currency of the pair. CR: long = protection **bought**. EQ / CO / OT: long the underlying. Options: long = bought. |
-| 🏷️ **Sub-class** | Blank for IR, FX, OT. CR: `AAA`…`CCC` or `CQS1`…`CQS6`, `IG_INDEX`, `SG_INDEX`. EQ: `SINGLE`, `INDEX`. CO: `ELECTRICITY`, `OIL_GAS`, `METALS`, `AGRICULTURAL`, `OTHER`, `CLIMATIC` (CRR only). |
-| 🎯 **Risk factor** | IR: currency. FX: pair (`EUR/USD`; order normalised, sign adjusted). CR / EQ: reference name. CO: commodity type. OT: primary risk driver. |
-| 💶 **Notional** | Positive; sign from Direction. IR / CR: trade notional. FX: foreign leg (larger converted leg if both are foreign). EQ / CO: price × units. |
-| 📅 **Dates** | Start *S* (IR/CR), End *E* (IR/CR, defines the IR bucket), Maturity *M* (maturity factor), Expiry *T* (options). Year fraction = days / `DaysPerYear`. |
-| 🧷 **Nature** | `Standard`, `Basis` (own hedging set, SF × 0.5) or `Volatility` (own hedging set, SF × 5). |
-| λ **Lambda** | **CRR:** computed for IR and commodity options (input ignored, warning). **BCBS:** taken from the trade. |
-| 🛡️ **Collateral** | VM and NICA per netting set, after haircuts, in reporting currency; **+ held / − posted**. Unmargined sets: put collateral in NICA. |
+Do not accept a portfolio total while ignoring rejected rows or invalid netting sets. After changing inputs, rerun before relying on the outputs.
 
-## 5 · Choosing the regime
+## 4. Update deliberately
 
-```mermaid
-flowchart LR
-    P["Params ▸ Regime<br/>(default)"] --> D{"NettingSets ▸<br/>Regime override?"}
-    D -- blank --> R1["use default"]
-    D -- "CRR / BCBS" --> R2["use override"]
-    R1 --> E["Engine applies<br/>regime rules per netting set"]
-    R2 --> E
-```
+The synchronizer updates VBA, **not worksheet layouts, names, formulas, or validation**. Rebuild from the accepted template when those change, including the economic-leg columns and FormulaTest migration.
 
-Basel and EU fixtures can therefore run **side by side in one pass** — this is how the [Test Catalogue](Test-Catalogue) keeps both sets of expectations.
+The optional `-SourceDir` folder workflow has open identity and encoding defects ([#159](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/159), [#160](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/160)). Preserve a backup and verify selected modules and imported text. Prefer a complete checkout of one commit for reproducible testing.
 
-## 6 · Troubleshooting
-
-<details>
-<summary>🔒 <b>“Project is unviewable” in the VBA editor</b></summary>
-
-Fixed in v1.1.0. The project-protection fields of the VBA project are encrypted with a key derived from the project ID; an early build reused fields from another project. Download the current release.
-</details>
-
-<details>
-<summary>⛔ <b>“Compile error: Sub or Function not defined” on <code>NormalizePair</code></b></summary>
-
-Fixed in v1.1.0. A parameter named `sgn` clashed with the reserved VBA name `Sgn`. All modules are now scanned for reserved identifiers before release.
-</details>
-
-<details>
-<summary>⚠️ <b>A trade is missing from the results</b></summary>
-
-Open `Checks`: every excluded trade is listed with the reason (unknown netting set, missing sub-class, matured trade, option with non-positive price after λ, asset class not available in the regime, …). The run continues with the other trades.
-</details>
-
-<details>
-<summary>🔁 <b>Results differ after changing a parameter</b></summary>
-
-Expected — `TestCatalogue` is calibrated on the default parameters. Restore `IRBucketOffset = TRUE`, `SDFloorBD = 10` and the MPOR floors to get 28/28 again.
-</details>
-
-
----
-
-<table width="100%"><tr><td align="left"><a href="Home">◀ Home</a></td><td align="center"><a href="Home">🏠 Home</a></td><td align="right"><a href="Regulatory-Sources">Regulatory Sources ▶</a></td></tr></table>
+See [Workbook Guide](Workbook-Guide.md) for the current layout and [Test Catalogue](Test-Catalogue.md) for the tests.

@@ -1,80 +1,54 @@
 # 🧪 Test Catalogue
 
-![catalogue: 28 / 28 pass](https://img.shields.io/badge/catalogue-28%20%2F%2028%20pass-2ea44f?style=for-the-badge) ![unit tests: 22 / 22 pass](https://img.shields.io/badge/unit%20tests-22%20%2F%2022%20pass-2ea44f?style=for-the-badge) ![twin check: 0 mismatches](https://img.shields.io/badge/twin%20check-0%20mismatches-2ea44f?style=for-the-badge)
+> **Guide, not policy:** [Tests](../../tests/README.md) owns the test inventory; machine-readable [expected files](../../tests/expected/) retain exact values and provenance.
 
-> [!NOTE]
-> Basel and EU expectations are kept **separate even where they coincide** (Example 5 is tested under both). Each test reads one output cell by netting-set / trade ID and column header, so tests survive layout changes.
+## The 28 catalogue mappings
 
-## 🏷️ Source status
+The table maps the historical catalogue IDs to versioned cases. It contains expectations, not a claim that the current workbook has just been executed. T16 is corrected to the current expected JSON after #39; the older tests README still carries its prototype number.
 
-| Badge | Meaning | Typical tolerance |
-|:-:|---|---|
-| ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | Published Basel figure (CRE99 / BCBS 279), rounded | ±0.5 on thousands |
-| ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | Derived directly from the legal text, reproducible by hand | 1e-9 |
-| ![derived](https://img.shields.io/badge/derived-1b7c83?style=flat-square) | Expected value from the independent Python implementation of the same rules | relative 1e-9 |
-| ![engineering](https://img.shields.io/badge/engineering-e3a008?style=flat-square) | Scenario after a non-authoritative source (rejected Q&A) | relative 1e-9 |
+| Test | Case and regime | Quantity (trade) | Expected | Class |
+| --- | --- | --- | --- | --- |
+| T01 | `cre99-example-1.bcbs` | `adjusted_notional` (EX1-T1) | 78,694,000 USD | published |
+| T02 | `cre99-example-1.bcbs` | `supervisory_delta` (EX1-T3) | -0.2694 | published |
+| T03 | `cre99-example-1.bcbs` | `add_on.interest_rate` | 347,000 USD | published |
+| T04 | `cre99-example-1.bcbs` | `exposure_value` | 569,000 USD | published |
+| T05 | `cre99-example-2.bcbs` | `multiplier` | 0.965 | published |
+| T06 | `cre99-example-2.bcbs` | `exposure_value` | 381,000 USD | published |
+| T07 | `cre99-example-3.bcbs` | `exposure_value` | 5,406,000 USD | published |
+| T08 | `cre99-example-4.bcbs` | `replacement_cost` | 40,000 USD | published |
+| T09 | `cre99-example-4.bcbs` | `aggregate_add_on` | 629,000 USD | published |
+| T10 | `cre99-example-4.bcbs` | `exposure_value` | 936,000 USD | published |
+| T11 | `cre99-example-5.bcbs` | `margin_period_of_risk` | 14 business days | published |
+| T12 | `cre99-example-5.bcbs` | `aggregate_add_on` | 1,401,000 USD | published |
+| T13 | `cre99-example-5.bcbs` | `multiplier` | 0.958 | published |
+| T14 | `cre99-example-5.bcbs` | `exposure_value` | 1,879,000 USD | published |
+| T15 | `cre99-example-5.crr` | `exposure_value` | 1,879,000 USD | illustrative |
+| T16 | `illustrative-posted-vm-cap.bcbs` | `exposure_value` | 40774849.34860364 EUR | illustrative |
+| T17 | `illustrative-posted-vm-cap.crr` | `exposure_value` | 40774849.34860364 EUR | illustrative |
+| T18 | `illustrative-posted-vm-cap.crr` | `cap_applied` | `Y` | illustrative |
+| T19 | `illustrative-swaption-forward-1pct.crr` | `exposure_value` | 760.4939328393385 EUR | illustrative |
+| T20 | `illustrative-negative-ir-forward.crr` | `lambda_shift` (NIR-C) | 0.003 | illustrative |
+| T21 | `illustrative-negative-ir-forward.crr` | `supervisory_delta` (NIR-C) | -0.9941752720429311 | illustrative |
+| T22 | `illustrative-negative-ir-forward.bcbs` | `trade_status` (NIR-C) | `EXCLUDED` | illustrative |
+| T23 | `illustrative-negative-commodity-price.crr` | `lambda_shift` (NCO-1) | 5.5 price | illustrative |
+| T24 | `illustrative-other-risks.crr` | `add_on.other` | 880 EUR | illustrative |
+| T25 | `illustrative-other-risks.crr` | `exposure_value` | 1,232 EUR | illustrative |
+| T26 | `illustrative-other-risks.bcbs` | `trade_status` (OT-1) | `EXCLUDED` | illustrative |
+| T27 | `illustrative-climatic-commodity.crr` | `hedging_set` (CL-1) | `CO\|CLIMATIC\|STD` | illustrative |
+| T28 | `illustrative-credit-quality-step.crr` | `supervisory_factor` (B03) | 0.0042 | illustrative |
 
-## 📋 Tests
+## Units and evidence
 
-| ID | Area | Description | Regime | Source | Reference · metric | Expected | Engine | Result |
-|---|---|---|:-:|:-:|---|--:|--:|:-:|
-| `T01` | Core - IR | Example 1: adjusted notional, 10y swap | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `EX1-T1` · Adjusted notional d | 78,694.00 | 78,693.87 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T02` | Core - IR | Example 1: supervisory delta, swaption | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `EX1-T3` · Supervisory delta | -0.2700 | -0.2694 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T03` | Core - IR | Example 1: IR add-on | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX1` · AddOn IR | 347.00 | 346.76 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T04` | Core - IR | Example 1: EAD | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX1` · EAD | 569.00 | 569.47 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T05` | Core - credit | Example 2: multiplier | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX2` · Multiplier | 0.9650 | 0.9652 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T06` | Core - credit | Example 2: EAD | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX2` · EAD | 381.00 | 381.24 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T07` | Core - commodity | Example 3: EAD | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX3` · EAD | 5,406.00 | 5,404.62 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T08` | Core - aggregation | Example 4: RC | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX4` · RC | 40.00 | 40.00 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T09` | Core - aggregation | Example 4: aggregate add-on (no diversification across classes) | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX4` · AddOn aggregate | 629.00 | 628.89 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T10` | Core - aggregation | Example 4: EAD | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX4` · EAD | 936.00 | 936.45 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T11` | Core - margined | Example 5: MPOR, weekly remargining | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX5` · MPOR (BD) | 14.00 | 14.00 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T12` | Core - margined | Example 5: aggregate add-on | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX5` · AddOn aggregate | 1,401.00 | 1,400.96 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T13` | Core - margined | Example 5: multiplier | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX5` · Multiplier | 0.9580 | 0.9581 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T14` | Core - margined | Example 5: EAD | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![official](https://img.shields.io/badge/official-1f3864?style=flat-square) | `BCBS-EX5` · EAD | 1,879.00 | 1,879.21 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T15` | EU - cap | Example 5 under CRR: Art. 274(3) cap not binding, same EAD | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![derived](https://img.shields.io/badge/derived-1b7c83?style=flat-square) | `CRR-EX5` · EAD | 1,879.00 | 1,879.21 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T16` | EU - cap | Posted VM: Basel cap keeps VM in C -> margined EAD (~377) | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![engineering](https://img.shields.io/badge/engineering-e3a008?style=flat-square) | `BCBS-VMCAP` · EAD | 376,592,788.35 | 376,592,788.35 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T17` | EU - cap | Posted VM: CRR cap excludes VM from NICA -> cap binds (~41) | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![engineering](https://img.shields.io/badge/engineering-e3a008?style=flat-square) | `CRR-VMCAP` · EAD | 40,774,849.35 | 40,774,849.35 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T18` | EU - cap | Posted VM: cap applied flag | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![engineering](https://img.shields.io/badge/engineering-e3a008?style=flat-square) | `CRR-VMCAP` · Cap applied | Y | Y | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T19` | EU - options | Swaption forward 1%: EAD (lambda = 0) | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![derived](https://img.shields.io/badge/derived-1b7c83?style=flat-square) | `CRR-EX1-1PCT` · EAD | 760.49 | 760.49 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T20` | EU - options | Negative forward: RTS lambda = 0.10% - min(P, K) | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | `NIR-C` · Lambda | 0.0030 | 0.0030 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T21` | EU - options | Negative forward: supervisory delta with shift | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![derived](https://img.shields.io/badge/derived-1b7c83?style=flat-square) | `NIR-C` · Supervisory delta | -0.9942 | -0.9942 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T22` | Basel - options | Negative forward without lambda under BCBS is rejected | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | `NIR-B` · Status | EXCLUDED | EXCLUDED | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T23` | EU - options | Negative commodity price: lambda = -(1 + 0.1) x min(P, K) | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | `NCO-1` · Lambda | 5.5000 | 5.5000 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T24` | EU - other risks | Other risks add-on = 8% x (\|6,000\| + \|5,000\|) | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | `CRR-OTHER` · AddOn OT | 880.00 | 880.00 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T25` | EU - other risks | Other risks EAD = 1.4 x 880 | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | `CRR-OTHER` · EAD | 1,232.00 | 1,232.00 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T26` | Basel - other risks | Other-risks trade in a BCBS netting set is rejected | ![BCBS](https://img.shields.io/badge/BCBS-1f3864?style=flat-square) | ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | `OT-X` · Status | EXCLUDED | EXCLUDED | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T27` | EU - mapping | Climatic variable mapped to its own commodity hedging set | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | `CL-1` · Hedging set | CO|CLIMATIC|STD | CO|CLIMATIC|STD | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
-| `T28` | EU - mapping | Credit quality step 2 -> SF 0.42% | ![CRR](https://img.shields.io/badge/CRR-0969da?style=flat-square) | ![hand calc](https://img.shields.io/badge/hand%20calc-2ea44f?style=flat-square) | `B03` · SF (effective) | 0.0042 | 0.0042 | ![PASS](https://img.shields.io/badge/PASS-2ea44f?style=flat-square) |
+Published source amounts use USD thousands; fixture amounts are unscaled USD. Quantity-specific tolerances remain in each expected file. Published delta and multiplier tolerances must not be inferred from the monetary rounding tolerance.
 
-## ▶️ Running the tests
+T01–T14 are published Basel checks. T15–T28 are illustrative. The extra regression suites cover more cases than these 28 catalogue IDs; those counts are not interchangeable.
 
-1. Click **▶ Run SA-CCR**.
-2. Open `TestCatalogue`: the summary line must read **28 passed, 0 failed of 28**.
-3. Open `Tests`: 22 unit tests of the `SACCR_*` functions recalculate automatically.
+## Running and extending tests
 
-## ➕ Adding a test
+Start with TEST_Harness.RunTests as described in [Installation](../../INSTALLATION.md#running-the-harness), then run the applicable complete suites, including TEST_Cases.RunCaseTests, input validation, invariants, aggregation, and state/error tests.
 
-| Column | Fill with |
-|---|---|
-| Reference | Netting-set ID (`Results`) or trade ID (`TradeCalc`) |
-| Metric | Exact column header, e.g. `EAD`, `AddOn OT`, `Supervisory delta`, `Lambda`, `Status` |
-| Expected | Published / hand value — never a value copied from the engine for an *official* test |
-| Tolerance type | `abs`, `rel` or `text` |
+FormulaTest has 22 editable worksheet checks with tolerance in E4. Passing those checks does not replace the engine suites.
 
-## 🧭 Coverage roadmap
+Add stable synthetic inputs and expected records under tests/fixtures and tests/expected, supply regime, units, locator, evidence class, and tolerance, and regenerate the checked VBA cases. Never turn current engine output into a “published” expectation.
 
-- [x] CRE99 portfolios 1–5
-- [x] Art. 274(3) cap with posted VM (CRR vs Basel)
-- [x] λ-shift for IR and commodity options; BCBS rejection without λ
-- [x] Other risks; climatic hedging set; credit quality steps
-- [ ] CRE99 margin-agreement / RC examples (segregated vs non-segregated IM)
-- [ ] One-way CSA
-- [ ] Several margin agreements in one netting set
-- [ ] One margin agreement over several netting sets
-- [ ] Unrated credit reference mapping (Art. 280c)
-
-
----
-
-<table width="100%"><tr><td align="left"><a href="Worked-Examples">◀ Worked Examples</a></td><td align="center"><a href="Home">🏠 Home</a></td><td align="right"><a href="Open-Items-and-Limitations">Open Items & Limitations ▶</a></td></tr></table>
+Known fixture/engine whole-day validation parity is tracked in [#161](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/161). Randomized FormulaTest inputs remain [#165](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/165).
