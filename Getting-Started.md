@@ -1,6 +1,6 @@
 # 🚀 Getting Started
 
-> **Guide, not policy:** [Installation](../../INSTALLATION.md) owns setup, supported hosts, import, recovery, and execution.
+> **Guide, not policy:** Installation (`INSTALLATION.md`) owns setup, supported hosts, import, recovery, and execution.
 
 ## 1. Use the supported host
 
@@ -38,4 +38,4 @@ The synchronizer updates VBA, **not worksheet layouts, names, formulas, or valid
 
 The optional `-SourceDir` folder workflow has open identity and encoding defects ([#159](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/159), [#160](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/160)). Preserve a backup and verify selected modules and imported text. Prefer a complete checkout of one commit for reproducible testing.
 
-See [Workbook Guide](Workbook-Guide.md) for the current layout and [Test Catalogue](Test-Catalogue.md) for the tests.
+See [Workbook Guide](Workbook-Guide) for the current layout and [Test Catalogue](Test-Catalogue) for the tests.

@@ -1,6 +1,6 @@
 # SA-CCR Overview
 
-> **Guide, not policy:** [Methodology](../methodology/README.md) owns the implemented regulatory basis, source versions and rule-to-test traceability.
+> **Guide, not policy:** Methodology (`docs/methodology/README.md`) owns the implemented regulatory basis, source versions and rule-to-test traceability.
 
 ## What SA-CCR is
 
@@ -192,7 +192,7 @@ independent bank-calculation validation.
 Simplified SA-CCR, the Original Exposure Method (OEM), CCP exposure/default-fund treatment, securities financing transactions, CVA, and RWA are outside v1.0.0 and have separate future milestones.
 
 The detailed and authoritative project scope is maintained in
-[Methodology](../methodology/README.md).
+Methodology (`docs/methodology/README.md`).
 
 ## Current delivery and evidence status
 
@@ -211,7 +211,7 @@ Under decision 8, only published CRE99 checks support the v1.0.0 numerical-valid
 - **Regulation (EU) No 575/2013 (CRR), as amended** — Part Three, Title II,
   Chapter 6, Section 3, Articles 274–280f. The exact consolidated version used by
   the calculator is maintained in the project's
-  [regulatory source register](../methodology/README.md#source-register).
+  regulatory source register (`docs/methodology/README.md`).
 - **European Banking Authority — Single Rulebook Q&A**\
   Individual Q&As are used as interpretative evidence where relevant, but are
   not treated as substitutes for the Level 1 legal text or as general numerical
@@ -221,4 +221,4 @@ Under decision 8, only published CRE99 checks support the v1.0.0 numerical-valid
 
 > **Important:** this page is explanatory. For implementation decisions,
 > supported products, parameter versions and rule-to-test traceability, use the
-> project's [Methodology](../methodology/README.md) and its source register.
+> project's Methodology (`docs/methodology/README.md`) and its source register.

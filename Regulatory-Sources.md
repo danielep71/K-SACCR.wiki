@@ -1,6 +1,6 @@
 # 📚 Regulatory Sources
 
-> **Guide, not policy:** [Methodology](../methodology/README.md#source-register) owns exact source versions, locators, and verification records.
+> **Guide, not policy:** Methodology (`docs/methodology/README.md`) owns exact source versions, locators, and verification records.
 
 ## Source roles
 
@@ -21,7 +21,7 @@ The following is a summary of the repository's source register, not a fresh lega
 
 The register records checks on October 9–10, 2026, and identifies their scope. In particular, the RTS mapping articles are not recorded there as fully rechecked. Do not change that status to “verified” merely because a wiki page cites them.
 
-Source copies, addresses, and hashes are in the [source archive](../methodology/sources/README.md). Use that register to locate the relevant official version.
+Source copies, addresses, and hashes are in the source archive (`docs/methodology/sources/README.md`). Use that register to locate the relevant official version.
 
 ## Evidence labels
 
@@ -31,4 +31,4 @@ Source copies, addresses, and hashes are in the [source archive](../methodology/
 
 A rejected Q&A is not regulatory authority. The old wiki's posted-VM scenario and “independent Python” badges must not be used as certification evidence.
 
-See [Regulatory Basis](Regulatory-Basis.md), [Basel vs CRR](Basel-vs-CRR.md), and [Validation Approach](Validation-Approach.md).
+See [Regulatory Basis](Regulatory-Basis), [Basel vs CRR](Basel-vs-CRR), and [Validation Approach](Validation-Approach).

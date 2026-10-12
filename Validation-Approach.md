@@ -1,6 +1,6 @@
 # 🧪 Validation Approach
 
-> **Guide, not policy:** [Tests](../../tests/README.md) and [test-case methodology](../methodology/TEST_CASES.md) define evidence requirements.
+> **Guide, not policy:** Tests (`tests/README.md`) and test-case methodology (`docs/methodology/TEST_CASES.md`) define evidence requirements.
 
 ## Evidence is not a single PASS badge
 
@@ -21,9 +21,9 @@ Run classification is separate: REGULATORY means matching parameter calibration,
 
 ## Reproduce a run
 
-Record the full source SHA, template used, imports, Excel build and bitness, suite names and counts, failures, cleanup/restoration outcome, and skipped scenarios. A partial run or failed cleanup is not a pass. Use [Excel Evidence](../EXCEL_EVIDENCE.md) for the formal contract.
+Record the full source SHA, template used, imports, Excel build and bitness, suite names and counts, failures, cleanup/restoration outcome, and skipped scenarios. A partial run or failed cleanup is not a pass. Use Excel Evidence (`docs/EXCEL_EVIDENCE.md`) for the formal contract.
 
-Historical evidence includes #156's InputValidation 88 cases / 119 checks and #166's owner confirmation of the final FormulaTest template. These are recorded development results, not fresh tests performed for this wiki review or final release certification.
+Historical evidence includes #156's InputValidation 88 cases / 119 checks, #166's owner confirmation of the final FormulaTest template, and #168's InputValidation 97 cases / 129 checks. These are recorded development results, not fresh tests performed for this wiki review or final release certification.
 
 ## Reconcile progressively
 

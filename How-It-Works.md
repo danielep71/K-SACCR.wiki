@@ -1,6 +1,6 @@
 # ⚙️ How It Works
 
-> **Guide, not policy:** [Methodology](../methodology/README.md) owns calculation rules and [Repository Structure](../REPOSITORY_STRUCTURE.md) owns architecture.
+> **Guide, not policy:** Methodology (`docs/methodology/README.md`) owns calculation rules and Repository Structure (`docs/REPOSITORY_STRUCTURE.md`) owns architecture.
 
 ## Calculation flow
 

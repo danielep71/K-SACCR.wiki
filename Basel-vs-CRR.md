@@ -1,6 +1,6 @@
 # ⚖️ Basel vs CRR
 
-> **Guide, not policy:** [Methodology](../methodology/README.md#regime-differences) owns the registered comparison and exact locators.
+> **Guide, not policy:** Methodology (`docs/methodology/README.md`) owns the registered comparison and exact locators.
 
 ## Read this as an implementation map
 
@@ -29,4 +29,4 @@ The registered comparison provides the relevant CRR articles and CRE52 paragraph
 2. A derived calculation is not a published benchmark.
 3. A passing input or formula test is not complete portfolio or regulatory validation.
 
-See [Worked Examples](Worked-Examples.md) for units and evidence classes.
+See [Worked Examples](Worked-Examples) for units and evidence classes.

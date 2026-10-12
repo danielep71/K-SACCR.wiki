@@ -1,16 +1,16 @@
 # SA-CCR Benchmark
 
-- [Home](Home.md)
-- [Getting Started](Getting-Started.md)
-- [SA-CCR Overview](SA-CCR-Overview.md)
-- [Regulatory Sources](Regulatory-Sources.md)
-- [Regulatory Basis](Regulatory-Basis.md)
-- [Basel vs CRR](Basel-vs-CRR.md)
-- [How It Works](How-It-Works.md)
-- [Workbook Guide](Workbook-Guide.md)
-- [Worked Examples](Worked-Examples.md)
-- [Test Catalogue](Test-Catalogue.md)
-- [Validation Approach](Validation-Approach.md)
-- [Open Items and Limitations](Open-Items-and-Limitations.md)
+- [Home](Home)
+- [Getting Started](Getting-Started)
+- [SA-CCR Overview](SA-CCR-Overview)
+- [Regulatory Sources](Regulatory-Sources)
+- [Regulatory Basis](Regulatory-Basis)
+- [Basel vs CRR](Basel-vs-CRR)
+- [How It Works](How-It-Works)
+- [Workbook Guide](Workbook-Guide)
+- [Worked Examples](Worked-Examples)
+- [Test Catalogue](Test-Catalogue)
+- [Validation Approach](Validation-Approach)
+- [Open Items and Limitations](Open-Items-and-Limitations)
 
-> **Guide, not policy:** versioned repository authorities linked from each page govern.
+> **Guide, not policy:** the versioned documents named on each page govern.

@@ -1,6 +1,6 @@
 # 🚧 Open Items and Limitations
 
-> **Guide, not policy:** [Methodology](../methodology/README.md) owns supported scope; linked GitHub issues own current delivery status.
+> **Guide, not policy:** Methodology (`docs/methodology/README.md`) owns supported scope; linked GitHub issues own current delivery status.
 
 ## Snapshot: October 12, 2026
 
@@ -15,7 +15,6 @@ The reviewed baseline is #166, commit `21978de6e783df697611be09290dc135d8edd065`
 | [#160](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/160) | Require an explicit VB_Name before accepting download-folder modules |
 | [#159](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/159) | Preserve cp1252 text when replacing workbook document modules |
 | [#152](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/152) | Track named Params ranges in the input fingerprint and stale-results dependencies |
-| [#147](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/147) | Complete reporting-currency validation and input-range boundary tests |
 | [#145](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/145) | Detect full-name EBA Q&A prose citations while allowing source-register definitions |
 | [#144](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/144) | Ignore block-commented source-root declarations before selecting the active list |
 | [#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120) | Define and validate digital-option collar sizing and cap before claiming support |
@@ -28,7 +27,7 @@ The reviewed baseline is #166, commit `21978de6e783df697611be09290dc135d8edd065`
 
 ### Delivered baselines
 
-Economic-trade grouping (#38/#156), automatic calibration classification (#41/#154), and the FormulaTest layout (#162–#167) are delivered. The climatic factor is no longer labeled an unconfirmed placeholder. Remaining follow-up issues are not waived by closing these baselines.
+Economic-trade grouping (#38/#156), automatic calibration classification (#41/#154), the FormulaTest layout (#162–#167), and reporting-currency format validation with remargining boundary tests (#147/#168, after the reviewed baseline) are delivered. The climatic factor is no longer labeled an unconfirmed placeholder. Remaining follow-up issues are not waived by closing these baselines.
 
 ## Operational and product limits
 

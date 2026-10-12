@@ -1,6 +1,6 @@
 # 🧪 Test Catalogue
 
-> **Guide, not policy:** [Tests](../../tests/README.md) owns the test inventory; machine-readable [expected files](../../tests/expected/) retain exact values and provenance.
+> **Guide, not policy:** Tests (`tests/README.md`) owns the test inventory; machine-readable expected files (`tests/expected`) retain exact values and provenance.
 
 ## The 28 catalogue mappings
 
@@ -45,7 +45,7 @@ T01–T14 are published Basel checks. T15–T28 are illustrative. The extra regr
 
 ## Running and extending tests
 
-Start with TEST_Harness.RunTests as described in [Installation](../../INSTALLATION.md#running-the-harness), then run the applicable complete suites, including TEST_Cases.RunCaseTests, input validation, invariants, aggregation, and state/error tests.
+Start with TEST_Harness.RunTests as described in Installation (`INSTALLATION.md`), then run the applicable complete suites, including TEST_Cases.RunCaseTests, input validation, invariants, aggregation, and state/error tests.
 
 FormulaTest has 22 editable worksheet checks with tolerance in E4. Passing those checks does not replace the engine suites.
 

@@ -1,6 +1,6 @@
 # 📗 Workbook Guide
 
-> **Guide, not policy:** [Installation](../../INSTALLATION.md) owns setup, import, and execution.
+> **Guide, not policy:** Installation (`INSTALLATION.md`) owns setup, import, and execution.
 
 ## Inputs and names
 
@@ -52,4 +52,4 @@ Randomized inputs are planned in [#165](https://github.com/danielep71/VBA-SACCR-
 
 Results reports summary and status above its output table; detailed aggregation and trade results are available on their own sheets. Read Checks and validity as well as the numerical output.
 
-The VBA synchronizer does not migrate worksheet cells, formulas, names, validation, or buttons. Rebuild from the template for layout changes and import compatible modules from the same commit. See [Getting Started](Getting-Started.md) for synchronization limitations.
+The VBA synchronizer does not migrate worksheet cells, formulas, names, validation, or buttons. Rebuild from the template for layout changes and import compatible modules from the same commit. See [Getting Started](Getting-Started) for synchronization limitations.

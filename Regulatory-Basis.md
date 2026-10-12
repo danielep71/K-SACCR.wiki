@@ -1,6 +1,6 @@
 # ⚖️ Regulatory Basis
 
-> **Guide, not policy:** [Methodology](../methodology/README.md) owns source versions, scope decisions, and regime differences.
+> **Guide, not policy:** Methodology (`docs/methodology/README.md`) owns source versions, scope decisions, and regime differences.
 
 The project implements two explicitly identified regimes:
 
@@ -13,7 +13,7 @@ Results and test expectations must identify their regime. Do not relabel a Basel
 
 ## First-release boundary
 
-The declared scope is full SA-CCR for supported portfolios. It does not include the complete prudential capital calculation. Simplified SA-CCR, OEM, CCP exposure/default-fund treatment, SFTs, CVA, and RWA have separate future milestones; see [Open Items and Limitations](Open-Items-and-Limitations.md).
+The declared scope is full SA-CCR for supported portfolios. It does not include the complete prudential capital calculation. Simplified SA-CCR, OEM, CCP exposure/default-fund treatment, SFTs, CVA, and RWA have separate future milestones; see [Open Items and Limitations](Open-Items-and-Limitations).
 
 The support matrix distinguishes supported inputs, user-supplied classifications, and rejected structures. Margining and selected client-clearing MPOR inputs do not imply that the full CCP exposure/default-fund method is implemented.
 
