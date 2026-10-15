@@ -152,13 +152,13 @@ The two frameworks are closely related but must not be assumed to be identical.
 Differences in legal text, parameters, scope, options, collateral treatment or
 interpretation must be recorded explicitly and tested by regime.
 
-**SA-CCR Benchmark treats CRR as the baseline regime and Basel CRE52 as a
+**K-SACCR treats CRR as the baseline regime and Basel CRE52 as a
 separately supported regime.** A result must always identify the regime under
 which it was calculated.
 
-## What SA-CCR Benchmark does
+## What K-SACCR does
 
-**SA-CCR Benchmark** is an independent Excel/VBA calculation and validation
+**K-SACCR** is an independent Excel/VBA calculation and validation
 toolkit. Its purpose is not to price derivatives or source market data. Instead,
 it takes trade- and netting-set-level inputs and reproduces the regulatory
 exposure calculation so that a bank's own SA-CCR results can be independently

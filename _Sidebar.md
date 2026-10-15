@@ -1,4 +1,4 @@
-# SA-CCR Benchmark
+# K-SACCR
 
 - [Home](Home)
 - [Getting Started](Getting-Started)

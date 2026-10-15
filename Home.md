@@ -1,8 +1,8 @@
-# 🛡️ SA-CCR Benchmark Wiki
+# 🛡️ K-SACCR Wiki
 
 > **Guide, not policy:** README (`README.md`) defines the project purpose; Methodology (`docs/methodology/README.md`) defines the supported scope and validation boundary.
 
-SA-CCR Benchmark is an Excel/VBA toolkit for calculating derivative counterparty exposure and examining how that exposure was built.
+K-SACCR is an Excel/VBA toolkit for calculating derivative counterparty exposure and examining how that exposure was built.
 
 **Status as of October 15, 2026:** v1.0.0 is under development. The prototype's internal v1.1.0 label was not a published release. The latest integration into `main` is commit `3982f8d5f5dcab91e78d5688a5a6a510a51f5593` (#235); see [Open Items and Limitations](Open-Items-and-Limitations) for the remaining release work.
 
