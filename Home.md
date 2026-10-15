@@ -4,7 +4,7 @@
 
 SA-CCR Benchmark is an Excel/VBA toolkit for calculating derivative counterparty exposure and examining how that exposure was built.
 
-**Status as of October 15, 2026:** v1.0.0 is under development. The prototype's internal v1.1.0 label was not a published release. The latest integration into `main` is commit `275dff66f62e8a9887b21dd32547735b8dda1309` (#219); see [Open Items and Limitations](Open-Items-and-Limitations) for the remaining release work.
+**Status as of October 15, 2026:** v1.0.0 is under development. The prototype's internal v1.1.0 label was not a published release. The latest integration into `main` is commit `3982f8d5f5dcab91e78d5688a5a6a510a51f5593` (#235); see [Open Items and Limitations](Open-Items-and-Limitations) for the remaining release work.
 
 ## 🧭 Start here
 

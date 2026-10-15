@@ -18,6 +18,17 @@ defaults before final settlement while the transaction has positive economic
 value to the institution. For derivatives this exposure can change materially
 over time, even when the current mark-to-market is small or negative.
 
+## The calculation at a glance
+
+The reference card collects the SA-CCR formulas and supervisory parameters, as
+the toolkit implements them, on one page: netting-set exposure, trade-level
+inputs, asset-class parameters, aggregation and the points where CRR and Basel
+differ. Select it to open the full-size version.
+
+[![SA-CCR EAD calculation reference](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_EAD_reference.svg)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_EAD_reference.svg)
+
+The card is a documentation aid; the methodology remains authoritative.
+
 ## Regulatory scope
 
 Under the Basel Framework, SA-CCR applies to:
