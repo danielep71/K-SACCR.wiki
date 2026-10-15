@@ -2,32 +2,29 @@
 
 > **Guide, not policy:** Methodology (`docs/methodology/README.md`) owns supported scope; linked GitHub issues own current delivery status.
 
-## Snapshot: October 12, 2026
+## Snapshot: October 15, 2026
 
-The reviewed baseline is #166, commit `21978de6e783df697611be09290dc135d8edd065`. This page is a dated guide; issue state can change after publication.
+`release/1.0.0` is at commit `75aa5d9ee159d45100baf529d5b46d3b130f4ad3` (#226); the last integration into `main` is `275dff66f62e8a9887b21dd32547735b8dda1309` (#219). This page is a dated guide; issue state can change after publication.
 
 ### Current release work
 
 | Issue | Remaining work |
 | --- | --- |
-| [#165](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/165) | Randomised inputs for the formula tests, by button and in the harness |
-| [#161](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/161) | Align numerical fixture validation with whole-business-day input rules |
-| [#160](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/160) | Require an explicit VB_Name before accepting download-folder modules |
-| [#159](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/159) | Preserve cp1252 text when replacing workbook document modules |
-| [#152](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/152) | Track named Params ranges in the input fingerprint and stale-results dependencies |
-| [#145](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/145) | Detect full-name EBA Q&A prose citations while allowing source-register definitions |
-| [#144](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/144) | Ignore block-commented source-root declarations before selecting the active list |
-| [#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120) | Define and validate digital-option collar sizing and cap before claiming support |
-| [#60](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/60) | Refactor the imported engine to the repository's architecture and house style |
+| [#228](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/228) | Separate the original scope decision from the revised milestone schedule in the methodology |
+| [#227](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/227) | Correct regime-specific collateral, MPOR and OT guidance in the EAD reference card |
+| [#204](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/204) | Invalidate prior results when pre-run recalculation raises an error |
+| [#198](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/198) | Document the per-regime TOTAL rows and their coverage in the methodology (totals delivered in #200) |
+| [#196](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/196) | Add the Accounting-format regression case (`.Value2` reads delivered in #199) |
+| [#60](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/60) | Split `ProcessTrades` into per-step procedures (#223, awaiting Excel verification); full engine/Excel separation deferred to #220 (v1.3.0) |
 | [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46) | Certify and package the first usable Excel release |
 | [#45](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/45) | Add reproducible run evidence and bank-result reconciliation |
-| [#42](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/42) | Define safe public UDF domains and consistent error contracts |
-| [#40](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/40) | Specify and test date, FX-notional and option conventions |
 | [#34](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/34) | Integrate the prototype as reviewable VBA source and a reproducible workbook |
 
-### Delivered baselines
+Randomised FormulaTest inputs (#165) moved to v1.3.0.
 
-Economic-trade grouping (#38/#156), automatic calibration classification (#41/#154), the FormulaTest layout (#162–#167), and reporting-currency format validation with remargining boundary tests (#147/#168, after the reviewed baseline) are delivered. The climatic factor is no longer labeled an unconfirmed placeholder. Remaining follow-up issues are not waived by closing these baselines.
+### Delivered since the October 12 snapshot
+
+Collateral, margined EAD cap and MPOR by regime (#39); safe UDF domains and error contracts (#42); Params named ranges in the input fingerprint (#152); input fingerprint covering value types, error codes, headers and the date system (#197); date, FX-notional and option conventions, including the IR/credit option start date and the FX option market quote order (#40); CRR IR bucket boundary at exactly one year (#191); Excel errors in optional text inputs rejected (#194); stale formula inputs under manual calculation (#195); one TOTAL row per regime over VALID netting sets only (#200); fixture business-day alignment (#161); synchronizer and source-check fixes (#144, #145, #159, #160, #188); narrowed run-info error handling and an advisory VBA call checker (#221, #222, both for #60); a one-page EAD reference card (#224, corrections tracked in #227). Remaining follow-up issues are not waived by closing these baselines.
 
 ## Operational and product limits
 
@@ -35,21 +32,24 @@ Economic-trade grouping (#38/#156), automatic calibration classification (#41/#1
 - CRR numerical validation and independent second-source evidence are not claimed for v1.0.0.
 - User mapping, input completeness, collateral eligibility/haircuts, supplied FX rates, and the applicable legal netting arrangements remain external responsibilities.
 - Multiple/shared margin agreements are unsupported under the declared input contract.
-- Generic option-leg support does not complete digital-option sizing/cap validation.
+- Digital options are not supported (#120, v1.4.0): option legs of one economic trade are calculated as an ordinary option combination, without the CRR payoff-sized collar or the BCBS effective-notional cap.
 - Optional sold-option and sold-protection reductions are not automatically applied.
-- Module synchronization does not migrate workbook layouts. SourceDir identity/encoding and Params fingerprint issues remain open.
-- Invalid or incomplete netting sets have withheld results; do not use an apparently successful partial total.
+- Module synchronization does not migrate workbook layouts.
+- Invalid or incomplete netting sets have withheld results. Results report `TOTAL CRR` and `TOTAL BCBS` over VALID netting sets only, never a cross-regime total.
 
 ## Later milestones
 
 | Milestone | Planned work |
 | --- | --- |
-| v1.1.0 | Independent comparison (#100), diagnostic codes (#81), optional FX quote/freeze workflow (#157) |
-| v1.2.0 | Simplified SA-CCR (#107) |
-| v1.3.0 | Original Exposure Method (#111) |
-| v1.4.0 | CCP exposures and default-fund treatment (#112) |
-| v1.5.0 | SFT exposures (#113) |
-| v1.6.0 | CVA (#114) |
-| v1.7.0 | RWA (#115) |
+| v1.1.0 | CSV import and staging for Trades and NettingSets (#206–#212) |
+| v1.2.0 | Excel Ribbon interface (#213–#218) |
+| v1.3.0 | Diagnostics and independent validation: engine separated from Excel I/O (#220), stable Checks codes (#81), independent cross-check (#100), randomised FormulaTest inputs (#165) |
+| v1.4.0 | Advanced products and FX provenance: digital options (#120), FX quote import (#157) |
+| v1.5.0 | Simplified SA-CCR (#107) |
+| v1.6.0 | Original Exposure Method (#111) |
+| v1.7.0 | CCP exposures and default funds (#112) |
+| v1.8.0 | SFT exposures (#113) |
+| v1.9.0 | Regulatory CVA risk (#114) |
+| v1.10.0 | RWA and capital (#115) |
 
 Milestone assignment is planning, not implementation, release publication, or authorization for a new branch.
