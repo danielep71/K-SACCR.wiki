@@ -1,0 +1,170 @@
+# 🛠️ Troubleshooting
+
+<p align="center">
+
+![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
+![Host](https://img.shields.io/badge/Host-Windows_Excel_64--bit-217346?style=flat-square)
+![Checks](https://img.shields.io/badge/Checks-ERROR_%C2%B7_WARNING_%C2%B7_INFO-d73a49?style=flat-square)
+
+</p>
+
+> 📌 **Guide, not policy.** [INSTALLATION.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md) (its troubleshooting table) and [tools/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tools/README.md#local-vba-synchronization) govern; where this page differs, the repository wins.
+
+Symptoms, what they mean and what to do, grouped by where you meet them.
+Message texts are quoted as the code at main `0a6138c` writes them; `…`
+stands for the variable part. Suspected security problems go through
+[SECURITY.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/SECURITY.md),
+not issues.
+
+---
+
+## 🔐 Macros and build
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| Buttons do nothing, or "macros have been disabled" | Macros not enabled for the file | Open the `.xlsm` and click **Enable Content**, within your organisation's macro policy |
+| "Microsoft has blocked macros from running because the source of this file is untrusted" | The file carries the downloaded-from-internet mark | Close it, right-click → **Properties** → tick **Unblock**, reopen (the README sheet's step 1) |
+| Buttons say the macro cannot be found | `M_Main` not imported, or the workbook saved as `.xlsx` | Save as `.xlsm`; import `M_Main` (and the other production modules) |
+| Compile error or missing procedure | Components from different commits, or an extra reference | Re-import everything from one commit; keep only the four default references |
+| "Ambiguous name detected" | A duplicate or older copy of a module (for example `ThisWorkbook1`, or an old `M_Engine`) | Remove the duplicate; never import a `.cls` document module — paste its code |
+| A production workbook holds `TEST_` modules | A production synchronization never removes modules | Build it again from the template |
+| Garbled accented characters after import | Module copied from a browser or re-saved in another encoding | Import the file from a Git clone |
+
+---
+
+## 🔌 Sync launcher messages
+
+| Message | Meaning | What to do |
+| --- | --- | --- |
+| `No workbook given. Drag the .xlsm workbook onto this file, or run: Sync-SACCR-VBA.cmd <path to workbook>` | The launcher was started without a workbook (for example by double-click). It has no default workbook and exits with code 1 | Drag the closed `.xlsm` onto `tools/Sync-SACCR-VBA.cmd`, or pass its full path |
+| `ERROR: Workbook not found:` | The path does not exist | Check the path; quote it if it has spaces |
+| `WorkbookPath must point to an .xlsm file.` | An `.xlsx` or other file was given | Save the template as **Excel Macro-Enabled Workbook** first |
+| `Cannot access the VBA project. Enable Excel Trust Center > Macro Settings > 'Trust access to the VBA project object model' and ensure the VBA project is not password-locked.` | The setting is off, or the project is locked | Turn the setting on (File → Options → Trust Center → Trust Center Settings → Macro Settings), or import by hand instead; turn it off again afterwards if you enabled it only for the build |
+| `Workbook opened read-only. Close any other Excel instance using it.` | The workbook is open elsewhere | Close it in every Excel window and retry |
+| `Cancelled: the workbook was not changed.` (exit code 2) | An answer other than P/D, or N to an import confirmation | Run again and answer **P** or **D** |
+| `Nothing else to import: the workbook was not changed.` | You answered N to the sheet modules with nothing else to import | Answer Y, or run a full synchronization |
+| `Retired repository component '…' found. Rebuild from the current template and source; no VBA changes have been made.` | The workbook holds a module from an old layout (`M_Config`, `M_Engine`, `M_Util`, `M_Formulas`, …) | Build a new workbook from the current template |
+| `Component not listed in tools\vba-projects.json: …` | A `.bas`/`.cls` in `src/` or `tests/modules/` that the manifest does not list | Use a clean checkout of one commit |
+| `FAILED: SACCR VBA synchronization returned exit code N.` | Any failure above; the `*.pre-vba-sync.*` backup is kept | Read the message printed before it |
+
+---
+
+## 🛑 Run stops
+
+A run that cannot load its inputs reports `SA-CCR run stopped - see the
+Checks sheet.` (`RESULT=STOPPED` in silent mode) and brings Checks forward.
+Errors raised by the macros appear as `Unexpected error <number>: …`.
+
+| Message | Cause | What to do |
+| --- | --- | --- |
+| `Workbook name '…_Header' is missing or no longer refers to the first header cell, in column C, of … - rebuild the workbook from the template.` (`ERR_OUTPUT_LAYOUT` for an output table, a Checks line for an input table) | The workbook was built from a template older than the `*_Header` names (#253), or a name was deleted or moved out of column C | **Rebuild the workbook from the current template** and copy your inputs in; syncing VBA does not add names |
+| `Workbook name '…' is missing or no longer refers to a cell (#REF!); every parameter is read through its name.` | A Params name was deleted | Rebuild from the template, or restore the name |
+| `Header must be '…' (found …) - a column was inserted, deleted or moved, or the header renamed.` | Columns of NettingSets or Trades changed | Undo the column change; the engine reads by column number |
+| `Excel did not finish recalculating the inputs, so the operation was not started and the previous results are no longer reported as current.` (`ERR_RECALC_PENDING`) | The pre-run recalculation was interrupted (for example with **Esc**) or did not finish | Let Excel finish (F9 in manual calculation), then **Run SA-CCR** again |
+| `The workbook uses the 1904 date system, which is not supported. Clear 'Use 1904 date system' in File > Options > Advanced and check the dates.` | The workbook (often one that came from a Mac) uses the 1904 system | Clear the option **and check every date**, as the message says: the same serial number means a different date in the two systems (about four years apart) |
+| `Rate of the reporting currency must be 1 (found …): rates are units of the reporting currency per unit (#41).` | The FX table gives the reporting currency a rate other than 1 | Set it to 1; rates are units of reporting currency per unit |
+| `Reporting date missing or not a date (enter a date, or text in the form yyyy-mm-dd; found …)` | `AsOfDate` blank or locale-dependent text | Enter a real date or `yyyy-mm-dd` |
+| `Reporting currency must be three letters A to Z, e.g. EUR (found …)` / `Reporting currency missing.` | `ReportingCcy` invalid | Enter a three-letter code |
+| `… must be from … to … (found …).` | A Params value outside its range | Correct it (see [Inputs](Inputs)) |
+| `Parameter listed twice with different values (rows … and …).` | A code appears twice on Params | Delete one row |
+| `… row below a blank row - not read; remove the blank row.` | A blank row inside `SF_Table` or `FX_Table` | Remove the blank row |
+| `The IR bucket correlations … do not form a valid correlation matrix …` | Inconsistent `IRCorrBucket*` values | Restore 0.7 / 0.7 / 0.3 or a valid set |
+| `No netting sets defined.` / `No valid netting sets.` / `No trades found.` | Empty or fully invalid inputs | Enter inputs |
+| `An SA-CCR operation is already running.` | A button pressed during a run | Wait for the first operation |
+| `The Checks sheet could not be written (…); results withdrawn …` (`ERR_CHECKS_WRITE`) | Checks protected or damaged | Unprotect or repair Checks and run again |
+| `Excel settings could not be restored: …` | Calculation mode, events or screen updating could not be put back | Check them under Formulas → Calculation Options; restart Excel if needed |
+
+---
+
+## 🚩 Common Checks messages
+
+### Rejected trades (`ERROR`, `Trade excluded: …`)
+
+A trade is listed once with all its reasons. Its netting set becomes
+`INCOMPLETE` and its EAD is **withheld** — fix the trade rather than reading
+an EAD from the rest.
+
+| Reason in the message | What to do |
+| --- | --- |
+| `trade has matured (maturity <= reporting date)` | Remove the trade or correct M / the reporting date |
+| `MtM missing (enter 0 if the trade has no value)` | Enter the MtM, 0 if none |
+| `unknown netting set '…'` | Add the netting set or correct the ID |
+| `duplicate Trade ID (first used on row …)` | Give each leg a unique ID |
+| `… is not a date (found …)` | Enter a date or `yyyy-mm-dd`, not locale text |
+| `no FX rate for notional currency '…'` / `no FX rate for currency '…' of the pair …` | Add the currency to the FX table |
+| `notional currency '…' is not a currency of the pair …` | Enter the notional of one leg, in that leg's currency |
+| `FX option must be entered in market quote order as …` | Enter e.g. `USD/JPY`, not `JPY/USD`, with price and strike in that quote |
+| `an interest-rate or credit option needs the start date S of its underlying …` | Enter the swaption's exercise date (earliest if Bermudan) or the cap/floor's first period start |
+| `option expiry is after the maturity date …` / `option has expired` | Correct T or M |
+| `price and strike must be > 0 after lambda shift (BCBS: enter lambda per CRE52.40 FAQ)` | Under BCBS, enter a Lambda shift on the trade |
+| `asset class OT (other risks) exists only under CRR …` | Map the trade to its primary risk driver's class under BCBS, or use CRR |
+| `no supervisory factor for '…' (check sub-class)` | Use a sub-class that exists in the factor table for the regime |
+| `interest-rate risk factor must be a 3-letter currency code such as EUR, or EUR-INFL for inflation` | Correct the risk factor |
+| `exactly one leg must be the MtM leg (MtM leg = Y), found …` / `… must be 0 (found …)` / `its legs are in different netting sets (…)` | Fix the economic trade: one Y leg carrying the MtM, the others N with MtM 0, all in one netting set |
+| `Row has trade data but no Trade ID - trade rejected.` | Give the row an ID, or clear it completely |
+
+### Withheld netting sets (`ERROR`, `EAD withheld: …`)
+
+| Message | Status on Results | What to do |
+| --- | --- | --- |
+| `EAD withheld: N trade(s) rejected - see the Trades messages.` | `INCOMPLETE: N of M trade(s) rejected` | Fix the rejected trades listed above it |
+| `EAD withheld: N invalid netting-set field(s).` | `INVALID: N input error(s)` | Fix the NettingSets fields reported for that ID (Y/N flags, negative TH or MTA, regime, MIXED/SHARED, VM on an unmargined set, …) |
+| `Reference '…' … on another trade of the netting set - netting set INVALID, EAD withheld.` | `INVALID` | Give the entity or commodity one sub-class |
+| `IRBucketOffset is FALSE, but the CRR allows only the formula with offsets across maturity buckets (Art. 280a(3)) - netting set INVALID, EAD withheld.` | `INVALID` | Set `IRBucketOffset` to TRUE, or use BCBS |
+| `Netting set ID listed twice - row ignored and EAD withheld.` | `INVALID` | Make the IDs unique |
+| `VM received on an unmargined netting set …` / `VM posted on an unmargined CRR netting set …` | `INVALID` | Set Margined = Y (see [Inputs](Inputs)) |
+
+### Warnings
+
+| Message | Meaning |
+| --- | --- |
+| `What-if: … is … (regulatory …).` / `What-if: factor row … differs from the regulatory set …` / `What-if: alpha override … (regulatory 1.4).` | A parameter, factor row or alpha differs from `CRE52-CRR-2026-10-09`; the run is `WHAT-IF`. Intended for sensitivity runs; restore the template values for a `REGULATORY` run |
+| `Parameter missing - default … used.` | A blank parameter took its regulatory default |
+| `Regime missing - CRR assumed.` | Params `Regime` blank |
+| `MPOR override … BD is below the regulatory floor - … BD applied.` | The override is ignored |
+| `Remargin frequency … BD is below 1 - daily remargining (1 BD) used.` | 0 read as daily |
+| `Netting set has … trades, more than 5000: …` | Set the large/illiquid flag if the previous quarter also exceeded 5,000 |
+| `lambda input ignored under CRR - RTS lambda applied` | Under CRR the lambda is computed |
+| `FX rate missing or not positive - currency ignored.` | That currency cannot be used |
+
+---
+
+## ⏳ OUT OF DATE results
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| Results C5 red: `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.` | An input, header or the date system changed after the run (formatting does not count) | Press **Run SA-CCR** |
+| C5 still shows the old status after an edit | Calculation set to manual | Press **F9** |
+| `No results: press Run SA-CCR.` right after **Validate inputs** | Validation clears outputs and never keeps a fingerprint | Run SA-CCR |
+| `Status unavailable: Workbook name '…' is missing …` | A Params name is broken | Rebuild from the template |
+| Reconciliation C5 `OUT OF DATE - bank figures or inputs changed …` | A bank figure, setting or input changed | Run SA-CCR again |
+
+---
+
+## 🚫 Export refused
+
+`Evidence not exported: <reason>.` — every reason ends with what to do:
+
+| Reason | What to do |
+| --- | --- |
+| `Excel has not finished recalculating; press F9, then Run SA-CCR if the results are out of date` | F9, then run if needed |
+| `the results are not those of the current inputs; press Run SA-CCR first` | Run SA-CCR |
+| `the reconciliation of the bank figures on BankNettingSets is not current; press Run SA-CCR first` (or BankTrades) | Run SA-CCR — also needed when you removed all bank figures after the run |
+| `the outputs of the last run were not recorded; press Run SA-CCR first` | Run SA-CCR |
+| `an output cell on Results, Checks or a reconciliation sheet was changed after the run; press Run SA-CCR first` | Do not edit output sheets; run again |
+| `Could not write …` | The file is read-only, open elsewhere, or the folder is not writable; choose another path |
+
+A **Reconciliation not run …: the amount scale (BankNS_Scale) must be greater
+than zero** (or a tolerance message) in Reconciliation C4 means the bank
+settings are unusable; correct D4:D6 and run again. A header message there
+(`column N of the table is headed '…', expected '…'`) means the bank table's
+columns were changed.
+
+---
+
+## 🔗 Related
+
+- [Getting Started](Getting-Started) — the build steps
+- [Inputs](Inputs) · [Outputs and Statuses](Outputs-and-Statuses) · [Reconciliation and Evidence](Reconciliation-and-Evidence)
+- [How It Works](How-It-Works) — error constants and numbers
+- [Open Items and Limitations](Open-Items-and-Limitations) · [Home](Home)

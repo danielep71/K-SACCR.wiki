@@ -1,16 +1,30 @@
-# K-SACCR
+### 🏦 [K-SACCR](Home)
 
-- [Home](Home)
-- [Getting Started](Getting-Started)
-- [SA-CCR Overview](SA-CCR-Overview)
-- [Regulatory Sources](Regulatory-Sources)
-- [Regulatory Basis](Regulatory-Basis)
-- [Basel vs CRR](Basel-vs-CRR)
-- [How It Works](How-It-Works)
-- [Workbook Guide](Workbook-Guide)
-- [Worked Examples](Worked-Examples)
-- [Test Catalogue](Test-Catalogue)
-- [Validation Approach](Validation-Approach)
-- [Open Items and Limitations](Open-Items-and-Limitations)
+**⚖️ Regulation**
 
-> **Guide, not policy:** the versioned documents named on each page govern.
+- 📐 [SA-CCR Overview](SA-CCR-Overview)
+- 📚 [Regulatory Sources](Regulatory-Sources)
+- 🧭 [Regulatory Basis](Regulatory-Basis)
+- 🛡️ [Replacement Cost and Collateral](Replacement-Cost-and-Collateral)
+- ⏱️ [Margining and MPOR](Margining-and-MPOR)
+- 📊 [Potential Future Exposure](Potential-Future-Exposure)
+- ⚖️ [Basel vs CRR](Basel-vs-CRR)
+- 🧮 [Worked Examples](Worked-Examples)
+
+**🧮 Workbook**
+
+- 🚀 [Getting Started](Getting-Started)
+- 🗺️ [Workbook Guide](Workbook-Guide)
+- 📥 [Inputs](Inputs)
+- 📤 [Outputs and Statuses](Outputs-and-Statuses)
+- 🔁 [Reconciliation and Evidence](Reconciliation-and-Evidence)
+- ⚙️ [How It Works](How-It-Works)
+- 🧾 [Worksheet Functions](Worksheet-Functions)
+- 🧪 [Test Catalogue](Test-Catalogue)
+- ✅ [Validation Approach](Validation-Approach)
+- 🛠️ [Troubleshooting](Troubleshooting)
+- 🚧 [Open Items and Limitations](Open-Items-and-Limitations)
+
+---
+
+📌 *Guide, not policy: the repository documents govern.*

@@ -1,35 +1,81 @@
-# 🛡️ K-SACCR Wiki
+<div align="center">
 
-> **Guide, not policy:** README (`README.md`) defines the project purpose; Methodology (`docs/methodology/README.md`) defines the supported scope and validation boundary.
+# 🏦 K-SACCR Wiki
 
-K-SACCR is an Excel/VBA toolkit for calculating derivative counterparty exposure and examining how that exposure was built.
+**Independent SA-CCR exposure calculation and validation in Excel VBA**
 
-**Status as of October 15, 2026:** v1.0.0 is under development. The prototype's internal v1.1.0 label was not a published release. The latest integration into `main` is commit `3982f8d5f5dcab91e78d5688a5a6a510a51f5593` (#235); see [Open Items and Limitations](Open-Items-and-Limitations) for the remaining release work.
+[![Regimes](https://img.shields.io/badge/Regimes-EU_CRR_%C2%B7_Basel_CRE52-1f3a5f?style=flat-square)](Basel-vs-CRR)
+[![Excel](https://img.shields.io/badge/Excel-Windows_64--bit-217346?style=flat-square&logo=microsoft-excel&logoColor=white)](Getting-Started)
+[![Status](https://img.shields.io/badge/Status-Pre--release_1.0.0-6e7781?style=flat-square)](Open-Items-and-Limitations)
+[![Regression](https://img.shields.io/badge/Regression-228_cases_%C2%B7_1001_checks-2ea44f?style=flat-square)](Test-Catalogue)
+[![Evidence](https://img.shields.io/badge/Published_checks-CRE99_T01--T14-0969da?style=flat-square)](Validation-Approach)
+[![License](https://img.shields.io/badge/License-MPL_2.0-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/LICENSE)
 
-## 🧭 Start here
+</div>
 
-| Page | Purpose |
+> 📌 **Guide, not policy.** The versioned documents in the
+> [repository](https://github.com/danielep71/VBA-SACCR-Toolkit) govern: the
+> [README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md),
+> the [methodology](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md)
+> and [INSTALLATION.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md).
+> Where a wiki page differs from them, the repository wins.
+
+K-SACCR calculates the SA-CCR exposure at default of derivative netting sets
+under the **EU CRR** (default) and **Basel CRE52**, chosen per netting set, and
+shows every step from trade to EAD so that a bank's own figures can be checked
+and reconciled. It is a workbook with reviewable VBA source: no add-in, no DLL,
+no installer. Use synthetic data only.
+
+**Status as of 2026-10-16 (main `0a6138c`):** nothing has been released.
+Version 1.0.0 is being prepared on the release branch; the remaining work is
+the final-package evidence under
+[#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46). See
+[Open Items and Limitations](Open-Items-and-Limitations).
+
+---
+
+## ⚖️ Regulation
+
+What SA-CCR requires, as K-SACCR implements it, with the CRR and CRE52 references.
+
+| Page | What it covers |
 | --- | --- |
-| [Getting Started](Getting-Started) | Build a development workbook, compile, run, and inspect results |
-| [SA-CCR Overview](SA-CCR-Overview) | Understand RC, PFE, and EAD |
-| [Regulatory Sources](Regulatory-Sources) | Find registered texts and understand their evidence status |
-| [Regulatory Basis](Regulatory-Basis) | Read the project's regime and scope policy |
-| [Basel vs CRR](Basel-vs-CRR) | Understand implemented regime choices and corrections |
-| [How It Works](How-It-Works) | Follow the calculation and inspect the modules |
-| [Workbook Guide](Workbook-Guide) | Use input tables, economic legs, and FormulaTest |
-| [Worked Examples](Worked-Examples) | Distinguish published values from illustrative calculations |
-| [Test Catalogue](Test-Catalogue) | Find all 28 catalogue mappings and the test suites |
-| [Validation Approach](Validation-Approach) | Understand what a PASS does and does not establish |
-| [Open Items and Limitations](Open-Items-and-Limitations) | See unfinished release work and later milestones |
+| 📐 [SA-CCR Overview](SA-CCR-Overview) | EAD = α × (RC + PFE), netting sets, the building blocks and the reference card |
+| 📚 [Regulatory Sources](Regulatory-Sources) | The registered texts (CRR, CRR-RTS, CRE52, CRE54, CRE99, EBA Q&A), their versions, hashes and evidence labels |
+| 🧭 [Regulatory Basis](Regulatory-Basis) | Regimes, first-release scope, REGULATORY and WHAT-IF runs, the validation boundary |
+| 🛡️ [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) | RC unmargined and margined, collateral, one-way margining, the margined EAD cap |
+| ⏱️ [Margining and MPOR](Margining-and-MPOR) | Maturity factors, MPOR floors, client clearing, disputes and large netting sets |
+| 📊 [Potential Future Exposure](Potential-Future-Exposure) | Multiplier, add-ons by asset class, supervisory factors, deltas, hedging sets |
+| ⚖️ [Basel vs CRR](Basel-vs-CRR) | Every difference between the two regimes, with locators and covering tests |
+| 🧮 [Worked Examples](Worked-Examples) | The five CRE99 examples and the illustrative cases, with their figures |
 
-## ✅ What is available
+## 🧮 Workbook
 
-The engine supports the project's declared CRR and BCBS portfolios, exposes trade and aggregation intermediates, validates inputs, withholds results for invalid/incomplete netting sets, groups economic trades and legs, and identifies reference versus what-if parameter calibration. The template includes the editable **FormulaTest** worksheet.
+How to build, run and check the workbook.
 
-## 🧪 What has been validated
+| Page | What it covers |
+| --- | --- |
+| 🚀 [Getting Started](Getting-Started) | Host, build from the template, import the VBA, compile, first run |
+| 🗺️ [Workbook Guide](Workbook-Guide) | The 16 sheets, their buttons and conventions, with screenshots |
+| 📥 [Inputs](Inputs) | Params, NettingSets and Trades, column by column, and the input rules |
+| 📤 [Outputs and Statuses](Outputs-and-Statuses) | Results, TradeCalc, HedgingSets, Buckets, Checks, statuses and freshness |
+| 🔁 [Reconciliation and Evidence](Reconciliation-and-Evidence) | Comparing a bank's figures and exporting the evidence CSV |
+| ⚙️ [How It Works](How-It-Works) | The calculation flow, the modules and the entry points |
+| 🧾 [Worksheet Functions](Worksheet-Functions) | The ten `SACCR_*` functions and the FormulaTest sheet |
+| 🧪 [Test Catalogue](Test-Catalogue) | Catalogue T01–T28 and the eight Excel suites |
+| ✅ [Validation Approach](Validation-Approach) | Evidence classes, the Excel evidence record and its validator |
+| 🛠️ [Troubleshooting](Troubleshooting) | Checks messages, runs that stop, out-of-date results |
+| 🚧 [Open Items and Limitations](Open-Items-and-Limitations) | Release work, product limits and later milestones |
 
-Under the accepted v1.0.0 policy, only the published Basel CRE99 checks T01–T14 count as regulatory numerical validation. Other cases are illustrative regression evidence. **CRR is implemented but not numerically validated under that policy.** A REGULATORY parameter label does not mean regulatory approval or independent certification.
+---
 
-Bank-result reconciliation and the final release package remain unfinished. Use synthetic data only.
+## 🔗 Repository
 
-This Wiki is maintained directly in the Wiki repository and is self-contained. It is a guide: where it differs from the versioned documents in the code repository, those documents govern.
+| Document | Purpose |
+| --- | --- |
+| [README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md) | Overview, quick start, screenshots, test suites |
+| [INSTALLATION.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md) | Building a workbook, the suites, automation entry points |
+| [Methodology](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) | Source register, scope, support matrix, regime differences, traceability |
+| [EXCEL_EVIDENCE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/EXCEL_EVIDENCE.md) | The Excel evidence record and its validator |
+| [CHANGELOG.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/CHANGELOG.md) | What the first release delivers |
+| [Issues](https://github.com/danielep71/VBA-SACCR-Toolkit/issues) | Open work by milestone |

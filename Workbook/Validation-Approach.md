@@ -1,0 +1,189 @@
+# ✅ Validation Approach
+
+<p align="center">
+
+![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
+![Validated](https://img.shields.io/badge/Validated-Basel_CRE99_T01--T14-0969da?style=flat-square)
+![CRR](https://img.shields.io/badge/CRR-implemented%2C_not_validated-d97706?style=flat-square)
+![Evidence](https://img.shields.io/badge/Excel_evidence-manual%2C_exact_SHA-1f3a5f?style=flat-square)
+
+</p>
+
+> 📌 **Guide, not policy.** [docs/EXCEL_EVIDENCE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/EXCEL_EVIDENCE.md), [TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md) and the [methodology › decision 8](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope) govern; where this page differs, the repository wins.
+
+A green check mark can mean many different things. This page separates them:
+which evidence exists, what each kind supports and does not, the policy
+accepted for v1.0.0, how a run in Excel is recorded and validated against an
+exact commit, and how to reconcile your own figures step by step.
+
+---
+
+## 🧭 Evidence classes and what each supports
+
+| Evidence | What it supports | What it does **not** establish |
+| --- | --- | --- |
+| Static checks (`python tools/check.py`, CI job **Repository integrity**) | Source layout, VBA file integrity, jumps, conditional compilation, public API, test-case file format, the generated case module, the evidence policy, changelog, whitespace | That the VBA compiles, runs in Excel, or computes any SA-CCR number correctly |
+| Compile and import in Excel | The recorded host accepts the code of that commit | Numerical correctness |
+| `published` cases (T01–T14, CRE99) | The specific Basel quantities, within the tolerance of the printed rounding | All Basel rules; any CRR rule |
+| `illustrative` cases (T15–T28 and four more) | Regression: the behaviour does not change unnoticed | Validation of any kind |
+| Invariants, aggregation and input-validation suites | Internal consistency, row-order independence, rejection of bad inputs | That the regulatory interpretation is right |
+| FormulaTest | Excel's own formulas and the VBA functions agree on the inputs shown | Independent review of the rule itself |
+| Reconciliation with a bank's figures | Where two implementations agree or differ, figure by figure | Independent validation of either (#100) |
+| `REGULATORY` run class | The calibration equals parameter set `CRE52-CRR-2026-10-09` | Valid inputs, regulatory approval or certification |
+
+The repository's reference classes for expected values are:
+
+| Class | Meaning | In v1.0.0 |
+| --- | --- | --- |
+| `published` | Printed in a registered source (CRE99 / BCBS 279 Annex 4a), checked against the text | T01–T14 |
+| `independent` | Computed outside K-SACCR by a separate method, from the cited rules, and reviewed by someone other than the author of the code under test | **None**: the project has one maintainer, who also wrote the code |
+| `illustrative` | Shows a format or a behaviour; not a validated figure | Every other expected value |
+
+---
+
+## 📜 Accepted v1.0.0 policy (decision 8)
+
+Decided by the owner on 2026-10-09 in #44:
+
+- v1.0.0 validates rules **only** with the `published` values of CRE99,
+  checked against the registered text: **T01–T14**.
+- There are no `independent` values; every other case stays `illustrative`
+  and **never counts** as validation.
+- Because the published examples are Basel examples, **CRR rules are
+  implemented and tested against illustrative values, but not numerically
+  validated** in v1.0.0, and the release says so.
+- A later release cross-checks results against a second source:
+  [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)
+  (milestone v1.3.0).
+
+The completeness policy in TEST_CASES.md adds: a rule is validated for a
+regime only when a `published` or `independent` case passes for it in that
+regime; each implemented rule also needs a boundary case and each public
+input domain an invalid case; every recorded regime difference has a case
+that shows it.
+
+---
+
+## 🧾 The Excel evidence record
+
+Static checks never stand in for Excel. A run in Excel is recorded in an
+**evidence bundle** bound to one exact commit and checked offline by
+`tools/check_excel_evidence.py`. Execution is **manual**: an operator runs
+Excel interactively; there is no automated Excel job, and the procedure never
+changes macro security or Trust Center settings.
+
+### What a bundle binds
+
+| Item | Bound to |
+| --- | --- |
+| Candidate | The full 40-character commit SHA; every log starts with `CANDIDATE=<sha>` |
+| Sources | SHA-256 of every `.bas`, `.cls`, `.frm` (and `.frx`) under `src/` and `tests/` and of the template, **as stored in Git (LF)** — print them with `--inventory`, never with `Get-FileHash` |
+| Policy | `.github/excel-evidence-policy.json` at that commit: the harness cases and assertions, every suite with its header, case count, check count per bitness, restoration field and first case |
+| Environment | Excel version and build, Office bitness, Windows version, VBA runtime, the four references, macro policy and VBA-project access as found, `trust_changes: false` |
+| Logs | SHA-256 of each cited log: one log per suite, each run **on its own**; the optional `Test_RunAll` summary must agree with them |
+
+### Procedure (summary)
+
+1. Check out the exact commit; `git status` clean.
+2. Create the bundle folder **outside** the checkout; start `session.log`
+   (UTF-8) with the SHA and start time.
+3. Record the environment **without changing it** (About Excel, winver,
+   Trust Center settings).
+4. Build a **development** workbook from that checkout (by hand, or with
+   `Sync-SACCR-VBA.ps1 -Mode Development -IncludeSheets` only if VBA-project
+   access was already on); compile.
+5. For the harness and each suite in policy order: clear the Immediate
+   window, run the entry point, copy the whole output into its own log
+   (`harness.log`, `TEST_Formulas.log`, …) after a typed `CANDIDATE=` line.
+   Keep a failing report as it is. Optionally run `Test_RunAll` last into
+   `summary.log`.
+6. Note the harness `CLEANUP=` line and close the workbook.
+7. Hash the logs; write `host.json` from the record template.
+8. Validate:
+
+```sh
+python tools/check_excel_evidence.py --candidate-sha FULL_SHA \
+  --evidence ../saccr-evidence-SHORTSHA/host.json \
+  --output test-results/excel-evidence.json --summary test-results/excel-evidence.md
+```
+
+### Outcomes
+
+| Outcome | Meaning |
+| --- | --- |
+| `PASS` | Complete, consistent record; every stage and the expected-error result passed |
+| `IMPORT_FAILED` · `COMPILE_FAILED` | Import or compilation failed |
+| `TEST_FAILED` | The harness or a suite reported a failure |
+| `CLEANUP_FAILED` | Harness or operator cleanup failed |
+| `EXECUTION_TIMEOUT` | A stage was abandoned as hung |
+| `INCOMPLETE` | At least one stage did not run |
+| `UNAVAILABLE` | No Excel run was attempted |
+| `EVIDENCE_INVALID` | Missing, malformed, contradictory or stale-source record or logs |
+
+A record can carry several outcomes. Exit code 0 is a consistent pass, 1 a
+non-passing or invalid record, 2 a command or output error.
+
+> ⚠️ **The ~200-line Immediate-window limit.** The VBE Immediate window keeps
+> only about the last 200 lines, and the suites print nowhere else. A run that
+> prints more loses its first lines — the header and first `CASE` lines — and
+> its log fails validation (`EVIDENCE_INVALID`). `TEST_InputValidation`
+> prints 139 lines on a pass, so a failing run with more than about 60
+> `FAILURE=` lines overflows. Before copying, check the first line in the
+> window is the suite's header; if not, keep the partial copy, note the
+> truncation in `session.log` and expect `EVIDENCE_INVALID`, never a pass.
+
+### Limits of the record
+
+Digests are identity controls, not proof of what a person did; the
+`CANDIDATE=` line is typed by the operator. A pass covers the recorded host
+only, and validates SA-CCR numbers only as far as the cases do. The
+`Test_RunAll` summary is an index checked against the suites' logs, never a
+replacement. Keep logs free of credentials and client data.
+
+A separate **source round trip** (`tools/Export-SACCR-VBA.ps1` and
+`tools/compare_vba_export.py`, #34) checks that a built workbook holds
+exactly the source of one commit.
+
+---
+
+## 📍 Where the evidence stands (2026-10-16)
+
+The latest recorded Excel run is the owner's `Test_RunAll` with **8 of 8
+suites passing** on 2026-10-16, on the source of
+[PR #254](https://github.com/danielep71/VBA-SACCR-Toolkit/pull/254) at
+`357a693` — development evidence, **not** release certification. The final
+evidence bundle for the identified v1.0.0 package is part of the remaining
+work in [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46) (see
+[Open Items and Limitations](Open-Items-and-Limitations)).
+
+---
+
+## 🔁 Reconcile progressively
+
+When your figures differ from K-SACCR's, compare from the top down and stop
+at the first level that differs:
+
+| # | Compare | Where in K-SACCR |
+| ---: | --- | --- |
+| 1 | Population and units: same netting sets, same trades, same regime, same reporting currency and scale | Results (count, status), TradeCalc, Checks, BankNettingSets scale |
+| 2 | Status: excluded trades and withheld netting sets | Checks; Results status column |
+| 3 | EAD | Reconciliation (`EAD`) |
+| 4 | RC and PFE; then the multiplier (V, C) | Reconciliation (`RC`, `PFE`, `Multiplier`) |
+| 5 | Aggregate add-on, then per asset class | Reconciliation (`AddOn aggregate`, `AddOn IR` … `AddOn OT`) |
+| 6 | Hedging sets and buckets | HedgingSets, Buckets |
+| 7 | Trade inputs and intermediates: notional, MtM, M, SD, d, delta, MF, effective notional, stand-alone add-on | TradeReconciliation |
+
+Compare economic-trade counts with economic-trade counts and leg counts with
+leg counts. Use the **Economic trade ID** column of TradeReconciliation to
+group legs as your bank groups its trades. A margined set has two
+calculations: check the margined columns and the cap columns (Z–AC) of
+Results. See [Reconciliation and Evidence](Reconciliation-and-Evidence).
+
+---
+
+## 🔗 Related
+
+- [Test Catalogue](Test-Catalogue) — T01–T28 and the eight suites
+- [Worked Examples](Worked-Examples) · [Regulatory Sources](Regulatory-Sources) — the published references
+- [Reconciliation and Evidence](Reconciliation-and-Evidence) — bank comparison and the CSV
+- [Open Items and Limitations](Open-Items-and-Limitations) · [Home](Home)
