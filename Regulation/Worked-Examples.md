@@ -66,8 +66,9 @@ All five are Basel (`BCBS`) cases. The values were checked against CRE99 on
 | T14 | `cre99-example-5.bcbs` | EAD | **1,879** | 1,879,000 | CRE99.97 | 1,879.213 |
 
 T08–T10 are also printed in BCBS 279 Annex 4a, page 29. T02 is printed as
-−0.2694; the prototype catalogue had rounded it to −0.27, and the template's
-TestCatalogue sheet still compares it with −0.27 within 0.005.
+−0.2694; the prototype catalogue had rounded it to −0.27. The template's
+TestCatalogue sheet now uses −0.2694 within 0.00005, as the expected file does
+([#267](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/267)).
 
 ### 1️⃣ Example 1: interest rate, unmargined
 

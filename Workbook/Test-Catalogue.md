@@ -197,12 +197,12 @@ Difference · Result · Note. E36 summarises
 (`28 passed, 0 failed of 28` on the recorded run). It carries the **Run
 SA-CCR**, **Validate inputs** and **Clear outputs** buttons.
 
-It differs from the versioned cases above in units and some tolerances:
+It differs from the versioned cases above in units and one tolerance:
 
 | | TestCatalogue sheet | `tests/expected/` (run by `TEST_Cases`) |
 | --- | --- | --- |
 | CRE99 amounts | USD **thousands**, as the demo portfolio enters them | USD unscaled (× 1,000) |
-| T02 | −0.27, tolerance 0.005 | −0.2694, tolerance 0.00005 |
+| T02 | −0.2694, tolerance 0.00005 (since [#267](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/267)) | −0.2694, tolerance 0.00005 |
 | T07 | 5,406, tolerance 2 (the demo's WTI leg is 0.7507 years) | 5,406,000, tolerance 500 with exactly 0.75 years |
 | Authority | A workbook view; values shown are from the last run | The versioned reference, validated by `tools/check.py` and run in Excel |
 
