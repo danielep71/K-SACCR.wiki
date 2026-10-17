@@ -81,7 +81,7 @@ netting set `VALID`.
 - The Trades dropdowns and validation cover rows 5 to 5,000 only; rows below
   calculate the same way but are entered without validation.
 - A used range that reaches far below the data slows every run (1,000 legs
-  took 2.20 s with the used range inflated to row 100,005, against 0.31 s):
+  took 1.79 s with the used range inflated to row 105,005, against 0.33 s):
   delete stray rows, not just their contents, and save.
 
 Details: [INSTALLATION.md › Portfolio size](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#portfolio-size).
