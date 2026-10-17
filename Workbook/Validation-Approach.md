@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/EXCEL_EVIDENCE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/EXCEL_EVIDENCE.md), [TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md) and the [methodology › decision 8](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [docs/EXCEL_EVIDENCE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/EXCEL_EVIDENCE.md), [TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md) and the [methodology › Assumptions and scope](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope) govern; where this page differs, the repository wins.
 
 A green check mark can mean many different things. This page separates them:
 which evidence exists, what each kind supports and does not, the policy
