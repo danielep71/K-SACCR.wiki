@@ -246,10 +246,10 @@ the run wrote. It is refused, with `Evidence not exported: <reason>.`, when:
 | Condition | Reason given |
 | --- | --- |
 | Excel has a recalculation pending (manual calculation) | `Excel has not finished recalculating; press F9, then Run SA-CCR if the results are out of date` |
-| `ResultsStatus()` is not `CURRENT` | `the results are not those of the current inputs; press Run SA-CCR first` |
+| `ResultsStatus()` is `STALE` or `NONE` | `the results are not those of the current inputs; press Run SA-CCR first` |
 | A reconciliation does not match its bank figures, settings and inputs as they are now — also when every bank figure was removed after the run, or figures were entered that were never compared | `the reconciliation of the bank figures on BankNettingSets is not current; press Run SA-CCR first` (or BankTrades) |
 | No output fingerprint was recorded | `the outputs of the last run were not recorded; press Run SA-CCR first` |
-| An output cell on Results, Checks or a reconciliation sheet differs from what the run wrote | `an output cell on Results, Checks or a reconciliation sheet was changed after the run; press Run SA-CCR first` |
+| An output cell on Results, Checks or a reconciliation sheet differs from what the run wrote (`ResultsStatus()` is `EDITED`, from 1.0.1) | `an output cell on Results, Checks or a reconciliation sheet was changed after the run; press Run SA-CCR first` |
 
 The file replaces any file of that name (a read-only file is left alone and
 the write fails). The repository's `TEST_Reconcile` suite checks that two

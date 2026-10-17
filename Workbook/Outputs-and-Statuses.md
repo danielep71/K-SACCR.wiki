@@ -230,7 +230,8 @@ by regime, for example `BCBS 1, CRR 1` (#276). Other forms:
 
 | C5 reads | `ResultsStatus()` | Meaning |
 | --- | --- | --- |
-| `Results current (inputs XXXXXXXX)` | `CURRENT` | The inputs equal those of the last completed run |
+| `Inputs unchanged since the last run (inputs XXXXXXXX); outputs are checked when evidence is exported` (1.0.0: `Results current (inputs XXXXXXXX)`) | `CURRENT` | The inputs equal those of the last completed run, and the outputs are still those it wrote |
+| The same as `CURRENT` | `EDITED` (from 1.0.1) | The inputs are unchanged, but an output cell on Results, Checks or a reconciliation sheet was changed after the run |
 | `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.` (red) | `STALE` | An input changed after the run |
 | `No results: press Run SA-CCR.` | `NONE` | No valid completed run |
 | `Status unavailable: <reason>` | (raises `ERR_PARAMS_LAYOUT`) | A Params workbook name is missing or broken |
@@ -248,6 +249,13 @@ and the text `'47756` differ, as do two error values) and the date system.
 Descriptions, references, comments and formatting do not count, nor does a
 header changed only in case or spacing. Params is read through its names, so
 an edit is found also after its tables moved.
+
+C5 checks the **inputs only**. Watching the output sheets as well would
+recompute their fingerprint after every edit, for every row of a large
+portfolio. An output cell changed by hand after the run is reported by
+`ResultsStatus()` as `EDITED` (from 1.0.1), and the evidence export refuses it
+(see [Reconciliation and Evidence](Reconciliation-and-Evidence)). When an
+input changed as well, `ResultsStatus()` says `STALE`.
 
 A completed run also stores the **output fingerprint** in the hidden name
 **`SACCR_RunOutputs`**: the run summary, the reconciliation summaries and

@@ -259,7 +259,8 @@ The five errors are deliberate: three trades are excluded and two netting sets
 by regime (#276):
 `EAD withheld for 2 netting set(s) with rejected trades or invalid inputs: BCBS 2.`
 The two totals are never added together. Then read [Outputs and Statuses](Outputs-and-Statuses): the
-Results status cell C5 should read `Results current (inputs 74A6C31F)`.
+Results status cell C5 should start with `Inputs unchanged since the last run
+(inputs 74A6C31F)` (in 1.0.0: `Results current (inputs 74A6C31F)`).
 
 <details>
 <summary>Screenshot: Results after the demonstration run</summary>

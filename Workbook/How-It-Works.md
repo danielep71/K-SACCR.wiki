@@ -108,7 +108,7 @@ planned in [#220](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/220)
 | `ExportEvidence` | Button macro | Yes (save dialog) | Evidence CSV |
 | `RunSACCR_Silent` | Function | No: messages to the Immediate window, failures **raised** to the caller | Result line |
 | `ExportEvidence_Silent(filePath)` | Function | No | `RESULT=OK; lines=…; file=…` or `RESULT=REFUSED; reason=…` |
-| `ResultsStatus()` | Function | No | `CURRENT`, `STALE` or `NONE` |
+| `ResultsStatus()` | Function | No | `CURRENT`, `EDITED` (from 1.0.1), `STALE` or `NONE` |
 | `ResultsStatusText(…)`, `ReconciliationStatusText(…)`, `TradeReconciliationStatusText(…)` | Worksheet functions | No | The status cells C5 |
 
 `RunSACCR_Silent` restores its silent flag also when the run raises. The
