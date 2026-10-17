@@ -43,6 +43,36 @@ outside K-SACCR's first release (see [Regulatory Basis](Regulatory-Basis)).
 
 ---
 
+## 🕸️ Where SA-CCR is used
+
+The EAD of a netting set is not only the input of the counterparty credit risk
+capital. The EU CRR takes the same risk-based SA-CCR exposure value into CCP
+exposures, large exposures and CVA risk, and recalculates SA-CCR with its own
+adjustments for the leverage ratio and the output floor (dashed in the
+picture).
+
+![Where SA-CCR is used in the EU CRR: counterparty credit risk, exposures to CCPs, large exposures and CVA risk take the risk-based exposure value; the leverage ratio and the output floor recalculate SA-CCR with their own adjustments; with the K-SACCR milestone or scope of each](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_uses_in_CRR.png)
+
+| Use | CRR | Since | How the SA-CCR value enters | K-SACCR |
+| --- | --- | --- | --- | --- |
+| Counterparty credit risk | Art. 107 | CRR2, 28 June 2021 | Exposure value times the counterparty's risk weight under the standardised approach | RWA planned in v1.10.0 |
+| Exposures to CCPs | Art. 301–311 | CRR2, 28 June 2021 | Trade exposures to a CCP are measured with the Chapter 6 methods | Planned in v1.7.0 |
+| Large exposures | Art. 390 | CRR2, 28 June 2021 | Derivatives enter at a standardised Chapter 6 exposure value; the internal model method is not used | Out of scope |
+| Leverage ratio | Art. 429c | CRR2, 28 June 2021 | SA-CCR with RC net of eligible cash variation margin only and a PFE multiplier of 1, except for client trades cleared through a QCCP | Out of scope |
+| CVA risk | Art. 382–386 | CRR2; CRR3, 1 January 2025 | The CRR2 standardised method and the CRR3 basic approach (BA-CVA) take the netting set's exposure value; the standardised approach (SA-CVA) does not | Planned in v1.9.0 |
+| Output floor | Art. 92(3), 465 | CRR3, 1 January 2025 | Risk-weighted assets may not fall below 72.5% of the standardised amount, phased in from 50% in 2025; until 31 December 2029, contracts whose un-floored exposure value comes from the internal model method may use α = 1 in SA-CCR for the floor | Out of scope |
+
+Institutions with a small derivative business may use the simplified SA-CCR
+or the original exposure method instead (Art. 273a), planned in v1.5.0 and
+v1.6.0. K-SACCR calculates only the exposure value at the centre of the
+picture; the picture is an orientation, not a source. The leverage ratio
+keeps α = 1.4 and sets the PFE multiplier to 1, while the α = 1 of
+Art. 465(4) applies only to the output floor: both are separate calculations
+from the risk-based SA-CCR. The sources are recorded in
+[docs/assets/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/README.md#saccr-uses-in-crr).
+
+---
+
 ## 🧮 The exposure formula
 
 Both texts calculate the exposure of a netting set in the same way
