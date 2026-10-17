@@ -25,8 +25,7 @@ methodology records no open decision at present.
 
 ## ⚖️ Regimes
 
-Decided by the owner on 2026-10-06 in
-[#8](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/8).
+See [#8](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/8).
 
 | Regime | Identifier | Role |
 | --- | --- | --- |
@@ -50,25 +49,25 @@ CRR result: CRE99 Example 5 under CRR (T15) is illustrative.
 
 ---
 
-## 🧾 Decisions behind the basis
+## 🧾 Positions behind the basis
 
-The settled decisions, from the methodology's
+The settled positions, from the methodology's
 [assumptions and scope](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope):
 
-| Topic | Decision | Date, issue |
+| Topic | Position | Issue |
 | --- | --- | --- |
-| Sources | `CRR` is the consolidated CRR of 26.06.2026 (version 021.001) with Delegated Regulation (EU) 2021/931 as amended by (EU) 2025/855 and the EBA Q&A 2023_6962; `BCBS` is CRE52 effective 1 January 2023, last updated 5 June 2020 | 2026-10-09, decisions 1–2, [#33](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/33) |
-| Scope | Full SA-CCR only; inputs that ask for anything else are rejected, since a limitation stated only in prose is not enough | 2026-10-09, decision 3, #33 |
-| Margined netting sets | In scope, with VM, NICA, threshold, MTA and MPOR as inputs | 2026-10-09, decision 4, #33 |
-| Day count | S, E, M and T in years of 365 calendar days (`DaysPerYear`); floors and MPOR in business days of 250 a year (`BusinessDaysPerYear`); no holiday calendars | 2026-10-09, decision 5, #33 |
-| Currency | Amounts are converted into the reporting currency with the FX table on Params, whose rates the user supplies | 2026-10-09, decision 6, #33 |
-| Test cases | VBA generated from the JSON test files by a checked tool; cases run through the input sheets | 2026-10-06, decision 7, [#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44) |
-| Evidence | v1.0.0 validates rules only with the `published` values of CRE99; no `independent` values | 2026-10-09, decision 8, #44 |
-| Interest-rate aggregation | Basel: formula with offsets or sum of absolute bucket values (`IRBucketOffset`); CRR: formula with offsets only | 2026-10-09, decision 9, #33 |
-| Open treatments | Climatic conditions 18%; no unrated credit sub-class; one other-risks hedging set per identical primary risk driver; inflation as interest rate (`EUR-INFL`); optional reductions for sold options and sold protection not applied | 2026-10-09, decision 10, #33 |
-| Cap and one-way agreements | Cap with C = NICA in both regimes; VM held on an unmargined set rejected; VM posted on an unmargined set kept in C under Basel, rejected under CRR | 2026-10-10, [#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39) |
-| Client clearing | Role N, CM or CLIENT; 5-day floor for CM in both regimes and for CLIENT under CRR only | 2026-10-10, #39 |
-| MPOR combinations | Disputes double F + N − 1; large or illiquid sets take 20 + N − 1 | 2026-10-10, #39 |
+| Sources | `CRR` is the consolidated CRR of 26.06.2026 (version 021.001) with Delegated Regulation (EU) 2021/931 as amended by (EU) 2025/855 and the EBA Q&A 2023_6962; `BCBS` is CRE52 effective 1 January 2023, last updated 5 June 2020 | [#33](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/33) |
+| Scope | Full SA-CCR only; inputs that ask for anything else are rejected, since a limitation stated only in prose is not enough | #33 |
+| Margined netting sets | In scope, with VM, NICA, threshold, MTA and MPOR as inputs | #33 |
+| Day count | S, E, M and T in years of 365 calendar days (`DaysPerYear`); floors and MPOR in business days of 250 a year (`BusinessDaysPerYear`); no holiday calendars | #33 |
+| Currency | Amounts are converted into the reporting currency with the FX table on Params, whose rates the user supplies | #33 |
+| Test cases | VBA generated from the JSON test files by a checked tool; cases run through the input sheets | [#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44) |
+| Evidence | v1.0.0 validates rules only with the `published` values of CRE99; no `independent` values | #44 |
+| Interest-rate aggregation | Basel: formula with offsets or sum of absolute bucket values (`IRBucketOffset`); CRR: formula with offsets only | #33 |
+| Open treatments | Climatic conditions 18%; no unrated credit sub-class; one other-risks hedging set per identical primary risk driver; inflation as interest rate (`EUR-INFL`); optional reductions for sold options and sold protection not applied | #33 |
+| Cap and one-way agreements | Cap with C = NICA in both regimes; VM held on an unmargined set rejected; VM posted on an unmargined set kept in C under Basel, rejected under CRR | [#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39) |
+| Client clearing | Role N, CM or CLIENT; 5-day floor for CM in both regimes and for CLIENT under CRR only | #39 |
+| MPOR combinations | Disputes double F + N − 1; large or illiquid sets take 20 + N − 1 | #39 |
 | Margin-agreement structures | Several agreements in one netting set (`MIXED`) or one agreement over several (`SHARED`) are declared and rejected | 2026-10-09 / 2026-10-10, #33, #39 |
 
 ---
@@ -143,7 +142,7 @@ difference is a warning beginning "What-if:" on Checks.
 
 | Parameter | Why it is not compared | What still applies |
 | --- | --- | --- |
-| `DaysPerYear` | A day-count convention, any value from 360 to 366. CRE99 Example 3 needs 360 to enter its printed 9 months as exactly 0.75 years | The default is 365 (decision 5) |
+| `DaysPerYear` | A day-count convention, any value from 360 to 366. CRE99 Example 3 needs 360 to enter its printed 9 months as exactly 0.75 years | The default is 365 (day-count convention) |
 | `IRBucketOffset` | The bank's option under CRE52.57(5) | `FALSE` is valid only under Basel: a `CRR` netting set with interest-rate trades is then `INVALID` and its EAD withheld |
 
 The reporting currency's FX rate must be 1, or the run stops; it is a condition
@@ -161,7 +160,7 @@ lists each difference, so the result can be read as a sensitivity.
 
 ## ✅ Validation boundary
 
-Decision 8 (2026-10-09, #44): v1.0.0 validates rules only with values printed in
+Release 1.0.0 validates rules only with values printed in
 a registered source, and the only such values are the Basel worked examples of
 CRE99, tests **T01–T14**. The project has one maintainer, who also wrote the code
 under test, so there are no `independent` values. Because the published
@@ -208,7 +207,7 @@ stay with the user:
 | Map unrated or unlisted credit names | `CQS3`, `CQS5` where Art. 128 applies, or the mapped step | CRR Art. 280c(5) |
 | Enter one notional and one maturity for amortising, leveraged, multi-exchange or resetting trades | Notional and dates as described in the support matrix | CRE52.37; CRR Art. 279b(2), 279c(2) |
 | Enter a lambda for Basel options on negative or near-zero rates or prices | Lambda shift column (Basel); computed under CRR | CRE52.40 FAQ |
-| Supply FX rates; keep the reporting currency's rate at 1 | FX table on Params | Decision 6 |
+| Supply FX rates; keep the reporting currency's rate at 1 | FX table on Params | Methodology: currency |
 | Keep real portfolio data out of the repository | Fixtures and examples | [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md) |
 
 ---

@@ -133,7 +133,7 @@ MPOR:
 The engine applies the Basel rule in both regimes. It meets every reading of
 the CRR, whose Article 285(4) says "at least double", and is **higher than the
 CRR minimum when remargining is not daily** (N > 1); with daily remargining the
-two coincide. Decided on 2026-10-10 in #39 and recorded in the methodology's
+two coincide. Recorded (#39) in the methodology's
 [MPOR combinations](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope).
 The input-validation case `netting-set-mpor-disputes-weekly` (CRR, N = 5)
 expects 28 days.

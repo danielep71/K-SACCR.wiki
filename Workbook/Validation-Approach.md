@@ -41,9 +41,9 @@ The repository's reference classes for expected values are:
 
 ---
 
-## 📜 Accepted v1.0.0 policy (decision 8)
+## 📜 Accepted v1.0.0 policy
 
-Decided by the owner on 2026-10-09 in #44:
+The policy ([#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)):
 
 - v1.0.0 validates rules **only** with the `published` values of CRE99,
   checked against the registered text: **T01–T14**.

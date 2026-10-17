@@ -130,8 +130,8 @@ delegated regulation for the option delta. The two texts agree on almost every
 formula and parameter, but not on all of them.
 
 - **CRR is the baseline.** The Params sheet sets the regime, `CRR` by default,
-  and each netting set can override it with `BCBS` (decision of 2026-10-06,
-  [#8](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/8)).
+  and each netting set can override it with `BCBS`
+  ([#8](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/8)).
 - **One implementation where the texts agree.** The engine has one code path
   per rule, tagged with both rule identifiers, such as `CRE52.10` and
   `CRR.275.1`.
@@ -184,8 +184,8 @@ were checked against the methodology's parameter table on 2026-10-15
 
 ## ✅ What has been validated
 
-Under the evidence decision of 2026-10-09 (decision 8,
-[#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)), only the
+Under the v1.0.0 evidence policy
+([#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)), only the
 values printed in the Basel worked examples of CRE99, tests T01–T14, count as
 validation. They are Basel examples, so **CRR rules are implemented but not
 numerically validated** in v1.0.0. Every other case is illustrative: it shows a
