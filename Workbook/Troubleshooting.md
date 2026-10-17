@@ -135,6 +135,7 @@ an EAD from the rest.
 | --- | --- | --- |
 | Results C5 red: `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.` | An input, header or the date system changed after the run (formatting does not count) | Press **Run SA-CCR** |
 | C5 still shows the old status after an edit | Calculation set to manual | Press **F9** |
+| C5 still shows the old status after **Use 1904 date system** was switched | Switching only the date system changes no input cell, so Excel need not recalculate C5 | Press **Ctrl+Alt+F9** (recalculates every formula) or edit an input: C5 then reads `OUT OF DATE`. A run under the 1904 date system stops; clear the option, check the dates and run again |
 | `No results: press Run SA-CCR.` right after **Validate inputs** | Validation clears outputs and never keeps a fingerprint | Run SA-CCR |
 | `Status unavailable: Workbook name '…' is missing …` | A Params name is broken | Rebuild from the template |
 | Reconciliation C5 `OUT OF DATE - bank figures or inputs changed …; press Run SA-CCR (on Results or Trades).` | A bank figure, setting or input changed | Run SA-CCR again |
