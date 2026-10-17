@@ -12,7 +12,7 @@
 
 > 📌 **Guide, not policy.** [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md), the expected files in [`tests/expected/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/expected) and [`.github/excel-evidence-policy.json`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/.github/excel-evidence-policy.json) govern; where this page differs, the repository wins.
 
-The tests of K-SACCR at main `0a6138c`: the **28 catalogue IDs** T01–T28
+The tests of K-SACCR at `v1.0.0`: the **28 catalogue IDs** T01–T28
 ported from the prototype workbook's TestCatalogue sheet (#59), the **eight
 Excel suites** with their case and check counts, how to run them, and the
 TestCatalogue sheet in the workbook. Only T01–T14 are `published` values;
@@ -121,7 +121,9 @@ What each suite checks, in short:
   edit (also after the Params tables moved) and not after formatting; a run
   in manual calculation recalculates first; every output table is found
   through its header name (`layout.output-header-names`, #253);
-  `RunSACCR_Silent` restores its silent flag.
+  `RunSACCR_Silent` restores its silent flag. The suite sets
+  `M_Main.gQuietLog` for its run, as `Test_RunAll` does, so the macros' run
+  messages stay out of its report (#303).
 - **TEST_Cases** — each case writes its fixture into NettingSets, Trades and
   Params, runs the engine, compares, and restores. Results are counted per
   reference class.
@@ -141,12 +143,20 @@ What each suite checks, in short:
   scale, missing, duplicates, regimes, withheld, excluded, unusable rows),
   the two reconciliation sheets and their status, CSV field encoding, and an
   export that is byte-identical when written twice and refused after an
-  input, bank-figure or output edit.
+  input, bank-figure or output edit. Like `TEST_MainState`, it sets
+  `M_Main.gQuietLog` for its run (#303).
 
 A **failure-injection** mode proves a case-runner suite catches a wrong value:
 `TEST_CaseRunner.InjectFailure: TEST_Cases.RunCaseTests` must end with
 `RESULT=FAIL`; `TEST_Harness.RunTestsWithInjectedFailure` does the same for
 the harness. Injected runs are never evidence logs.
+
+`TEST_Benchmark.RunBenchmark`
+([#292](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/292)) is **not a
+suite**: it times the engine on large synthetic portfolios, needs
+`TEST_CaseRunner`, and neither `Test_RunAll` nor the Excel evidence includes
+it. Its results are under
+[Getting Started › Portfolio size](Getting-Started#-portfolio-size).
 
 ---
 
@@ -161,25 +171,25 @@ Test_RunAll
 It runs the eight suites in the order above and prints one line per suite,
 the failure lines of a suite that failed, and a final `RESULT=` line. An error
 raised by a suite counts as its failure and the next suite still runs. The
-owner's recorded run of 2026-10-16:
+owner's run of 2026-10-16 recorded in the README:
 
 ```text
-SACCR TEST SUMMARY 2026-10-16 13:02:15
+SACCR TEST SUMMARY 2026-10-16 19:21:01
   PASS  TEST_Harness          completeness=COMPLETE; cases=4; assertions=6; failures=0; cleanup=PASS  (0,0 s)
-  PASS  TEST_Formulas         cases=9; checks=82; failures=0  (0,1 s)
-  PASS  TEST_MainState        cases=28; checks=491; failures=0; caller_state=RESTORED  (16,3 s)
-  PASS  TEST_Cases            cases=20; checks=39; failures=0; restore=PASS  (2,9 s)
-  PASS  TEST_InputValidation  cases=133; checks=209; failures=0; restore=PASS  (14,1 s)
-  PASS  TEST_Aggregation      cases=11; checks=11; failures=0; restore=PASS  (2,3 s)
-  PASS  TEST_Invariants       cases=4; checks=23; failures=0; restore=PASS  (1,2 s)
-  PASS  TEST_Reconcile        cases=19; checks=140; failures=0  (7,2 s)
-RESULT=PASS; suites=8; passed=8; failed=0; seconds=44,2
+  PASS  TEST_Formulas         cases=9; checks=82; failures=0  (0,2 s)
+  PASS  TEST_MainState        cases=28; checks=491; failures=0; caller_state=RESTORED  (38,8 s)
+  PASS  TEST_Cases            cases=20; checks=39; failures=0; restore=PASS  (4,1 s)
+  PASS  TEST_InputValidation  cases=133; checks=209; failures=0; restore=PASS  (18,5 s)
+  PASS  TEST_Aggregation      cases=11; checks=11; failures=0; restore=PASS  (2,9 s)
+  PASS  TEST_Invariants       cases=4; checks=23; failures=0; restore=PASS  (1,5 s)
+  PASS  TEST_Reconcile        cases=19; checks=140; failures=0  (9,2 s)
+RESULT=PASS; suites=8; passed=8; failed=0; seconds=75,2
 ```
 
-That run was made on the source of
-[PR #254](https://github.com/danielep71/VBA-SACCR-Toolkit/pull/254) at
-`357a693`. It is **development evidence, not release certification**. The
-summary is an index: the Excel evidence record needs each suite's own full
+That run is **development evidence**. Release 1.0.0 was certified at
+`87194e8` with each of the eight suites run on its own, all passing (228 cases,
+1,001 checks; see [Open Items and Limitations](Open-Items-and-Limitations)).
+The summary is an index: the Excel evidence record needs each suite's own full
 log (see [Validation Approach](Validation-Approach)).
 
 ---
@@ -206,11 +216,11 @@ It differs from the versioned cases above in units and one tolerance:
 | T07 | 5,406, tolerance 2 (the demo's WTI leg is 0.7507 years) | 5,406,000, tolerance 500 with exactly 0.75 years |
 | Authority | A workbook view; values shown are from the last run | The versioned reference, validated by `tools/check.py` and run in Excel |
 
-Its source-status labels ("Official published value (rounded)", "Hand
-calculation from the regulation", "Derived - independent Python
-implementation", "Engineering scenario - not authoritative") come from the
-prototype; the repository's classes are only `published` (T01–T14) and
-`illustrative` (the rest).
+Its source-status labels are "Official published value (rounded)" (T01–T14),
+"Illustrative - Python value, not in repository", "Illustrative - unreviewed
+hand calculation" and "Engineering scenario - not authoritative" (#274); the
+repository's classes are only `published` (T01–T14) and `illustrative` (the
+rest).
 
 <details>
 <summary>Screenshot: TestCatalogue after the demonstration run</summary>

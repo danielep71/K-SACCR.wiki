@@ -5,7 +5,7 @@
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Regimes](https://img.shields.io/badge/Regimes-CRR_%C2%B7_Basel_CRE52-1f3a5f?style=flat-square)](Basel-vs-CRR)
 [![Scope](https://img.shields.io/badge/Scope-Full_SA--CCR-0969da?style=flat-square)](Regulatory-Basis)
-[![Status](https://img.shields.io/badge/Status-pre--release_1.0.0-6e7781?style=flat-square)](Open-Items-and-Limitations)
+[![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)
 
 </p>
 
@@ -17,9 +17,8 @@ and Basel versions of it. The formulas are on the pages linked below; the
 regulatory sources and their versions are on
 [Regulatory Sources](Regulatory-Sources).
 
-**Status as of 2026-10-16 (main `0a6138c`):** nothing has been released;
-version 1.0.0 is in preparation
-([#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)).
+**Status at `v1.0.0`:** version 1.0.0 was released on 2026-10-17; see the
+[GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0).
 
 ---
 
@@ -167,6 +166,8 @@ The card summarises the methodology and is not a source. It gives S, E, M and
 T in years of 365 days, the default of the `DaysPerYear` parameter; its values
 were checked against the methodology's parameter table on 2026-10-15
 ([docs/assets/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/README.md#ead-reference-card)).
+The workbook shows the same card as a picture at the foot of its README sheet
+([#283](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/283)).
 
 ---
 

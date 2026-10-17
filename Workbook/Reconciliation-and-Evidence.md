@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Reconciliation](https://img.shields.io/badge/Reconciliation-netting_set_%C2%B7_trade_leg-0969da?style=flat-square)
 ![Evidence](https://img.shields.io/badge/Evidence-CSV_%3B_UTF--8-1f3a5f?style=flat-square)
-![Status](https://img.shields.io/badge/Status-pre--release_1.0.0-6e7781?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
 
 </p>
 
@@ -42,7 +42,7 @@ the reconciliation sheet says `No bank figures on …: nothing to reconcile.`
 | --- | --- | --- | --- |
 | D4 | `BankNS_Scale` | 1 | Units of the reporting currency per bank amount: 1, 1000 (thousands) or 1000000 (millions). The multiplier is not scaled |
 | D5 | `BankNS_AbsTol` | 1 | Absolute tolerance, in reporting-currency units. Not used for the multiplier |
-| D6 | `BankNS_RelTol` | 0.0001 (0.01%) | Relative tolerance, as a share of the bank figure |
+| D6 | `BankNS_RelTol` | 0.0001 (0.01%) | Relative tolerance, as a share of the absolute bank figure; not applied when it is 0. Amounts match within either tolerance; the multiplier only within this one, or when equal |
 
 A scale that is not a number or not above zero, or a negative or non-numeric
 tolerance, stops the reconciliation (`Reconciliation not run …: the amount
@@ -73,7 +73,7 @@ and **never across regimes**.
 ### Reconciliation sheet
 
 Header row 6 (`Reconciliation_Header`): NettingSetID · Bank row · Bank regime
-· Calculator regime · Calculator status · Measure · Bank figure (units) ·
+· Calculator regime · Calculator status · Measure · Bank figure (amounts in units) ·
 Calculator figure · Difference (calculator − bank) · Relative difference ·
 Result · Note. First the bank rows in their order — one row per figure
 compared, or one row saying why the set is not compared — then one row per
@@ -144,7 +144,7 @@ Rows are matched by **Trade ID** (one row per leg, as on Trades). A trade
 carries the regime of its netting set, so there is no regime check. The
 TradeReconciliation sheet (header row 6) has the columns TradeID · Bank row ·
 NettingSetID · Asset class · Calculator status · Measure · Bank figure
-(units) · Calculator figure · Difference · Relative difference · Result ·
+(amounts in units) · Calculator figure · Difference · Relative difference · Result ·
 Note · **Economic trade ID** — the last copied from Trades column Z (blank for
 a whole trade), so legs can be grouped as the bank groups its trades.
 
@@ -173,8 +173,8 @@ sheet is a formula:
 | C5 reads | Meaning |
 | --- | --- |
 | `Reconciliation current (bank figures and inputs XXXXXXXX)` | Matches the bank figures, settings and inputs as they are |
-| `OUT OF DATE - bank figures or inputs changed since the last run; press Run SA-CCR.` | A bank figure, a setting or an input changed after the run |
-| `No reconciliation: enter bank figures on BankNettingSets and press Run SA-CCR.` | None made, or no current results |
+| `OUT OF DATE - bank figures or inputs changed since the last run; press Run SA-CCR (on Results or Trades).` | A bank figure, a setting or an input changed after the run |
+| `No reconciliation: enter bank figures on BankNettingSets and press Run SA-CCR (on Results or Trades).` | None made, or no current results |
 | `Status unavailable: <reason>` | A workbook name it needs is missing |
 
 The run's result line reports each comparison as `reconciliation=` and

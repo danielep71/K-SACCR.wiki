@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Modules](https://img.shields.io/badge/Production_modules-7-217346?style=flat-square)
 ![References](https://img.shields.io/badge/References-defaults_only-0969da?style=flat-square)
-![Status](https://img.shields.io/badge/Status-pre--release_1.0.0-6e7781?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
 
 </p>
 
@@ -59,7 +59,7 @@ BankNettingSets · BankTrades ────────────────�
 | 9 | Fingerprint | `CORE_Engine` | A completed run stores the input fingerprint in `SACCR_RunInputs`; validation never keeps one |
 | 10 | Reconcile | `M_Main.ReconcileAfterRun` + `CORE_Reconcile` | Bank figures against Results and TradeCalc, when entered; fingerprints `SACCR_ReconInputs` / `SACCR_TradeReconInputs` |
 | 11 | Seal outputs | `M_Main.RememberRunOutputs` | Output fingerprint in `SACCR_RunOutputs`, used by **Export evidence** |
-| 12 | Restore and report | `M_Main` | Recalculate the status cells, restore Excel's settings one by one, show the message or return the result line |
+| 12 | Restore and report | `M_Main` | Recalculate the status cells, restore Excel's settings one by one, show the message (withheld netting sets split by regime, #276) or return the result line |
 
 Every regulatory formula — duration, maturity factor, deltas, IR effective
 notional, single-factor aggregation, multiplier, replacement cost — is one of
@@ -85,7 +85,7 @@ silent mode). Results never mix two runs.
 | `SACCR_Formulas` | `src/modules/` | **Public API** | The ten `SACCR_*` worksheet functions, listed in [docs/PUBLIC_API.txt](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/PUBLIC_API.txt) |
 | `M_Main` | `src/workbook/` | Workbook glue | Button macros, silent entry points, status-cell functions, reading and writing the reconciliation sheets and the evidence file |
 | `ThisWorkbook`, `sh*` | `src/workbook/` | Document modules | Only `Option Explicit` |
-| `TEST_*` (10 modules) | `tests/modules/` | Development only | Harness, case runner, generated cases, the suites and `TEST_Suite.Test_RunAll` |
+| `TEST_*` (11 modules) | `tests/modules/` | Development only | Harness, case runner, generated cases, the suites, `TEST_Suite.Test_RunAll`, and the benchmark `TEST_Benchmark`, which is not a suite (#292) |
 
 Everything in `src/core/` declares `Option Private Module` and may change
 without notice; only `SACCR_Formulas` is a supported interface. The

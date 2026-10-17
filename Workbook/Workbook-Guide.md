@@ -5,13 +5,13 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Sheets](https://img.shields.io/badge/Sheets-16-217346?style=flat-square)
 ![Buttons](https://img.shields.io/badge/Buttons-4_macros-0969da?style=flat-square)
-![Status](https://img.shields.io/badge/Status-pre--release_1.0.0-6e7781?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** The template [`src/workbook/SACCR_Template.xlsx`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/src/workbook/SACCR_Template.xlsx) and the [README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md#how-a-run-works) govern; where this page differs, the repository wins.
 
-A map of the workbook built from the template at main `0a6138c`: what each of
+A map of the workbook built from the template at `v1.0.0`: what each of
 the 16 sheets is for, where its table starts, which buttons it carries, and
 how the workbook tells you whether its results still describe the inputs.
 
@@ -25,7 +25,7 @@ names**, not fixed rows, so rows can move without breaking the engine.
 
 | # | Sheet | Kind | Table starts at (workbook name) | Holds |
 | ---: | --- | --- | --- | --- |
-| 1 | `README` | Guide | — | How to use, sign and input conventions, methodology summary, sheet list, worksheet functions, scope and limitations |
+| 1 | `README` | Guide | — | How to use, sign and input conventions, methodology summary, sheet list, worksheet functions, scope and limitations, and the reference card picture (heading C76) |
 | 2 | `Params` | Input | `Params_Code` (C5), `SF_Table` (C28:K54), `FX_Table` (C57:E62) | Run parameters, supervisory-factor table, FX rates |
 | 3 | `NettingSets` | Input | `NettingSets_Header` (C6) | One row per netting set |
 | 4 | `Trades` | Input | `Trades_Header` (C4) | One row per trade leg |
@@ -62,7 +62,7 @@ so they work once `M_Main` is imported.
 
 | Macro | What it does | What it leaves |
 | --- | --- | --- |
-| `RunSACCR` | Recalculates the workbook, validates every input, calculates, writes Results, HedgingSets, Buckets, TradeCalc and Checks, then both reconciliations | A message box with trades used, total EAD per regime, errors and warnings, run class, and the reconciliation lines; the Checks sheet is brought forward when the run stops |
+| `RunSACCR` | Recalculates the workbook, validates every input, calculates, writes Results, HedgingSets, Buckets, TradeCalc and Checks, then both reconciliations | A message box with trades used, total EAD per regime, errors and warnings, run class, the netting sets whose EAD is withheld (split by regime), and the reconciliation lines; the Checks sheet is brought forward when the run stops |
 | `ValidateInputs` | Clears the outputs, recalculates and validates; writes **Checks only** | Message `Validation finished: N error(s), M warning(s).` and the Checks sheet in front; Results C4 says `outputs cleared: press Run SA-CCR to calculate` |
 | `ClearOutputs` | Empties the five output tables and both reconciliations | Results C4 reads `Outputs cleared <time>` |
 | `ExportEvidence` | Writes the evidence CSV of the current run to a file you choose | Refused with a reason when anything is out of date; see [Reconciliation and Evidence](Reconciliation-and-Evidence) |
@@ -85,6 +85,7 @@ are silent entry points (`RunSACCR_Silent`, `ExportEvidence_Silent`,
 | Red repeated keys | A repeated key in a keyed column is shown in red (conditional formatting) |
 | Bold | The TOTAL rows on Results, and the severity cell of each ERROR line on Checks |
 | Red status cell | Results C5 turns red when it reads `OUT OF DATE` |
+| Basel_vs_CRR colours | Column G is green when it starts with "Same" and red bold otherwise; column K is black for `VERIFIED` and red bold otherwise (conditional formatting, #296) |
 
 Data validation guides typing but does not protect against pasted values; the
 engine checks every input again (see [Inputs](Inputs)).
@@ -97,7 +98,7 @@ Results carries two cells above its table:
 
 | Cell | Content | Written by |
 | --- | --- | --- |
-| **C4** — run summary | `Last run <time> \| reporting date … \| ccy … \| economic trades used … of …, legs … of … \| errors …, warnings … \| regulatory parameters CRE52-CRR-2026-10-09 \| inputs <fingerprint> \| <seconds> s`, plus `\| EAD withheld for N netting set(s)` when any. Other forms: `Last validation …`, `Last run … FAILED - …`, `Outputs cleared …` | The macro, at the end of each operation |
+| **C4** — run summary | `Last run <time> \| reporting date … \| ccy … \| economic trades used … of …, legs … of … \| errors …, warnings … \| regulatory parameters CRE52-CRR-2026-10-09 \| inputs <fingerprint> \| <seconds> s`, plus `\| EAD withheld for N netting set(s): …` when any, split by regime (for example `\| EAD withheld for 2 netting set(s): BCBS 2`, #276). Other forms: `Last validation …`, `Last run … FAILED - …`, `Outputs cleared …` | The macro, at the end of each operation |
 | **C5** — status | `Results current (inputs XXXXXXXX)`, `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.`, `No results: press Run SA-CCR.` or `Status unavailable: <reason>` | The formula `=ResultsStatusText(SACCR_RunInputs, NettingSets!$C:$Q, Trades!$C:$AA, Params!$1:$1048576)` |
 
 C5 is a formula, not a macro write, so Excel recalculates it whenever an input
@@ -115,8 +116,10 @@ comparison with the bank's figures. Details are on
 The in-workbook guide: seven "How to use" steps (enable macros, parameters,
 netting sets, trades, run, review, regime), the sign and input conventions
 (direction, sub-class, risk factor, notional, dates, nature, options), a
-methodology summary with a link to the one-page EAD reference card, the sheet
-list, the ten worksheet functions, and the scope and limitations.
+methodology summary, the sheet list, the ten worksheet functions, the scope and
+limitations, and the one-page EAD reference card as a picture at the foot of
+the sheet: the link in D23 jumps to it (README!C114) instead of opening GitHub
+(#283).
 
 <details>
 <summary>Screenshot: README sheet</summary>

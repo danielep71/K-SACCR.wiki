@@ -18,9 +18,8 @@ locators in both texts before any code depends on it, and a test case shows it.
 This page lists every recorded difference, what it does to the numbers, how
 the workbook handles it and which tests cover it.
 
-**Status as of 2026-10-16 (main `0a6138c`):** eight differences are recorded;
-pre-release, v1.0.0 in preparation
-([#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)). The CRR
+**Status at `v1.0.0`:** eight differences are recorded; version 1.0.0 was
+released on 2026-10-17 ([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)). The CRR
 side of each row is implemented but, like every CRR rule in v1.0.0, not
 numerically validated (see [Regulatory Basis](Regulatory-Basis)).
 
@@ -137,8 +136,12 @@ workbook treatment, the tests and the status of the source check.
 
 ![Basel_vs_CRR sheet of the workbook](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Basel_vs_CRR.png)
 
-The sheet is a summary in the workbook; the methodology's regime-differences
-table is the record that governs.
+Column G (same or different) is green when it starts with "Same" and red bold
+otherwise; column K (source check) is black for `VERIFIED` and red bold
+otherwise (conditional formatting,
+[#296](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/296)). The sheet
+is a summary in the workbook; the methodology's regime-differences table is
+the record that governs.
 
 ---
 

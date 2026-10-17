@@ -3,9 +3,9 @@
 <p align="center">
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
-![Status](https://img.shields.io/badge/Status-pre--release_1.0.0-6e7781?style=flat-square)
-![Released](https://img.shields.io/badge/Released-none-d73a49?style=flat-square)
-![Snapshot](https://img.shields.io/badge/Snapshot-2026--10--16-1f3a5f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
+![Tag](https://img.shields.io/badge/Tag-v1.0.0-2ea44f?style=flat-square)
+![Snapshot](https://img.shields.io/badge/Snapshot-2026--10--17-1f3a5f?style=flat-square)
 
 </p>
 
@@ -13,40 +13,38 @@
 
 ---
 
-## 📍 Status as of 2026-10-16 (main `0a6138c`)
+## 📍 Status at release 1.0.0 (`v1.0.0`, 2026-10-17)
 
-- **Nothing has been released.** There is no tag and no published workbook.
-  Everything is listed under *Unreleased* in the CHANGELOG, as the first
-  release, planned as `1.0.0` from `release/1.0.0`.
-- `main` and `release/1.0.0` are at `0a6138c` (merge of #266). Integration
-  into `main` is not a release.
+- **Version 1.0.0 is released.** The annotated tag `v1.0.0` is on commit
+  `87194e8`, and the
+  [GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)
+  carries the production workbook `K-SACCR_1.0.0.xlsm`, the user manual
+  `K-SACCR_User_Manual_1.0.0.pdf` and `SHA256SUMS.txt`. Check the hash before
+  unblocking the workbook
+  ([INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook)).
+- Development continues on the active release branch `release/1.0.1`
+  (milestone *v1.0.1 - Post release hardening*); `release/1.0.0` is closed.
+  Behaviour on the release branch can change until the next release; use the
+  `v1.0.0` tag or its workbook for stable results.
 - The engine implements EU CRR and Basel CRE52; only Basel rules covered by a
   published CRE99 output are **validated** (T01–T14). CRR is implemented and
   tested against illustrative values, not validated.
-- The latest recorded Excel run, `Test_RunAll` 8/8 PASS, was made by the
-  owner on 2026-10-16 on the source of #254 at `357a693`: development
-  evidence, not release certification.
-- Of the v1.0.0 milestone, only
-  [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46) is open.
-  Reconciliation and evidence export
-  ([#45](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/45)), the
-  stale-results fingerprint over relocated Params (#152) and the synchronizer
-  fixes (#159, #160) are **closed**.
 
 ---
 
-## 🧾 Remaining v1.0.0 work — #46 *Certify and package the first usable Excel release*
+## 🧾 Release 1.0.0 certification — [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)
 
-| Item | What it needs |
+| Item | Result at `87194e8` |
 | --- | --- |
-| Final package and source parity | Build the workbook from the final accepted candidate with the current manifest (24 production components: 7 standard + 17 document; 34 development: 17 + 17); keep clean-build logs, normalized export comparisons and exact source, template and workbook hashes |
-| Full lifecycle run | Fresh open, import, compile, run, validate, clear, save and reopen, plus the UI and export checks — manual **Export evidence** and `ExportEvidence_Silent`, including its refusal paths and unchanged-run reproducibility — on the owner's Windows Excel 64-bit host |
-| Full regression evidence | All eight suites' complete logs, counts, outcomes and restoration, bound to the candidate by the evidence record and validator; exact host build, bitness and references |
-| ~~Supported-size measurements~~ | **Done** ([#291](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/291)): 1,000 to 500,000 legs measured on the Windows 64-bit host, with an inflated UsedRange scenario; see [Getting Started › Portfolio size](Getting-Started#-portfolio-size) |
-| **Release report** | A one-off formatted report (XLSX or PDF) of the release: candidate commit, host, hashes, `Test_RunAll` and per-suite results, the demonstration run, the size measurements, the limitations, and where the logs are kept. It summarises the evidence; it does not replace it |
-| Documentation and publication | Final documentation, then tag and publish **only after the owner's authorisation** |
+| Compile | **PASS** |
+| Full regression | All eight suites **PASS**, each run on its own: 228 cases, 1,001 checks |
+| Release workbook source round trip | **PASS**: `K-SACCR_1.0.0.xlsm` holds exactly the source of the tag, 24 components (7 standard + 17 document), 0 differences |
+| Evidence validator | **Declared deviation**: against the evidence policy at the tag, the validator rejects the record (`EVIDENCE_INVALID`) only because that policy names `TEST_InputValidation`'s first case without the `input-` prefix the suite prints. The same record validates **PASS** against the policy as corrected in [#305](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/305), which ships after 1.0.0 |
+| Supported-size measurements | **Done** ([#291](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/291)): 1,000 to 500,000 legs measured on the Windows 64-bit host, with an inflated UsedRange scenario; see [Getting Started › Portfolio size](Getting-Started#-portfolio-size) |
 
-Until then, behaviour on the release branch can still change.
+The tag message and the release notes record this certification. A fix to a
+released version is published as a new patch release; a published release is
+never changed.
 
 ---
 
@@ -110,10 +108,11 @@ support matrix:
 
 Milestone assignment is planning, not delivery. The
 [milestones](https://github.com/danielep71/VBA-SACCR-Toolkit/milestones)
-hold the current scope; issues below were open on 2026-10-16.
+hold the current scope; issues below were open on 2026-10-17.
 
 | Milestone | Scope | Issues |
 | --- | --- | --- |
+| **v1.0.1** | Post-release hardening | [#308](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/308) 1.0.0 package checks left open by #46 (development round trip, published workbook used as a user would, one-off release report) · [#309](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/309) other risks in the benchmark portfolio |
 | **v1.1.0** | CSV import and staging for Trades and NettingSets | [#206](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/206) CSV contracts and templates · [#207](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/207) deterministic CSV parsing · [#208](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/208) staging worksheets · [#209](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/209) validation linked to Checks · [#210](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/210) corrections and repeatable Validate/Commit · [#211](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/211) atomic commit with rollback · [#212](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/212) regressions, evidence and docs |
 | **v1.2.0** | Excel Ribbon interface | [#213](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/213) RibbonX tab contract · [#214](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/214) RibbonX XML in the build · [#215](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/215) callbacks · [#216](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/216) command availability · [#217](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/217) remove the sheet buttons after parity · [#218](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/218) certification |
 | **v1.3.0** | Diagnostics and independent validation | [#220](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/220) engine separated from Excel I/O · [#81](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/81) stable Checks codes · [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100) independent second-source cross-check · [#165](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/165) randomised FormulaTest inputs · [#259](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/259) formatted run report (XLSX or PDF) next to the CSV evidence |
@@ -124,9 +123,6 @@ hold the current scope; issues below were open on 2026-10-16.
 | **v1.8.0** | Securities financing transactions | [#113](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/113) |
 | **v1.9.0** | Regulatory CVA risk | [#114](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/114) |
 | **v1.10.0** | Risk-weighted assets and capital | [#115](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/115) |
-
-The workbook-exported run report (#259) is a separate feature from the
-one-off release report of #46.
 
 ---
 

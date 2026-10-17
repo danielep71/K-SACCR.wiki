@@ -16,9 +16,8 @@ calculates, what the first release covers and leaves out, how a run is
 classified against the regulatory parameter set, what counts as validation, and
 what remains the user's responsibility.
 
-**Status as of 2026-10-16 (main `0a6138c`):** nothing has been released;
-version 1.0.0 is in preparation
-([#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)). The
+**Status at `v1.0.0`:** version 1.0.0 was released on 2026-10-17
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)). The
 methodology records no open decision at present.
 
 ---
@@ -68,7 +67,7 @@ The settled positions, from the methodology's
 | Cap and one-way agreements | Cap with C = NICA in both regimes; VM held on an unmargined set rejected; VM posted on an unmargined set kept in C under Basel, rejected under CRR | [#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39) |
 | Client clearing | Role N, CM or CLIENT; 5-day floor for CM in both regimes and for CLIENT under CRR only | #39 |
 | MPOR combinations | Disputes double F + N − 1; large or illiquid sets take 20 + N − 1 | #39 |
-| Margin-agreement structures | Several agreements in one netting set (`MIXED`) or one agreement over several (`SHARED`) are declared and rejected | 2026-10-09 / 2026-10-10, #33, #39 |
+| Margin-agreement structures | Several agreements in one netting set (`MIXED`) or one agreement over several (`SHARED`) are declared and rejected | #33, #39 |
 
 ---
 

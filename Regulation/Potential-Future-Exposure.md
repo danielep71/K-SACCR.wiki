@@ -17,8 +17,8 @@ page follows it from the multiplier down to each trade, then back up through
 buckets, hedging sets and asset classes, with every supervisory parameter the
 engine uses.
 
-**Status as of 2026-10-16 (main `0a6138c`):** pre-release; v1.0.0 in
-preparation ([#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)).
+**Status at `v1.0.0`:** version 1.0.0, released on 2026-10-17
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)).
 Parameter values as checked on 2026-10-09 and built into the parameter set
 `CRE52-CRR-2026-10-09`.
 

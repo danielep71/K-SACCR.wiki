@@ -96,7 +96,8 @@ changes macro security or Trust Center settings.
    window, run the entry point, copy the whole output into its own log
    (`harness.log`, `TEST_Formulas.log`, …) after a typed `CANDIDATE=` line.
    Keep a failing report as it is. Optionally run `Test_RunAll` last into
-   `summary.log`.
+   `summary.log`. `TEST_Benchmark` is not a suite of the policy: its output
+   is not part of the record.
 6. Note the harness `CLEANUP=` line and close the workbook.
 7. Hash the logs; write `host.json` from the record template.
 8. Validate:
@@ -128,7 +129,10 @@ non-passing or invalid record, 2 a command or output error.
 > prints more loses its first lines — the header and first `CASE` lines — and
 > its log fails validation (`EVIDENCE_INVALID`). `TEST_InputValidation`
 > prints 139 lines on a pass, so a failing run with more than about 60
-> `FAILURE=` lines overflows. Before copying, check the first line in the
+> `FAILURE=` lines overflows. `TEST_MainState` and `TEST_Reconcile` run the
+> workbook macros, whose run messages would overflow the window on their own;
+> both set `M_Main.gQuietLog` for their run, as `Test_RunAll` does (#303).
+> Before copying, check the first line in the
 > window is the suite's header; if not, keep the partial copy, note the
 > truncation in `session.log` and expect `EVIDENCE_INVALID`, never a pass.
 
@@ -146,15 +150,21 @@ exactly the source of one commit.
 
 ---
 
-## 📍 Where the evidence stands (2026-10-16)
+## 📍 Where the evidence stands (release 1.0.0)
 
-The latest recorded Excel run is the owner's `Test_RunAll` with **8 of 8
-suites passing** on 2026-10-16, on the source of
-[PR #254](https://github.com/danielep71/VBA-SACCR-Toolkit/pull/254) at
-`357a693` — development evidence, **not** release certification. The final
-evidence bundle for the identified v1.0.0 package is part of the remaining
-work in [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46) (see
-[Open Items and Limitations](Open-Items-and-Limitations)).
+Release 1.0.0 was certified in Excel at
+[`87194e8`](https://github.com/danielep71/VBA-SACCR-Toolkit/commit/87194e8f26981b8efe16c17881d840e41e617cfb),
+the commit tagged `v1.0.0`
+([#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)): compile
+**PASS**; all eight suites **PASS**, each run on its own (228 cases, 1,001
+checks); the release workbook's source round trip **PASS** (24 components).
+One deviation is declared: the evidence validator rejects the record against
+the policy at the tag (`EVIDENCE_INVALID`) only because that policy names
+`TEST_InputValidation`'s first case without the `input-` prefix the suite
+prints; the same record validates **PASS** against the corrected policy
+([#305](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/305), after
+1.0.0). The tag message and the release notes record the certification; see
+[Open Items and Limitations](Open-Items-and-Limitations).
 
 ---
 

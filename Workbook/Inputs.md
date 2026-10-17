@@ -12,7 +12,7 @@
 > 📌 **Guide, not policy.** The [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix) of the methodology and the template govern; where this page differs, the repository wins.
 
 The three input sheets, **Params**, **NettingSets** and **Trades**, column by
-column as the template at main `0a6138c` lays them out, with what the engine
+column as the template at `v1.0.0` lays them out, with what the engine
 does with each value. Yellow cells are inputs; every input column has data
 validation with an input message, but the engine checks every value again,
 because data validation does not stop pasted values.
@@ -51,12 +51,12 @@ value gives a warning; with different values it stops the run.
 | `Alpha` | 1.4 | > 0 | Default 1.4, warning | CRE52.1; CRR Art. 274(2) |
 | `MultiplierFloor` | 0.05 | ≥ 0 and < 1 | Default 0.05, warning | CRE52.23 |
 | `DaysPerYear` | 365 | 360 to 366 | Default 365, warning | Day count for S, E, M, T (a convention) |
-| `BusinessDaysPerYear` | 250 | Whole number 200 to 366 | Default 250, warning | CRE52.48, 52.52 |
+| `BusinessDaysPerYear` | 250 | Whole number 200 to 366 | Default 250, warning | CRE52.49, 52.53; CRR Art. 279c(1) |
 | `MinMaturityBD` | 10 | Whole number 0 to 250 | Default 10, warning | Floor on M, unmargined MF (CRE52.48) |
 | `SDFloorBD` | 10 | Whole number 0 to 250 (0 = none) | Default 10, warning | Floor on the supervisory duration (CRE52.34; CRR Art. 279b) |
 | `MPORFloorBilateral` | 10 | Whole number 1 to 250 | Default 10, warning | CRE52.50 |
-| `MPORFloorCleared` | 5 | Whole number 1 to 250 | Default 5, warning | CRE54 (client clearing) |
-| `MPORFloorLarge` | 20 | Whole number 1 to 250 | Default 20, warning | CRE52.50 |
+| `MPORFloorCleared` | 5 | Whole number 1 to 250 | Default 5, warning | CRE54.12; CRR Art. 279c(1)(b) (client clearing) |
+| `MPORFloorLarge` | 20 | Whole number 1 to 250 | Default 20, warning | CRE52.51; CRR Art. 285(3) |
 | `BasisFactor` | 0.5 | 0 to 1 | Default 0.5, warning | CRE52.46 |
 | `VolatilityFactor` | 5 | 0 to 10 | Default 5, warning | CRE52.47 |
 | `IRCorrBucket12` | 0.7 | 0 to 1, valid correlation matrix | Default 0.7, warning | CRE52.57 |
@@ -151,7 +151,7 @@ negative = posted. The template holds 17 netting sets.
 | I | Margin disputes (Y/N) | `Y`, `N` | `N` | `Y` doubles the MPOR: 2 × (F + N − 1) in both regimes |
 | J | MPOR override (BD) | Whole number > 0 | None | Used only if not below the computed MPOR; otherwise the floor applies, with a warning |
 | K | Net VM held (+) / posted (−) | Number | 0 | VM held on an unmargined set is rejected. VM posted on an unmargined set: BCBS keeps it in C as a one-way agreement (information line); CRR rejects it — enter the set as margined |
-| L | NICA | Number | 0 | Net independent collateral amount (CRE52.13); C of the cap |
+| L | NICA | Number | 0 | Net independent collateral amount; leave out posted collateral that is segregated and bankruptcy remote (CRE52.17); C of the cap |
 | M | Threshold TH | ≥ 0 | 0 | Margined RC floor TH + MTA − NICA |
 | N | MTA | ≥ 0 | 0 | As above |
 | O | Alpha override | > 0 | Params `Alpha` | Any value other than 1.4 makes the run `WHAT-IF` |
@@ -195,7 +195,7 @@ data but no Trade ID is rejected and makes its netting set `INCOMPLETE`.
 | T | Option expiry (T) | Date | Options: latest exercise date |
 | U | Underlying price P | Number | Options; may be negative before the lambda shift |
 | V | Strike K | Number | Options; may be negative before the lambda shift |
-| W | Lambda shift | ≥ 0 | **BCBS only** (CRE52.40 FAQ). Under CRR the RTS lambda is computed and this input is ignored with a warning |
+| W | Lambda shift | ≥ 0 | Added to both P and K in the delta; enter it when P or K can be zero or negative (CRE52.40 FAQ2). Under CRR, IR and commodity options use the RTS lambda instead; a different value entered here is ignored with a warning |
 | X | Attachment A | 0 to < 1 | CDO tranches |
 | Y | Detachment D | > A, ≤ 1 | CDO tranches; nth-to-default as A = (n − 1)/k, D = n/k |
 | Z | Economic trade ID | Text without `\|` or `#` | Legs of one economic trade share it; blank = the row is a whole trade |

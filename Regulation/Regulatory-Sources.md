@@ -16,7 +16,7 @@ recorded version, and keeps a copy of each checked version in the repository
 with its SHA-256 hash. This page lists those texts, what each is relied on for,
 when it was checked, and what has deliberately not been checked.
 
-**Status as of 2026-10-16 (main `0a6138c`).** A source register is a record of
+**Status at `v1.0.0`.** A source register is a record of
 what the methodology was checked against. It is not a legal opinion, and citing
 a text does not validate the numbers the engine produces from it; that is the
 job of the [test cases](Worked-Examples).
@@ -158,8 +158,8 @@ output with the table:
 python -c "import glob,hashlib;[print(hashlib.sha256(open(f,'rb').read()).hexdigest(),f) for f in sorted(glob.glob('docs/methodology/sources/*')) if not f.endswith('README.md')]"
 ```
 
-For this page the six hashes were recomputed on `main` at `0a6138c`; all six
-match the table.
+For this page the six hashes were recomputed at `v1.0.0`; all six match the
+table.
 
 ### 📏 Rules for the copies
 

@@ -18,8 +18,8 @@ This page gives both factors, every MPOR floor the engine applies, how
 remargining, disputes and large or illiquid netting sets change the MPOR, and
 where the engine's choice is a recorded decision.
 
-**Status as of 2026-10-16 (main `0a6138c`):** pre-release; v1.0.0 in
-preparation ([#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)).
+**Status at `v1.0.0`:** version 1.0.0, released on 2026-10-17
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)).
 
 ---
 

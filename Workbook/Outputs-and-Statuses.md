@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Statuses](https://img.shields.io/badge/Statuses-VALID_%C2%B7_INVALID_%C2%B7_INCOMPLETE_%C2%B7_NO_TRADES-1f3a5f?style=flat-square)
 ![Totals](https://img.shields.io/badge/Totals-one_per_regime-0969da?style=flat-square)
-![Status](https://img.shields.io/badge/Status-pre--release_1.0.0-6e7781?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
 
 </p>
 
@@ -31,7 +31,7 @@ status in C5.
 | D | Counterparty | From NettingSets |
 | E | Regime | `CRR` or `BCBS` used for the set |
 | F | Margined | `Y` / `N` |
-| G | Trades | Valid trade legs |
+| G | Trades used | Valid trade legs |
 | H | MPOR (BD) | Margined sets only |
 | I | V (sum MtM) | Sum of the trades' MtM in reporting currency |
 | J | C (VM + NICA) | Collateral |
@@ -143,17 +143,18 @@ notional in an unmargined set. An `EXCLUDED` trade has only its reasons in
 ## 🧱 HedgingSets and Buckets
 
 **HedgingSets** (header row 5): NettingSetID, Asset class, Hedging set,
-Trades, D1 (<1y), D2 (1-5y), D3 (>5y), Effective notional (IR / FX / OT),
+Trades, D1 (<1y; CRR <=1y), D2 (1-5y), D3 (>5y), Effective notional (IR / FX / OT),
 Systematic: sum rho × A, Idiosyncratic: sqrt(sum (1−rho²) A²), Hedging-set
-add-on, Add-on unmargined, Basis, SF (IR / FX / OT). Margined sets are shown
+add-on, Add-on unmargined, Figures basis, SF effective (IR / FX / OT). Margined sets are shown
 with the margined maturity factor; *Add-on unmargined* always shows the
 unmargined add-on used for the cap.
 
 **Buckets** (header row 5): NettingSetID, Asset class, Hedging set,
-Bucket / entity / type, Trades, SF, Correlation, Effective notional
+Bucket / entity / type, Trades, SF (effective), Correlation, Effective notional
 unmargined and margined, Entity / type add-on unmargined and margined. A
 bucket is an IR maturity bucket (on E), an FX currency pair, a credit or
-equity reference entity, or a commodity type.
+equity reference entity, a commodity type, or an other-risks primary risk
+driver.
 
 <details>
 <summary>Screenshots: HedgingSets and Buckets</summary>
@@ -215,11 +216,12 @@ statement that every input is valid, nor a regulatory approval.
 ### C4: run summary
 
 ```text
-Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 74A6C31F | <seconds> s | EAD withheld for 2 netting set(s)
+Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 74A6C31F | <seconds> s | EAD withheld for 2 netting set(s): BCBS 2
 ```
 
 The figures are those the repository records for the demonstration run; the
-time and duration change at every run. Other forms:
+time and duration change at every run. The withheld netting sets are split
+by regime, for example `BCBS 1, CRR 1` (#276). Other forms:
 `Last validation … | outputs cleared: press Run SA-CCR to calculate`,
 `Last run … FAILED - see Checks sheet (N errors)`,
 `Last run … FAILED - error …` and `Outputs cleared …`.

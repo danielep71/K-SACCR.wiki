@@ -233,7 +233,7 @@ new values. Portfolio-level tests are on TestCatalogue (see
 | 7–9 | `SACCR_SupervisoryDuration` | S=0 E=10; S=1 E=11; floor 10/250 |
 | 10–12 | `SACCR_MaturityFactor` | M = 0.75; M = 3 days (floor); margined, MPOR 10 |
 | 13–15 | `SACCR_OptionDelta` | Bought put; sold call; with lambda shift |
-| 16 | `SACCR_CDODelta` | 3–6% tranche, long |
+| 16 | `SACCR_CDODelta` | 3–6% tranche, protection bought |
 | 17 | `SACCR_IREffectiveNotional` | CRE99 Example 1, USD |
 | 18 | `SACCR_FactorAggregation` | CRE99 Example 2 |
 | 19–20 | `SACCR_Multiplier` | V − C = −20; V − C > 0 |
