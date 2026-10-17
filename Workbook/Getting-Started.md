@@ -19,7 +19,8 @@ template and the exported VBA source of one commit.
 
 > ⚠️ VBA runs with your Office permissions. Review the source, follow your
 > organisation's macro policy, never enable macros in an untrusted workbook,
-> and use **synthetic data only**.
+> and keep **real portfolio data** out of the repository, issues and pull
+> requests.
 
 ---
 
@@ -59,6 +60,31 @@ COM component or `Scripting.Dictionary` is needed.
 | Python 3.10 or later | `python tools/check.py` (standard library only) |
 | Windows PowerShell, as shipped with Windows | The synchronizer `tools/Sync-SACCR-VBA.cmd`; not needed for a manual import |
 | Microsoft Excel for Windows | Importing, compiling and running the VBA |
+
+### ⚡ Portfolio size
+
+Measured by the owner on 2026-10-17 with the `TEST_Benchmark` module on the
+supported 64-bit host
+([#291](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/291)):
+synthetic CRR portfolios in netting sets of 500 legs, every leg used and every
+netting set `VALID`.
+
+| Legs | Netting sets | Engine run |
+| ---: | ---: | ---: |
+| 1,000 | 2 | 0.31 s |
+| 10,000 | 20 | 1.62 s |
+| 50,000 | 100 | 8.50 s |
+| **500,000** | **1,000** | **113.93 s** |
+
+- No fixed trade limit: 500,000 is the largest size measured, not a cap. The
+  time grows about linearly with the legs; it depends on the machine.
+- The Trades dropdowns and validation cover rows 5 to 5,000 only; rows below
+  calculate the same way but are entered without validation.
+- A used range that reaches far below the data slows every run (1,000 legs
+  took 2.20 s with the used range inflated to row 100,005, against 0.31 s):
+  delete stray rows, not just their contents, and save.
+
+Details: [INSTALLATION.md › Portfolio size](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#portfolio-size).
 
 ---
 

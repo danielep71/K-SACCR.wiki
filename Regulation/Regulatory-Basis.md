@@ -209,7 +209,7 @@ stay with the user:
 | Enter one notional and one maturity for amortising, leveraged, multi-exchange or resetting trades | Notional and dates as described in the support matrix | CRE52.37; CRR Art. 279b(2), 279c(2) |
 | Enter a lambda for Basel options on negative or near-zero rates or prices | Lambda shift column (Basel); computed under CRR | CRE52.40 FAQ |
 | Supply FX rates; keep the reporting currency's rate at 1 | FX table on Params | Decision 6 |
-| Use synthetic data in the repository | Fixtures and examples | [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md) |
+| Keep real portfolio data out of the repository | Fixtures and examples | [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md) |
 
 ---
 

@@ -9,6 +9,7 @@
 [![Status](https://img.shields.io/badge/Status-Pre--release_1.0.0-6e7781?style=flat-square)](Open-Items-and-Limitations)
 [![Regression](https://img.shields.io/badge/Regression-228_cases_%C2%B7_1001_checks-2ea44f?style=flat-square)](Test-Catalogue)
 [![Evidence](https://img.shields.io/badge/Published_checks-CRE99_T01--T14-0969da?style=flat-square)](Validation-Approach)
+[![Scale](https://img.shields.io/badge/Scale-500%2C000_trades_in_under_2_min-1f6feb?style=flat-square)](Getting-Started#-portfolio-size)
 [![License](https://img.shields.io/badge/License-MPL_2.0-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/LICENSE)
 
 </div>
@@ -24,7 +25,10 @@ K-SACCR calculates the SA-CCR exposure at default of derivative netting sets
 under the **EU CRR** (default) and **Basel CRE52**, chosen per netting set, and
 shows every step from trade to EAD so that a bank's own figures can be checked
 and reconciled. It is a workbook with reviewable VBA source: no add-in, no DLL,
-no installer. Use synthetic data only.
+no installer, and no real portfolio data in the repository. A synthetic
+portfolio of **500,000 trade legs** in 1,000 netting sets calculates in
+**under two minutes** on the owner's 64-bit Excel host
+([portfolio size](Getting-Started#-portfolio-size)).
 
 **Status as of 2026-10-16 (main `0a6138c`):** nothing has been released.
 Version 1.0.0 is being prepared on the release branch; the remaining work is

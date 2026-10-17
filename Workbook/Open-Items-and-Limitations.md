@@ -42,7 +42,7 @@
 | Final package and source parity | Build the workbook from the final accepted candidate with the current manifest (24 production components: 7 standard + 17 document; 34 development: 17 + 17); keep clean-build logs, normalized export comparisons and exact source, template and workbook hashes |
 | Full lifecycle run | Fresh open, import, compile, run, validate, clear, save and reopen, plus the UI and export checks — manual **Export evidence** and `ExportEvidence_Silent`, including its refusal paths and unchanged-run reproducibility — on the owner's Windows Excel 64-bit host |
 | Full regression evidence | All eight suites' complete logs, counts, outcomes and restoration, bound to the candidate by the evidence record and validator; exact host build, bitness and references |
-| **Supported-size measurements** | Measure and publish the supported portfolio-size envelope on the available Windows 64-bit host, **including an inflated UsedRange scenario**; performance claims only from measurements |
+| ~~Supported-size measurements~~ | **Done** ([#291](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/291)): 1,000 to 500,000 legs measured on the Windows 64-bit host, with an inflated UsedRange scenario; see [Getting Started › Portfolio size](Getting-Started#-portfolio-size) |
 | **Release report** | A one-off formatted report (XLSX or PDF) of the release: candidate commit, host, hashes, `Test_RunAll` and per-suite results, the demonstration run, the size measurements, the limitations, and where the logs are kept. It summarises the evidence; it does not replace it |
 | Documentation and publication | Final documentation, then tag and publish **only after the owner's authorisation** |
 
@@ -63,7 +63,10 @@ support matrix:
 - No automated check compiles VBA or runs Excel; Excel evidence is manual and
   covers one **64-bit Windows** host. 32-bit is best effort and untested;
   Excel for Mac and for the web are not supported.
-- The supported portfolio size has not been measured yet (#46).
+- Portfolio size: 500,000 legs calculated in under two minutes on one host;
+  the Trades dropdowns and validation cover rows 5 to 5,000 only, and an
+  inflated used range slows every run
+  ([portfolio size](Getting-Started#-portfolio-size)).
 
 ### Not calculated
 
