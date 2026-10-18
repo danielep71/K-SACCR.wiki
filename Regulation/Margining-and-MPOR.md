@@ -87,7 +87,7 @@ Results for margined netting sets only.
 | --- | --- | --- | --- | --- |
 | Bilateral | `N` | 10 | 10 | CRR Art. 285(2)(b); CRE52.50(1) |
 | Clearing member facing its client | `CM` | **5** | **5** | CRR Art. 279c(1)(b); CRE54.12 |
-| Client facing its clearing member | `CLIENT` | **5** | **10** | CRR Art. 279c(1)(b); CRE54.14, CRE54.8(2) |
+| Client facing its clearing member | `CLIENT` | **5** | **10** | CRR Art. 279c(1)(b); CRE54.14–.17, CRE54.8(2) |
 | More than 5,000 trades, illiquid collateral or a hard-to-replace OTC derivative | any, flag `Y` | 20 | 20 | CRR Art. 285(3); CRE52.51(1)–(2) |
 
 The floors are the Params values `MPORFloorBilateral` (10),
@@ -98,9 +98,14 @@ run [`WHAT-IF`](Regulatory-Basis).
 The CRR tells an institution "acting either as the client or as the clearing
 member" to replace the 10-day minimum with five business days
 (Art. 279c(1)(b)). Basel gives five days only to the clearing member facing its
-client (CRE54.12); a client facing its clearing member takes the clearing
-member's treatment towards a CCP (CRE54.14), whose minimum MPOR is ten days
-(CRE54.8(2)). A Basel `CLIENT` netting set therefore keeps 10 days, with an
+client (CRE54.12). A client facing its clearing member takes the clearing
+member's treatment towards a CCP only if the two conditions of CRE54.15 are
+met (CRE54.14); that treatment's minimum MPOR of ten days is stated for OTC
+derivatives (CRE54.8(2)); CRE54.16 changes only the risk weight, to 4%, when
+just the protection against a joint default of the clearing member and another
+client is missing. If CRE54.14 to CRE54.16 are not met, the exposure is a
+bilateral trade (CRE54.17), with the bilateral floors of CRE52.50. A Basel
+`CLIENT` netting set therefore keeps 10 days, with an
 `INFO` line on Checks. This is one of the eight recorded
 [regime differences](Basel-vs-CRR). Whether the arrangement is eligible is the
 user's to check.
