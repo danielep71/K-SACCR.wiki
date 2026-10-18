@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Reconciliation](https://img.shields.io/badge/Reconciliation-netting_set_%C2%B7_trade_leg-0969da?style=flat-square)
 ![Evidence](https://img.shields.io/badge/Evidence-CSV_%3B_UTF--8-1f3a5f?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
 
 </p>
 

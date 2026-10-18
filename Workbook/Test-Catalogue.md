@@ -4,15 +4,15 @@
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Suites](https://img.shields.io/badge/Suites-8-2ea44f?style=flat-square)
-![Cases](https://img.shields.io/badge/Cases-228-2ea44f?style=flat-square)
-![Checks](https://img.shields.io/badge/Checks-1001-2ea44f?style=flat-square)
+![Cases](https://img.shields.io/badge/Cases-230-2ea44f?style=flat-square)
+![Checks](https://img.shields.io/badge/Checks-1033-2ea44f?style=flat-square)
 ![Published](https://img.shields.io/badge/Published-T01--T14-0969da?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md), the expected files in [`tests/expected/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/expected) and [`.github/excel-evidence-policy.json`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/.github/excel-evidence-policy.json) govern; where this page differs, the repository wins.
 
-The tests of K-SACCR at `v1.0.0`: the **28 catalogue IDs** T01–T28
+The tests of K-SACCR at `v1.0.1`: the **28 catalogue IDs** T01–T28
 ported from the prototype workbook's TestCatalogue sheet (#59), the **eight
 Excel suites** with their case and check counts, how to run them, and the
 TestCatalogue sheet in the workbook. Only T01–T14 are `published` values;
@@ -98,13 +98,13 @@ Excel**.
 | ---: | --- | --- | --- | ---: | ---: |
 | 1 | `TEST_Harness` | `TEST_Harness.RunTests` | Worksheet-function regression with a completeness and cleanup verdict (checks = assertions) | 4 | 6 |
 | 2 | `TEST_Formulas` | `TEST_Formulas.RunFormulaTests` | Domain and Excel-error contract of every `SACCR_*` function | 9 | 82 |
-| 3 | `TEST_MainState` | `TEST_MainState.RunMainStateTests` | Excel state, stale-result detection, failure paths of the macros, output-table names | 28 | 491 |
+| 3 | `TEST_MainState` | `TEST_MainState.RunMainStateTests` | Excel state, stale-result detection, failure paths of the macros, output-table names | 29 | 501 |
 | 4 | `TEST_Cases` | `TEST_Cases.RunCaseTests` | The numerical cases generated from `tests/fixtures/` and `tests/expected/` | 20 | 39 |
 | 5 | `TEST_InputValidation` | `TEST_InputValidation.RunInputValidationTests` | Rejection of malformed inputs and the input conventions | 133 | 209 |
 | 6 | `TEST_Aggregation` | `TEST_Aggregation.RunAggregationTests` | Row-order independence and offsets | 11 | 11 |
 | 7 | `TEST_Invariants` | `TEST_Invariants.RunInvariantTests` | Relations every result must satisfy | 4 | 23 |
-| 8 | `TEST_Reconcile` | `TEST_Reconcile.RunReconcileTests` | Netting-set and trade-leg reconciliation, and the evidence export | 19 | 140 |
-| | **Total** | | | **228** | **1001** |
+| 8 | `TEST_Reconcile` | `TEST_Reconcile.RunReconcileTests` | Netting-set and trade-leg reconciliation, and the evidence export | 20 | 162 |
+| | **Total** | | | **230** | **1033** |
 
 On 32-bit Excel `TEST_Formulas` skips two `LongLong` checks (80). Suites 4–7
 need `TEST_CaseRunner`; suites 2–8 run the real engine or write to sheets, so
@@ -171,24 +171,25 @@ Test_RunAll
 It runs the eight suites in the order above and prints one line per suite,
 the failure lines of a suite that failed, and a final `RESULT=` line. An error
 raised by a suite counts as its failure and the next suite still runs. The
-owner's run of 2026-10-16 recorded in the README:
+owner's run at the certification of 1.0.1, after the eight suites had each
+been run on their own:
 
 ```text
-SACCR TEST SUMMARY 2026-10-16 19:21:01
+SACCR TEST SUMMARY 2026-10-18 18:17:50
   PASS  TEST_Harness          completeness=COMPLETE; cases=4; assertions=6; failures=0; cleanup=PASS  (0,0 s)
-  PASS  TEST_Formulas         cases=9; checks=82; failures=0  (0,2 s)
-  PASS  TEST_MainState        cases=28; checks=491; failures=0; caller_state=RESTORED  (38,8 s)
-  PASS  TEST_Cases            cases=20; checks=39; failures=0; restore=PASS  (4,1 s)
-  PASS  TEST_InputValidation  cases=133; checks=209; failures=0; restore=PASS  (18,5 s)
-  PASS  TEST_Aggregation      cases=11; checks=11; failures=0; restore=PASS  (2,9 s)
+  PASS  TEST_Formulas         cases=9; checks=82; failures=0  (0,1 s)
+  PASS  TEST_MainState        cases=29; checks=501; failures=0; caller_state=RESTORED  (18,6 s)
+  PASS  TEST_Cases            cases=20; checks=39; failures=0; restore=PASS  (3,0 s)
+  PASS  TEST_InputValidation  cases=133; checks=209; failures=0; restore=PASS  (15,0 s)
+  PASS  TEST_Aggregation      cases=11; checks=11; failures=0; restore=PASS  (2,8 s)
   PASS  TEST_Invariants       cases=4; checks=23; failures=0; restore=PASS  (1,5 s)
-  PASS  TEST_Reconcile        cases=19; checks=140; failures=0  (9,2 s)
-RESULT=PASS; suites=8; passed=8; failed=0; seconds=75,2
+  PASS  TEST_Reconcile        cases=20; checks=162; failures=0  (8,7 s)
+RESULT=PASS; suites=8; passed=8; failed=0; seconds=49,8
 ```
 
-That run is **development evidence**. Release 1.0.0 was certified at
-`87194e8` with each of the eight suites run on its own, all passing (228 cases,
-1,001 checks; see [Open Items and Limitations](Open-Items-and-Limitations)).
+Release 1.0.1 was certified at `31222d1` with each of the eight suites run on
+its own, all passing (230 cases, 1,033 checks; see
+[Open Items and Limitations](Open-Items-and-Limitations)).
 The summary is an index: the Excel evidence record needs each suite's own full
 log (see [Validation Approach](Validation-Approach)).
 

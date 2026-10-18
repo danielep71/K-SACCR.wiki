@@ -12,7 +12,7 @@
 > 📌 **Guide, not policy.** The [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix) of the methodology and the template govern; where this page differs, the repository wins.
 
 The three input sheets, **Params**, **NettingSets** and **Trades**, column by
-column as the template at `v1.0.0` lays them out, with what the engine
+column as the template at `v1.0.1` lays them out, with what the engine
 does with each value. Yellow cells are inputs; every input column has data
 validation with an input message, but the engine checks every value again,
 because data validation does not stop pasted values.

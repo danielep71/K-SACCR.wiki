@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Excel](https://img.shields.io/badge/Excel-Windows_64--bit-217346?style=flat-square&logo=microsoft-excel&logoColor=white)
 ![Python](https://img.shields.io/badge/Checks-Python_3.10+-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
 
 </p>
 
@@ -13,7 +13,7 @@
 
 This page takes you from a fresh clone to a compiled workbook that has run the
 demonstration portfolio and, if you want, the eight test suites. Version
-1.0.0 was released on 2026-10-17: you can either **download the released
+1.0.1 was released on 2026-10-18: you can either **download the released
 workbook** (see [below](#-released-workbook)) or **build** one from the
 macro-free template and the exported VBA source of one commit, as the steps
 after it describe.
@@ -27,20 +27,20 @@ after it describe.
 
 ## 📦 Released workbook
 
-The [1.0.0 release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)
-carries `K-SACCR_1.0.0.xlsm`, a **production** workbook (the template and the
-engine and sheet macros of `src/` at `v1.0.0`, without the test modules, with
-the demonstration portfolio), the user manual `K-SACCR_User_Manual_1.0.0.pdf`
+The [1.0.1 release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)
+carries `K-SACCR_1.0.1.xlsm`, a **production** workbook (the template and the
+engine and sheet macros of `src/` at `v1.0.1`, without the test modules, with
+the demonstration portfolio), the user manual `K-SACCR_User_Manual_1.0.1.pdf`
 and `SHA256SUMS.txt`.
 
-1. Download `K-SACCR_1.0.0.xlsm` and `SHA256SUMS.txt`.
+1. Download `K-SACCR_1.0.1.xlsm` and `SHA256SUMS.txt`.
 2. Check the workbook's SHA-256 in PowerShell, in the download folder, with
-   `Get-FileHash .\K-SACCR_1.0.0.xlsm -Algorithm SHA256`; it must equal the
-   line for `K-SACCR_1.0.0.xlsm` in `SHA256SUMS.txt` (letter case aside). If
+   `Get-FileHash .\K-SACCR_1.0.1.xlsm -Algorithm SHA256`; it must equal the
+   line for `K-SACCR_1.0.1.xlsm` in `SHA256SUMS.txt` (letter case aside). If
    it differs, delete the file.
 3. Only after the hash check, and if your macro policy allows it, unblock the
    file (right-click → **Properties** → **Unblock**, or
-   `Unblock-File .\K-SACCR_1.0.0.xlsm`), open it and enable macros.
+   `Unblock-File .\K-SACCR_1.0.1.xlsm`), open it and enable macros.
 
 Then go to step 6, *Run the demonstration portfolio*. Details:
 [INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook).
@@ -117,15 +117,15 @@ Details: [INSTALLATION.md › Portfolio size](https://github.com/danielep71/VBA-
 ```sh
 git clone https://github.com/danielep71/VBA-SACCR-Toolkit.git
 cd VBA-SACCR-Toolkit
-git switch --detach v1.0.0
+git switch --detach v1.0.1
 python tools/check.py
 ```
 
 All gates must pass; reports go to the ignored `test-results/` folder. The
 gates are static: they never compile VBA or open Excel (see
-[Validation Approach](Validation-Approach)). `v1.0.0` is the released source;
+[Validation Approach](Validation-Approach)). `v1.0.1` is the released source;
 for current development, switch to the active release branch,
-`release/1.0.1`, instead.
+`release/1.0.2`, instead.
 
 Use a **clone**. Do not use **Code → Download ZIP** (the archive omits
 repository plumbing, so the checks do not behave as documented) and do not
@@ -251,7 +251,7 @@ records:
 | Netting sets with EAD withheld | 2 |
 | Total EAD CRR | 48,595,558 |
 | Total EAD BCBS | 40,784,020 |
-| Input fingerprint | `74A6C31F` |
+| Input fingerprint | `7B68D18F` |
 | Run class | `REGULATORY` (parameter set `CRE52-CRR-2026-10-09`) |
 
 The five errors are deliberate: three trades are excluded and two netting sets
@@ -260,7 +260,7 @@ by regime (#276):
 `EAD withheld for 2 netting set(s) with rejected trades or invalid inputs: BCBS 2.`
 The two totals are never added together. Then read [Outputs and Statuses](Outputs-and-Statuses): the
 Results status cell C5 should start with `Inputs unchanged since the last run
-(inputs 74A6C31F)` (in 1.0.0: `Results current (inputs 74A6C31F)`).
+(inputs 7B68D18F)` (in 1.0.0: `Results current (inputs …)`).
 
 <details>
 <summary>Screenshot: Results after the demonstration run</summary>

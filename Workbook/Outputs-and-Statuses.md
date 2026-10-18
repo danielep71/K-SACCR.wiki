@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Statuses](https://img.shields.io/badge/Statuses-VALID_%C2%B7_INVALID_%C2%B7_INCOMPLETE_%C2%B7_NO_TRADES-1f3a5f?style=flat-square)
 ![Totals](https://img.shields.io/badge/Totals-one_per_regime-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
 
 </p>
 

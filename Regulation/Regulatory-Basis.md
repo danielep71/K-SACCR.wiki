@@ -16,8 +16,8 @@ calculates, what the first release covers and leaves out, how a run is
 classified against the regulatory parameter set, what counts as validation, and
 what remains the user's responsibility.
 
-**Status at `v1.0.0`:** version 1.0.0 was released on 2026-10-17
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)). The
+**Status at `v1.0.1`:** version 1.0.1 was released on 2026-10-18
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)). The
 methodology records no open decision at present.
 
 ---
@@ -61,7 +61,7 @@ The settled positions, from the methodology's
 | Day count | S, E, M and T in years of 365 calendar days (`DaysPerYear`); floors and MPOR in business days of 250 a year (`BusinessDaysPerYear`); no holiday calendars | #33 |
 | Currency | Amounts are converted into the reporting currency with the FX table on Params, whose rates the user supplies | #33 |
 | Test cases | VBA generated from the JSON test files by a checked tool; cases run through the input sheets | [#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44) |
-| Evidence | v1.0.0 validates rules only with the `published` values of CRE99; no `independent` values | #44 |
+| Evidence | v1.0.1 validates rules only with the `published` values of CRE99; no `independent` values | #44 |
 | Interest-rate aggregation | Basel: formula with offsets or sum of absolute bucket values (`IRBucketOffset`); CRR: formula with offsets only | #33 |
 | Open treatments | Climatic conditions 18%; no unrated credit sub-class; one other-risks hedging set per identical primary risk driver; inflation as interest rate (`EUR-INFL`); optional reductions for sold options and sold protection not applied | #33 |
 | Cap and one-way agreements | Cap with C = NICA in both regimes; VM held on an unmargined set rejected; VM posted on an unmargined set kept in C under Basel, rejected under CRR | [#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39) |
@@ -73,7 +73,7 @@ The settled positions, from the methodology's
 
 ## 🗂️ First-release scope
 
-What v1.0.0 calculates, in summary. The full
+What v1.0.1 calculates, in summary. The full
 [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
 says how each item is entered.
 
@@ -94,12 +94,12 @@ where it can be declared, the netting set is rejected. The
 [milestones](https://github.com/danielep71/VBA-SACCR-Toolkit/milestones) hold the
 current schedule.
 
-| Item | Treatment in v1.0.0 | Planned in |
+| Item | Treatment in v1.0.1 | Planned in |
 | --- | --- | --- |
 | Digital options | No digital instrument; option legs are an ordinary combination (neither the CRR payoff-sized collar nor the Basel cap of the effective notional is applied) | [#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120), v1.4.0 |
 | Simplified SA-CCR (CRR Art. 281) | Cannot be entered | [#107](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/107), v1.5.0 |
 | Original exposure method (CRR Art. 282) | Cannot be entered | [#111](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/111), v1.6.0 |
-| Exposures to central counterparties, default fund | Cannot be entered | [#112](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/112), v1.7.0 |
+| Exposures to central counterparties, default fund | Cannot be entered | [#112](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/112), v1.0.2 |
 | Securities financing transactions | Cannot be entered | [#113](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/113), v1.8.0 |
 | CVA | Cannot be entered | [#114](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/114), v1.9.0 |
 | Risk-weighted assets | Cannot be entered | [#115](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/115), v1.10.0 |
@@ -159,12 +159,12 @@ lists each difference, so the result can be read as a sensitivity.
 
 ## ✅ Validation boundary
 
-Release 1.0.0 validates rules only with values printed in
+Release 1.0.1, like 1.0.0, validates rules only with values printed in
 a registered source, and the only such values are the Basel worked examples of
 CRE99, tests **T01–T14**. The project has one maintainer, who also wrote the code
 under test, so there are no `independent` values. Because the published
 examples are Basel examples, **every CRR rule is implemented but not
-numerically validated** in v1.0.0, and the release says so. A later release
+numerically validated** in v1.0.1, and the release says so. A later release
 cross-checks the results against a second source
 ([#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)).
 

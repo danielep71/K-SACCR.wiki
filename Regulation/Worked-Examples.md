@@ -13,12 +13,12 @@
 
 The worked examples are the numerical test cases of K-SACCR: five Basel
 examples printed in CRE99, whose values are the only `published` evidence of
-v1.0.0, and a set of illustrative cases that show the CRR rules and the engine's
+v1.0.1, and a set of illustrative cases that show the CRR rules and the engine's
 behaviour. Each case is a JSON fixture with one expected file per regime; the
 generated module `TEST_Cases` runs them in Excel through the input sheets.
 
-**Status at `v1.0.0`:** version 1.0.0, released on 2026-10-17
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)).
+**Status at `v1.0.1`:** version 1.0.1, released on 2026-10-18
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)).
 The values below are the expected values stored in the repository; the
 "template run" column shows what the template's TestCatalogue sheet holds from
 its last saved run of the demonstration portfolio.

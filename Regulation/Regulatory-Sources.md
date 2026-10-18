@@ -16,7 +16,7 @@ recorded version, and keeps a copy of each checked version in the repository
 with its SHA-256 hash. This page lists those texts, what each is relied on for,
 when it was checked, and what has deliberately not been checked.
 
-**Status at `v1.0.0`.** A source register is a record of
+**Status at `v1.0.1`.** A source register is a record of
 what the methodology was checked against. It is not a legal opinion, and citing
 a text does not validate the numbers the engine produces from it; that is the
 job of the [test cases](Worked-Examples).
@@ -121,7 +121,7 @@ CCP, whose minimum MPOR is ten days (CRE54.8(2)). See
 
 CRE99 prints the five SA-CCR worked examples first published in Annex 4a of
 BCBS 279 (2014). Their printed figures are the only `published` reference
-values of v1.0.0 (T01–T14). Every published value is cited from CRE99. BCBS 279
+values of v1.0.1 (T01–T14). Every published value is cited from CRE99. BCBS 279
 is registered for background and for Example 4, but is not copied: its address
 on bis.org no longer returns the PDF. See [Worked Examples](Worked-Examples).
 
@@ -158,7 +158,7 @@ output with the table:
 python -c "import glob,hashlib;[print(hashlib.sha256(open(f,'rb').read()).hexdigest(),f) for f in sorted(glob.glob('docs/methodology/sources/*')) if not f.endswith('README.md')]"
 ```
 
-For this page the six hashes were recomputed at `v1.0.0`; all six match the
+For this page the six hashes were recomputed at `v1.0.1`; all six match the
 table.
 
 ### 📏 Rules for the copies
@@ -180,7 +180,7 @@ Every expected value in `tests/expected/` carries exactly one reference class
 ([TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md#reference-classes)).
 Only the first two are evidence that the implementation is correct.
 
-| Class | Meaning | In v1.0.0 |
+| Class | Meaning | In v1.0.1 |
 | --- | --- | --- |
 | **published** | Printed in a registered source, with an exact locator, compared within half a unit of the last printed digit | The 14 CRE99 values T01–T14, all Basel |
 | **independent** | Computed outside K-SACCR's code from the cited rules, by a separate method, and reviewed by someone other than the author of the code under test | None: the project has one maintainer, who also wrote the code. Planned with a second source in [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100) |

@@ -11,7 +11,7 @@
 > 📌 **Guide, not policy.** [INSTALLATION.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md) (its troubleshooting table) and [tools/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tools/README.md#local-vba-synchronization) govern; where this page differs, the repository wins.
 
 Symptoms, what they mean and what to do, grouped by where you meet them.
-Message texts are quoted as the code at `v1.0.0` writes them; `…`
+Message texts are quoted as the code at `v1.0.1` writes them; `…`
 stands for the variable part. Suspected security problems go through
 [SECURITY.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/SECURITY.md),
 not issues.
@@ -23,7 +23,7 @@ not issues.
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | Buttons do nothing, or "macros have been disabled" | Macros not enabled for the file | Open the `.xlsm` and click **Enable Content**, within your organisation's macro policy |
-| "Microsoft has blocked macros from running because the source of this file is untrusted" | The file carries the downloaded-from-internet mark | Close it, right-click → **Properties** → tick **Unblock**, reopen (the README sheet's step 1). For the released `K-SACCR_1.0.0.xlsm`, check its SHA-256 against `SHA256SUMS.txt` first ([INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook)) |
+| "Microsoft has blocked macros from running because the source of this file is untrusted" | The file carries the downloaded-from-internet mark | Close it, right-click → **Properties** → tick **Unblock**, reopen (the README sheet's step 1). For the released `K-SACCR_1.0.1.xlsm`, check its SHA-256 against `SHA256SUMS.txt` first ([INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook)) |
 | Buttons say the macro cannot be found | `M_Main` not imported, or the workbook saved as `.xlsx` | Save as `.xlsm`; import `M_Main` (and the other production modules) |
 | Compile error or missing procedure | Components from different commits, or an extra reference | Re-import everything from one commit; keep only the four default references |
 | "Ambiguous name detected" | A duplicate or older copy of a module (for example `ThisWorkbook1`, or an old `M_Engine`) | Remove the duplicate; never import a `.cls` document module — paste its code |

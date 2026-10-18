@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Modules](https://img.shields.io/badge/Production_modules-7-217346?style=flat-square)
 ![References](https://img.shields.io/badge/References-defaults_only-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
 
 </p>
 

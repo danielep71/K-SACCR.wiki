@@ -13,7 +13,7 @@
 
 A green check mark can mean many different things. This page separates them:
 which evidence exists, what each kind supports and does not, the policy
-accepted for v1.0.0, how a run in Excel is recorded and validated against an
+accepted for v1.0.0 and kept in v1.0.1, how a run in Excel is recorded and validated against an
 exact commit, and how to reconcile your own figures step by step.
 
 ---
@@ -33,7 +33,7 @@ exact commit, and how to reconcile your own figures step by step.
 
 The repository's reference classes for expected values are:
 
-| Class | Meaning | In v1.0.0 |
+| Class | Meaning | In v1.0.1 |
 | --- | --- | --- |
 | `published` | Printed in a registered source (CRE99 / BCBS 279 Annex 4a), checked against the text | T01–T14 |
 | `independent` | Computed outside K-SACCR by a separate method, from the cited rules, and reviewed by someone other than the author of the code under test | **None**: the project has one maintainer, who also wrote the code |
@@ -41,17 +41,17 @@ The repository's reference classes for expected values are:
 
 ---
 
-## 📜 Accepted v1.0.0 policy
+## 📜 Accepted policy (v1.0.0, kept in v1.0.1)
 
 The policy ([#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)):
 
-- v1.0.0 validates rules **only** with the `published` values of CRE99,
+- v1.0.1, like v1.0.0, validates rules **only** with the `published` values of CRE99,
   checked against the registered text: **T01–T14**.
 - There are no `independent` values; every other case stays `illustrative`
   and **never counts** as validation.
 - Because the published examples are Basel examples, **CRR rules are
   implemented and tested against illustrative values, but not numerically
-  validated** in v1.0.0, and the release says so.
+  validated** in v1.0.1, and the release says so.
 - A later release cross-checks results against a second source:
   [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)
   (milestone v1.3.0).
@@ -150,21 +150,24 @@ exactly the source of one commit.
 
 ---
 
-## 📍 Where the evidence stands (release 1.0.0)
+## 📍 Where the evidence stands (release 1.0.1)
 
-Release 1.0.0 was certified in Excel at
-[`87194e8`](https://github.com/danielep71/VBA-SACCR-Toolkit/commit/87194e8f26981b8efe16c17881d840e41e617cfb),
-the commit tagged `v1.0.0`
-([#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)): compile
-**PASS**; all eight suites **PASS**, each run on its own (228 cases, 1,001
-checks); the release workbook's source round trip **PASS** (24 components).
-One deviation is declared: the evidence validator rejects the record against
-the policy at the tag (`EVIDENCE_INVALID`) only because that policy names
-`TEST_InputValidation`'s first case without the `input-` prefix the suite
-prints; the same record validates **PASS** against the corrected policy
-([#305](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/305), after
-1.0.0). The tag message and the release notes record the certification; see
+Release 1.0.1 was certified in Excel at
+[`31222d1`](https://github.com/danielep71/VBA-SACCR-Toolkit/commit/31222d1054cd90e57985efa88c4056f50f59f202),
+the commit tagged `v1.0.1`: compile **PASS**; all eight suites **PASS**, each
+run on its own (230 cases, 1,033 checks); the evidence validator **PASS** with
+the candidate's own policy and no deviation; source round trips **PASS** for
+the release workbook (24 components) and the certified development workbook
+(35 components), both bound to their workbook
+([#308](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/308)). The
+published workbook was then checked as a user would use it. The tag message
+and the release notes record the certification; see
 [Open Items and Limitations](Open-Items-and-Limitations).
+
+Release 1.0.0 (`87194e8`, [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46))
+declared one deviation: its evidence validator rejected the record only
+because the policy at that tag misnamed `TEST_InputValidation`'s first case;
+1.0.1 ships the corrected policy.
 
 ---
 

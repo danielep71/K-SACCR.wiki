@@ -18,9 +18,9 @@ locators in both texts before any code depends on it, and a test case shows it.
 This page lists every recorded difference, what it does to the numbers, how
 the workbook handles it and which tests cover it.
 
-**Status at `v1.0.0`:** eight differences are recorded; version 1.0.0 was
-released on 2026-10-17 ([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)). The CRR
-side of each row is implemented but, like every CRR rule in v1.0.0, not
+**Status at `v1.0.1`:** eight differences are recorded; version 1.0.1 was
+released on 2026-10-18 ([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)). The CRR
+side of each row is implemented but, like every CRR rule in v1.0.1, not
 numerically validated (see [Regulatory Basis](Regulatory-Basis)).
 
 ---

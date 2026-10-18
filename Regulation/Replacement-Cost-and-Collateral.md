@@ -17,8 +17,8 @@ holds. This page gives the RC formulas as the engine implements them, how
 collateral and variation margin enter them in each regime, the cap on the EAD
 of a margined netting set, and a worked example in which the cap binds.
 
-**Status at `v1.0.0`:** version 1.0.0, released on 2026-10-17
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)).
+**Status at `v1.0.1`:** version 1.0.1, released on 2026-10-18
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)).
 
 ---
 

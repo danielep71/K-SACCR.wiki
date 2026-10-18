@@ -5,13 +5,13 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Sheets](https://img.shields.io/badge/Sheets-16-217346?style=flat-square)
 ![Buttons](https://img.shields.io/badge/Buttons-4_macros-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** The template [`src/workbook/SACCR_Template.xlsx`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/src/workbook/SACCR_Template.xlsx) and the [README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md#how-a-run-works) govern; where this page differs, the repository wins.
 
-A map of the workbook built from the template at `v1.0.0`: what each of
+A map of the workbook built from the template at `v1.0.1`: what each of
 the 16 sheets is for, where its table starts, which buttons it carries, and
 how the workbook tells you whether its results still describe the inputs.
 

@@ -5,7 +5,7 @@
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Regimes](https://img.shields.io/badge/Regimes-CRR_%C2%B7_Basel_CRE52-1f3a5f?style=flat-square)](Basel-vs-CRR)
 [![Scope](https://img.shields.io/badge/Scope-Full_SA--CCR-0969da?style=flat-square)](Regulatory-Basis)
-[![Release](https://img.shields.io/badge/Release-1.0.0-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)
 
 </p>
 
@@ -17,8 +17,8 @@ and Basel versions of it. The formulas are on the pages linked below; the
 regulatory sources and their versions are on
 [Regulatory Sources](Regulatory-Sources).
 
-**Status at `v1.0.0`:** version 1.0.0 was released on 2026-10-17; see the
-[GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.0).
+**Status at `v1.0.1`:** version 1.0.1 was released on 2026-10-18; see the
+[GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1).
 
 ---
 
@@ -56,7 +56,7 @@ picture).
 | Use | CRR | Since | How the SA-CCR value enters | K-SACCR |
 | --- | --- | --- | --- | --- |
 | Counterparty credit risk | Art. 107 | CRR2, 28 June 2021 | Exposure value times the counterparty's risk weight under the standardised approach | RWA planned in v1.10.0 |
-| Exposures to CCPs | Art. 301–311 | CRR2, 28 June 2021 | Trade exposures to a CCP are measured with the Chapter 6 methods | Planned in v1.7.0 |
+| Exposures to CCPs | Art. 301–311 | CRR2, 28 June 2021 | Trade exposures to a CCP are measured with the Chapter 6 methods | Planned in v1.0.2 |
 | Large exposures | Art. 390 | CRR2, 28 June 2021 | Derivatives enter at a standardised Chapter 6 exposure value; the internal model method is not used | Out of scope |
 | Leverage ratio | Art. 429c | CRR2, 28 June 2021 | SA-CCR with RC net of eligible cash variation margin only and a PFE multiplier of 1, except for client trades cleared through a QCCP | Out of scope |
 | CVA risk | Art. 382–386 | CRR2; CRR3, 1 January 2025 | The CRR2 standardised method and the CRR3 basic approach (BA-CVA) take the netting set's exposure value; the standardised approach (SA-CVA) does not | Planned in v1.9.0 |
@@ -226,11 +226,11 @@ The workbook shows the same card as a picture at the foot of its README sheet
 
 ## ✅ What has been validated
 
-Under the v1.0.0 evidence policy
+Under the evidence policy of v1.0.0 and v1.0.1
 ([#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)), only the
 values printed in the Basel worked examples of CRE99, tests T01–T14, count as
 validation. They are Basel examples, so **CRR rules are implemented but not
-numerically validated** in v1.0.0. Every other case is illustrative: it shows a
+numerically validated** in v1.0.1. Every other case is illustrative: it shows a
 behaviour and validates nothing. A cross-check against a second source is
 planned in [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100).
 See [Worked Examples](Worked-Examples) and
@@ -243,7 +243,7 @@ See [Worked Examples](Worked-Examples) and
 | If you want to | Read |
 | --- | --- |
 | Know which official texts, in which versions, the methodology was checked against | [Regulatory Sources](Regulatory-Sources) |
-| Know the regimes, the scope of v1.0.0, the parameter set and what is validated | [Regulatory Basis](Regulatory-Basis) |
+| Know the regimes, the scope of v1.0.1, the parameter set and what is validated | [Regulatory Basis](Regulatory-Basis) |
 | Understand RC, collateral, VM, NICA, threshold, MTA and the cap | [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) |
 | Understand the margin period of risk and the maturity factor | [Margining and MPOR](Margining-and-MPOR) |
 | Follow the add-ons asset class by asset class | [Potential Future Exposure](Potential-Future-Exposure) |
