@@ -16,10 +16,31 @@ recorded version, and keeps a copy of each checked version in the repository,
 with its SHA-256 hash. This page lists those texts, what each is relied on for,
 when it was checked, and what has deliberately not been checked.
 
-**Status at `v1.0.1`.** A source register is a record of
-what the methodology was checked against. It is not a legal opinion, and citing
-a text does not validate the numbers the engine produces from it; that is the
-job of the [test cases](Worked-Examples).
+**Release baseline: `v1.0.1`; source-register update: 2026-10-18.**
+The tagged release contains six stored source files. The current `main`
+collection contains eight, following the addition of the `CRR-CCP` extract
+and the BCBS 279 PDF. Later documentary additions and clearing-coverage
+analysis do not change the implementation or evidence of the tagged release.
+
+A source register records what the methodology was checked against. It is not
+a legal opinion, and citing a text does not validate the numbers the engine
+produces from it; that is the job of the [test cases](Worked-Examples).
+
+### ⚖️ Legal status and scope
+
+- **CRR and delegated regulations:** binding EU legislation. The authentic
+  acts are those published in the Official Journal; consolidated EUR-Lex
+  texts are reference tools with no legal effect of their own.
+- **Basel Framework and BCBS publications:** international prudential standards
+  and supporting material, implemented through the relevant jurisdiction's
+  rules; they do not override the EU CRR.
+- **EBA Single Rulebook Q&As:** non-binding interpretations that support
+  consistent application; they do not amend or replace the legislation.
+
+The register below covers the sources formally recorded for the implementation
+and its documented methodology/clearing analysis. It is not an exhaustive
+bibliography of every SA-CCR-related rule or Q&A. Contextual references used
+elsewhere in the wiki are identified separately below.
 
 ---
 
@@ -32,17 +53,20 @@ an edit.
 
 | ID | Source | Relied on for | Version / date | Checked |
 | --- | --- | --- | --- | --- |
-| `CRR` | Regulation (EU) No 575/2013, Part Three, Title II, Chapter 6, Section 3 (Articles 274–280f), as amended by Regulation (EU) 2019/876 and Regulation (EU) 2024/1623 | SA-CCR exposure value, replacement cost, PFE, add-ons | Consolidated text of 26.06.2026 (version 021.001), EUR-Lex | Articles 274(2)–(7), 275, 277, 277a, 278(3), 279a–279c, 280–280f and 285(2)–(5) on 2026-10-09; Article 278(1)–(2) on 2026-10-10 in the EUR-Lex PDF |
-| `CRR-RTS` | Commission Delegated Regulation (EU) 2021/931, as amended by Delegated Regulation (EU) 2025/855 | Supervisory delta and lambda shift of interest-rate and commodity options | Consolidated text of 25.05.2025 (version 001.001), EUR-Lex | Article 5 on 2026-10-09. Articles 1–4 and 6 **not checked** (see below) |
-| `EBA-QA-2023_6962` | EBA Single Rulebook Q&A 2023_6962 | Collateral C in the cap on the exposure value of a margined netting set (CRR Art. 274(3)): NICA | Final, published 15/03/2024 | Answer checked 2026-10-10 |
-| `BCBS` | Basel Framework, chapter CRE52, *Standardised approach to counterparty credit risk* | Basel SA-CCR | Effective 1 January 2023, last updated 5 June 2020 | Paragraph locators and the CRE52.72 table on 2026-10-09 |
-| `CRE54` | Basel Framework, chapter CRE54, *Capital requirements for bank exposures to central counterparties* | MPOR floor of client clearing: at least 5 days for the clearing member facing its client (CRE54.12); for the client facing its clearing member, 10 days, subject to the conditions of CRE54.15 (CRE54.14, CRE54.8(2); CRE54.16, CRE54.17) | Effective 1 January 2023, published 27 March 2020 | CRE54.8, CRE54.12 and CRE54.14 on 2026-10-16; CRE54.15 to CRE54.17 on 2026-10-18 |
-| `CRR-CCP` | Regulation (EU) No 575/2013, Article 4(1)(88)–(91) and Part Three, Title II, Chapter 6, Section 9 (Articles 300–311) | Exposures to central counterparties, for the clearing coverage; nothing is calculated from it yet | Consolidated text of 26.06.2026 (version 021.001) | Articles 4(1)(88)–(91) and 300–311 on 2026-10-18 |
-| `BCBS-279` | BCBS, *The standardised approach for measuring counterparty credit risk exposures* (2014) | Background; Annex 4a worked examples (printed pages 22–30) | March 2014, revised April 2014 | Example 4 on 2026-10-09 |
-| `CRE99` | Basel Framework, chapter CRE99, *Application guidance*: the SA-CCR worked examples | Published values of the `cre99-example-*` cases, in USD thousands; intermediate results unrounded, displayed results and final EAD rounded (CRE99.20); 250 business days a year (CRE99.28) | Effective 1 January 2023, published 27 March 2020 | The values used by Examples 1–5 on 2026-10-09 |
+| `CRR` | Regulation (EU) No 575/2013, Part Three, Title II, Chapter 6, Section 3 (Articles 274–280f), as amended by Regulation (EU) 2019/876 and Regulation (EU) 2024/1623 ([official text](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02013R0575-20260626)) | SA-CCR exposure value, replacement cost, PFE, add-ons | Consolidated text of 26.06.2026 (version 021.001), EUR-Lex | Articles 274(2)–(7), 275, 277, 277a, 278(3), 279a–279c, 280–280f and 285(2)–(5) on 2026-10-09; Article 278(1)–(2) on 2026-10-10 in the EUR-Lex PDF |
+| `CRR-RTS` | Commission Delegated Regulation (EU) 2021/931, as amended by Delegated Regulation (EU) 2025/855 ([official text](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02021R0931-20250525)) | Supervisory delta and lambda shift of interest-rate and commodity options | Consolidated text of 25.05.2025 (version 001.001), EUR-Lex | Article 5 on 2026-10-09. Articles 1–4 and 6 **not checked** (see below) |
+| `EBA-QA-2023_6962` | EBA Single Rulebook Q&A 2023_6962 ([official text](https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2023_6962)) | Collateral C in the cap on the exposure value of a margined netting set (CRR Art. 274(3)): NICA | Final, published 15/03/2024 | Answer checked 2026-10-10 |
+| `BCBS` | Basel Framework, chapter CRE52, *Standardised approach to counterparty credit risk* ([official text](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/52/inforce/2023-01-01/published/2020-06-05)) | Basel SA-CCR | Effective 1 January 2023, last updated 5 June 2020 | Paragraph locators and the CRE52.72 table on 2026-10-09 |
+| `CRE54` | Basel Framework, chapter CRE54, *Capital requirements for bank exposures to central counterparties* ([official text](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/54/inforce/2023-01-01/published/2020-03-27)) | Client-clearing MPOR and the wider clearing-coverage analysis. The workbook uses at least 5 days for a clearing member facing its client and a conservative 10-day floor for a BCBS client; see the interpretation below | Effective 1 January 2023, published 27 March 2020 | CRE54.8, CRE54.12 and CRE54.14 on 2026-10-16; CRE54.15–.17 on 2026-10-18; CRE54.1–.42 read for clearing coverage on 2026-10-18 |
+| `CRR-CCP` | Regulation (EU) No 575/2013, Article 4(1)(88)–(91) and Part Three, Title II, Chapter 6, Section 9 (Articles 300–311) ([official text](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02013R0575-20260626)) | Exposures to central counterparties, for the clearing coverage; nothing is calculated from it yet | Consolidated text of 26.06.2026 (version 021.001) | Articles 4(1)(88)–(91) and 300–311 on 2026-10-18 |
+| `BCBS-279` | BCBS, *The standardised approach for measuring counterparty credit risk exposures* (2014) ([official text](https://www.bis.org/publ/bcbs279.htm)) | Background; Annex 4a worked examples (printed pages 22–30) | March 2014, revised April 2014 | Example 4 on 2026-10-09; stored copy registered 2026-10-18 |
+| `CRE99` | Basel Framework, chapter CRE99, *Application guidance*: the SA-CCR worked examples ([official text](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/99/inforce/2023-01-01/published/2020-03-27)) | Published values of the `cre99-example-*` cases, in USD thousands; intermediate results unrounded, displayed results and final EAD rounded (CRE99.20); 250 business days a year (CRE99.28) | Effective 1 January 2023, published 27 March 2020 | The values used by Examples 1–5 on 2026-10-09 |
 
-`CRE54` is the newest row: it was registered on 2026-10-16, when the client
-clearing MPOR floors were checked against it.
+`CRE54` was registered on 2026-10-16 for the client-clearing MPOR review.
+On 2026-10-18, `CRR-CCP` was added for the clearing-coverage analysis and a
+stored copy of the already registered `BCBS-279` source was added. A source's
+registration date, a copy's retrieval date and a rule's checking date describe
+different events.
 
 <details>
 <summary>What each source is used for, in practice</summary>
@@ -54,9 +78,10 @@ clearing MPOR floors were checked against it.
 | `CRR` | `CRR.<article>[.<paragraph>]` | `CRR.275.1` for the unmargined RC; `CRR.280a` for the interest-rate add-on |
 | `CRR-RTS` | `CRR-RTS.<article>` | `CRR-RTS.5` for the lambda shift (T20, T23) |
 | `BCBS` | `CRE52.<paragraph>` | `CRE52.18` for the margined RC; `CRE52.57` for the interest-rate add-on |
-| `CRE54` | `CRE54.<paragraph>` | `CRE54.12` for the clearing member's 5-day MPOR floor |
+| `CRE54` | `CRE54.<paragraph>` | `CRE54.12` for the clearing member's 5-day MPOR floor; `CRE54.15` for client protection and portability conditions |
+| `CRR-CCP` | Source ID plus article and paragraph | `CRR-CCP`, Art. 304(3)(d), for the retained-VM scenario in the clearing coverage; not a current CCP calculation |
 | `CRE99` | Example and paragraph | Example 5, CRE99.83 for the MPOR of 14 days (T11) |
-| `EBA-QA-2023_6962` | The Q&A ID | The cap on NICA in `illustrative-posted-vm-cap.crr` (T17, T18) |
+| `EBA-QA-2023_6962` | The Q&A ID | The cap on exposure value, using NICA in the unmargined calculation, in `illustrative-posted-vm-cap.crr` (T17, T18) |
 | `BCBS-279` | Annex 4a page | Example 4, page 29, alongside CRE99.77–.79 (T08–T10) |
 
 </details>
@@ -71,7 +96,8 @@ The consolidated reference text of the CRR. It is a documentation tool with no
 legal effect, as its first page states: the authentic legal acts are those
 published in the Official Journal. K-SACCR's `CRR` regime follows it; where a
 rule is the same as Basel, the code carries both identifiers. K-SACCR
-implements the full SA-CCR of Articles 274–280f, and relies on the definitions
+implements SA-CCR under Articles 274–280f for the instruments and netting-set
+structures in its documented support matrix, and relies on the definitions
 (Article 272) and the margin period of risk (Article 285(2)–(5)). Article 273a
 (conditions for the simplified methods), Article 281 (simplified SA-CCR) and
 Article 282 (original exposure method) are in the extract as context only;
@@ -80,15 +106,32 @@ extract of the official consolidated PDF: page 1, pages 379–417 (Articles
 271–282 and the start of 283) and pages 421–423 (Article 285 and the start of
 286), cut without changing the pages.
 
+### 🇪🇺 CRR-CCP, definitions and exposures to central counterparties
+
+This entry uses the same consolidated CRR version as `CRR`, with a separate
+extract: page 1, page 22 (including Article 4(1)(88)–(91)) and pages 441–449
+(Articles 300–311). It was added on 2026-10-18 for
+[CLEARING_COVERAGE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md).
+
+The coverage analysis distinguishes clearing members, clients, CCP-facing
+netting sets and multi-level arrangements; QCCP status; trade exposures;
+collateral protection; retained variation margin; and default-fund
+contributions. This is documentary coverage and specification for subsequent
+work. The source's inclusion does not mean that CCP trade exposures,
+risk weights or default-fund capital are calculated in v1.0.1.
+
 ### 🇪🇺 CRR-RTS, Delegated Regulation (EU) 2021/931
 
-The regulatory technical standards that the CRR delegates to the EBA and the
-Commission. As amended by Delegated Regulation (EU) 2025/855, its Article 5
+The Commission delegated regulation adopting regulatory technical standards
+under the CRR, based on EBA draft standards. As amended by Delegated Regulation
+(EU) 2025/855, its Article 5
 gives the supervisory delta of interest-rate and commodity options with a
 lambda shift, so that negative rates and prices can be handled:
 λ = max(0.10% − min(P, K), 0) for interest rate and
 λ = max(−(1 + 0.1) × min(P, K), 0) for commodity, with option volatilities of
-50% (interest rate), 70% (commodities) and 150% (electricity). See
+50% (interest rate), 70% (commodities other than electricity) and 150%
+(electricity). P is the underlying spot or forward price, K the strike; rates
+are expressed consistently as decimals. See
 [Potential Future Exposure](Potential-Future-Exposure).
 
 ### 🇪🇺 EBA Q&A 2023_6962
@@ -97,9 +140,12 @@ A final EBA answer on CRR Article 274(3): when the exposure of a margined
 netting set is capped at that of the same netting set without a margin
 agreement, the replacement cost of the cap follows Article 275(1), and NICA in
 that formula "does not include the variation margin posted or received". The
-repository holds a verbatim copy of the page,
+repository holds a Markdown transcription of the question, background and
+final answer, with altered layout,
 [EBA_QA_2023_6962.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/EBA_QA_2023_6962.md).
-An EBA Q&A interprets the CRR; it does not replace it. The earlier EBA question
+The final answer is the EBA interpretation; the submitter's question and
+background are not EBA conclusions. An EBA Q&A is non-binding and does not
+replace the CRR. The earlier EBA question
 2022_6354, rejected in 2022 without an answer, is not a source: the prototype's
 posted-VM scenario came from it, and its expected values are only illustrative.
 See [Replacement Cost and Collateral](Replacement-Cost-and-Collateral).
@@ -116,23 +162,47 @@ MPOR (.50, .51), interest rate (.56, .57), FX (.58, .59), credit (.60, .61,
 
 ### 🌐 Basel CRE54
 
-The Basel chapter on exposures to central counterparties. K-SACCR does not
-calculate CCP exposures; it relies on CRE54 only for the MPOR floor of client
-clearing. CRE54.12 lets a clearing member use at least five days towards its
-client. For the client, CRE54.14 gives the clearing member's treatment towards
-a CCP only if the two conditions of CRE54.15 are met (client transactions and
-their collateral protected from the default of the clearing member and its
-other clients, and the legal basis for that); the minimum MPOR of that
-treatment, ten days, is stated for OTC derivatives (CRE54.8(2)). Where only
-the protection against the joint default of the clearing member and another
-client is missing, CRE54.16 keeps the arrangement with a 4% risk weight. Where
-CRE54.14 to CRE54.16 are not met, the client capitalises its exposure as a
-bilateral trade (CRE54.17), with the bilateral floors of CRE52.50. K-SACCR
-applies ten days to a `BCBS` client and neither checks the conditions nor
-calculates risk weights; the user declares the arrangement. Listed and cleared products are being scoped in
+The Basel chapter on exposures to central counterparties. The engine uses it
+for client-clearing MPOR floors. The methodology also relies on its wider
+provisions for the clearing-coverage inventory: the register records
+CRE54.1–.42 as read on 2026-10-18. This additional analysis is not an
+implementation of all those rules.
+
+CRE54.12 permits a clearing member to use an MPOR of **at least five days**
+for its exposure to its client. For a bank as client, CRE54.14 extends the
+CCP treatment to qualifying client exposures subject to CRE54.15. Its two
+conditions concern:
+
+1. **Protection of client transactions and collateral** against losses from
+   the clearing member's default, its other clients' default and their joint
+   default, including the required legal review and enforceability of the
+   arrangements.
+2. **Continuity/portability:** the arrangements make it highly likely that
+   the offsetting transactions continue through the CCP following the
+   clearing member's default, with client positions and collateral transferred
+   as prescribed. A mere absence of a contractual prohibition on porting is
+   insufficient.
+
+CRE54.16 provides a 4% risk weight where only joint-default protection is
+missing and the other conditions are met. CRE54.17 requires bilateral
+capitalisation where the qualifying client treatment is unavailable. The
+10-day minimum in CRE54.8(2) is stated for OTC trade exposures to CCPs.
+
+**K-SACCR's BCBS client floor is a conservative interpretation.** CRE54.2
+requires both parties to capitalise the clearing-member–client leg of an
+exchange-traded derivative under a bilateral agreement as an OTC derivative;
+its footnote also refers to CRE54.12. The latter expressly grants five days
+to the clearing member, while CRE54.14–.17 address the client's treatment.
+K-SACCR retains ten days for the client and five for the clearing member;
+it does not present the ten-day choice as an unqualified rule for every
+cleared product. The rationale and accepted decisions are in the
+[clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions).
+
+K-SACCR does not determine whether the client eligibility conditions are met
+or calculate the associated risk weights. The user must establish the
+arrangement. See [Margining and MPOR](Margining-and-MPOR),
 [#358](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/358) and
-[#359](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/359). See
-[Margining and MPOR](Margining-and-MPOR).
+[#359](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/359).
 
 ### 🌐 CRE99 and BCBS 279
 
@@ -142,7 +212,9 @@ values of v1.0.1 (T01–T14). Every published value is cited from CRE99. BCBS 27
 is registered for background and for Example 4; its 37-page PDF (March 2014,
 revised April 2014), from the
 [BIS publication page](https://www.bis.org/publ/bcbs279.htm), is kept with the
-other copies. See [Worked Examples](Worked-Examples).
+other copies. It was supplied by the owner; the source README records that
+a fresh BIS download for byte comparison was unavailable when it was added.
+See [Worked Examples](Worked-Examples).
 
 ---
 
@@ -183,8 +255,15 @@ output with the table:
 python -c "import glob,hashlib;[print(hashlib.sha256(open(f,'rb').read()).hexdigest(),f) for f in sorted(glob.glob('docs/methodology/sources/*')) if not f.endswith('README.md')]"
 ```
 
-For this page the six hashes were recomputed at `v1.0.1`; all six match the
-table.
+**Verification on 2026-10-18:** all eight source files in the current `main`
+collection were retrieved and their SHA-256 hashes recomputed; all eight
+match the table above. The six source files in the `v1.0.1` tag have the same
+Git blob identities as their corresponding files in that current collection.
+The two additional stored files are the CCP extract and BCBS 279 PDF.
+
+A matching hash verifies that the stored bytes match the registered copy;
+it does not by itself establish regulatory interpretation, numerical
+correctness or that a newer official version has not been published.
 
 ### 📏 Rules for the copies
 
@@ -192,10 +271,10 @@ table.
   byte breaks its registered hash.
 - **Never replace a file.** A newer version is added next to the old one, with
   its own row in the table and in the register.
-- **A new download of a Basel chapter does not give the registered hash.**
-  bis.org builds its chapter PDFs at download time, with the download time as
-  the creation date, so the hash identifies the copy in the repository, not
-  the text on bis.org.
+- **A fresh Basel chapter PDF may have a different hash.** Generated PDFs
+  can contain download-time metadata. The registered hash identifies the
+  archived file; compare the chapter version and substantive text when
+  checking a fresh official download.
 
 ---
 
@@ -236,9 +315,33 @@ Basel framework either.
 | --- | --- | --- |
 | `CRR-RTS` Articles 1–4 (primary risk driver and risk-category mapping) and 6 (long or short position) | Not checked | The engine does not apply them: the user maps each leg of a transaction to its risk category and direction ([#38](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/38)) |
 | Collateral eligibility and haircuts (CRR Art. 276 and the CRR collateral rules, such as Art. 223; the Basel credit risk mitigation framework) | Cited, not checked: the Basel_vs_CRR sheet marks this row `CITED` | Collateral is an input after haircuts; eligibility is the user's |
-| CRE52 paragraphs outside the list above | Not located | A rule ID `CRE52` without a paragraph marks a paragraph not yet located |
+| CRE52 provisions beyond the original locator list | Check the traceability table and clearing coverage for their individual status | The clearing analysis also cites settlement/reset provisions, including CRE52.31–.32 and .37(5). A rule ID `CRE52` without a paragraph indicates an unresolved locator, not that all other paragraphs are unchecked |
 | BCBS 279 | Registered and copied; only Example 4 is checked | Every published value is cited from CRE99 |
-| bis.org downloads | Not reproducible byte for byte | Compare the text, not the hash |
+| Fresh bis.org chapter-PDF downloads | May differ byte for byte because of generated metadata | Compare versions and substantive text; use the registered hash to verify the archived file |
+
+---
+
+## 🧭 Contextual references and remaining source coverage
+
+The following references explain the wider framework. They are **not additional
+implemented methods**, and are not new source IDs in the formal register.
+The full [official CRR consolidated text](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02013R0575-20260626)
+contains provisions outside the stored SA-CCR and CCP extracts.
+
+| Context | Reference | Boundary |
+| --- | --- | --- |
+| Eligibility for simplified methods | CRR Art. 273a–273b; methods in Art. 281–282 | Context only; simplified SA-CCR and OEM are not implemented in v1.0.1 |
+| Legal recognition of netting | CRR Art. 295–298; Basel CRE52.7–.8 and definitions in CRE50 | The user establishes legal recognition. The stored CRR extracts do not cover Art. 295–298; CRE50 is not yet a registered archived source |
+| Collateral recognition | CRR Art. 276 and applicable credit risk mitigation provisions; Basel credit risk mitigation framework, including CRE22 | Eligibility and haircut derivation are not implemented; the workbook takes collateral after haircuts. CRE22 is not yet a registered archived source |
+| Leverage-ratio derivative exposure | CRR Art. 429c | A separate calculation context, not implemented; the article is outside the stored extracts |
+| Output-floor transition | CRR Art. 92 and 465(4) | Context only, not implemented; these articles are outside the stored extracts |
+
+References discussed in the overview are not evidence that the corresponding
+calculation is supported. A future implementation must record its source,
+exact version, relied-on provisions and checking status in the repository's
+register before using it. This page records a fixed reference collection;
+maintaining it also requires checking for amendments, updated Q&As and
+changes to the Basel FAQs rather than relying on a retrieval date alone.
 
 ---
 
@@ -246,4 +349,4 @@ Basel framework either.
 
 - [SA-CCR Overview](SA-CCR-Overview) · [Regulatory Basis](Regulatory-Basis) · [Basel vs CRR](Basel-vs-CRR)
 - [Worked Examples](Worked-Examples) · [Validation Approach](Validation-Approach) · [Test Catalogue](Test-Catalogue)
-- Repository: [source register](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#source-register) · [sources README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/README.md) · [traceability](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#traceability)
+- Repository: [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md) · [source register](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#source-register) · [sources README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/README.md) · [traceability](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#traceability)
