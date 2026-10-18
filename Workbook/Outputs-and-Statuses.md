@@ -216,7 +216,7 @@ statement that every input is valid, nor a regulatory approval.
 ### C4: run summary
 
 ```text
-Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 74A6C31F | <seconds> s | EAD withheld for 2 netting set(s): BCBS 2
+Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 7B68D18F | <seconds> s | EAD withheld for 2 netting set(s): BCBS 2
 ```
 
 The figures are those the repository records for the demonstration run; the
