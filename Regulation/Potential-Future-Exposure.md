@@ -9,10 +9,10 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) (supervisory parameters, support matrix and traceability) governs; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) (supervisory parameters, support matrix and traceability) is the project's governing implementation specification. Applicable law and official regulatory texts prevail over the repository and this guide; input responsibilities and implementation limits are identified below.
 
 The potential future exposure (PFE) is the add-on part of the EAD: a
-supervisory estimate of how far the exposure of a netting set could grow. This
+supervisory measure of potential exposure over the applicable horizon. It is not a forecast of a particular realised path or a separately calculated capital requirement. This
 page follows it from the multiplier down to each trade, then back up through
 buckets, hedging sets and asset classes, with every supervisory parameter the
 engine uses.
@@ -31,23 +31,40 @@ $$
 $$
 
 $$
-\mathrm{multiplier} = \min\left(1,\; F + (1 - F)\exp\left(\frac{V - C}{2\,(1 - F)\,\mathrm{AddOn}^{\mathrm{aggregate}}}\right)\right), \qquad F = 0.05
+\mathrm{multiplier} = \min\left(1,  F + (1 - F)\exp\left(\frac{V - C}{2 (1 - F) \mathrm{AddOn}^{\mathrm{aggregate}}}\right)\right), \qquad F = 0.05
 $$
 
 | Point | Rule |
 | --- | --- |
 | Floor F | 5% (`MultiplierFloor`; CRE52.23; CRR Art. 278(3)) |
 | V − C ≥ 0 | multiplier = 1 |
-| Aggregate add-on of 0 | multiplier = 1 |
+| Aggregate add-on of 0 | Engine convention: multiplier = 1 to avoid division by zero; PFE = 0 |
 | C | VM + NICA, the same C as the RC; on the cap basis NICA only. The CRR prints z = CMV − NICA (Art. 275(1) netting sets) and CMV − VM − NICA (Art. 275(2)) |
 | Aggregation | The asset-class add-ons are added with no diversification across classes (CRE52.25; CRR Art. 278(1), which counts the risk categories to which at least one trade is mapped) |
+
+The exponential formula assumes a strictly positive aggregate add-on.
+For that case the multiplier is bounded by 5% and 1 and approaches 5% as
+V − C becomes very negative. The 5% floor is on the **multiplier**, not on
+EAD; it implies PFE ≥ 5% of the aggregate add-on, not a positive absolute
+minimum when the add-on itself is zero. V is gross of collateral, and C uses
+recognised collateral after the applicable adjustments. All amounts must
+be in the same reporting currency.
+
+For a margined netting set, the engine also recalculates the unmargined cap
+basis, including its add-on and multiplier, using C = NICA. When the EAD cap
+binds, the ordinary Results columns for add-on, multiplier and PFE continue
+to show the margined calculation. Final EAD can therefore be below
+`Alpha × (RC + PFE)` from those columns; reconcile it with `EAD margined`
+and `EAD cap (unmargined)`. See [Replacement Cost and Collateral](Replacement-Cost-and-Collateral).
 
 Published checks: Example 2, V − C = −20 thousand, multiplier **0.965** (T05);
 Example 5, V − C = −120 thousand, multiplier **0.958** (T13); Example 4,
 aggregate add-on **629** thousand (T09); Example 5, **1,401** thousand (T12).
 
-The add-on levels and the multiplier curve, plotted from the formula above;
-the replacement cost on the left is explained on
+The illustration shows the add-on hierarchy and multiplier curve. Its
+exposure path is schematic: regulatory PFE comes from the formula above,
+not from measuring the realised rise along that path. The replacement cost
+on the left is explained on
 [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) (select it
 to open the full-size version):
 
@@ -65,8 +82,12 @@ D = \delta \times d \times \mathrm{MF}
 $$
 
 with δ the supervisory delta, d the adjusted notional and MF the maturity
-factor. TradeCalc shows all three, the effective notional on both bases and a
-stand-alone add-on (SF × |D|) per trade.
+factor. TradeCalc shows all three and the effective notional on both bases.
+Its stand-alone add-on column is specifically **effective SF × |D unmargined|**,
+including any basis/volatility factor adjustment. It remains on the unmargined
+basis even for a margined trade. It is a diagnostic amount, not the trade's
+allocated contribution to portfolio PFE; summing these amounts does not
+reproduce aggregation with offsets, correlations and the netting-set multiplier.
 
 ### 📏 Adjusted notional d
 
@@ -74,11 +95,11 @@ stand-alone add-on (SF × |D|) per trade.
 | --- | --- | --- |
 | Interest rate, credit | Notional × supervisory duration SD | CRE52.34; CRR Art. 279b(1)(a) |
 | Foreign exchange | Notional of one leg, converted to the reporting currency: the foreign-currency leg, or the larger leg when both are foreign. The user chooses the leg; the engine checks that its currency is one of the pair's | CRE52.35; CRR Art. 279b(1)(b) |
-| Equity, commodity | Notional as entered: the price of one unit times the number of units, or the contractual notional | CRE52.36; CRR Art. 279b(1)(c) |
-| Other risks (CRR) | Notional as entered; the CRR leaves the method to the institution among those above | CRR Art. 279b(1)(d) |
+| Equity, commodity | Engine uses the entered amount, converted to reporting currency. Prepare it under the applicable regime: Basel uses current unit price × quantity; CRR also specifies treatment for contracts expressed as a notional amount. See below | CRE52.36 and FAQ1; CRR Art. 279b(1)(c) |
+| Other risks (CRR) | Engine uses the entered amount, converted to reporting currency. The institution must choose the most appropriate method among Art. 279b(1)(a)–(c) and supply the resulting adjusted amount | CRR Art. 279b(1)(d) |
 
 $$
-\mathrm{SD} = \max\left(\frac{e^{-0.05\,S} - e^{-0.05\,E}}{0.05},\; \frac{10}{250}\right)
+\mathrm{SD} = \max\left(\frac{e^{-0.05 S} - e^{-0.05 E}}{0.05},  \frac{10}{250}\right)
 $$
 
 S and E are the start and end of the period the trade references, in years from
@@ -90,30 +111,66 @@ option without a start date is rejected rather than read as S = 0
 the 10-business-day floor (`SDFloorBD`) are the CRR and Basel values. Published
 check: Example 1's 10-year swap, d = **78,694** thousand USD (T01).
 
-Amortising, leveraged, multi-exchange and resetting trades are entered with one
-notional and one maturity per row, as described in the
-[support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
-(CRE52.37; CRR Art. 279b(2), 279c(2)).
+**Preparing the entered amount.** The workbook reads one notional per row;
+it does not derive quantity × price or read an amortisation schedule.
+
+- For ordinary equity and commodity trades, Basel CRE52.36 uses current
+  unit price × referenced quantity. CRR Art. 279b(1)(c) also addresses trades
+  contractually expressed as a notional amount; this is a specific rule,
+  not a free choice between current market value and historic notional.
+- For equity and commodity volatility transactions, CRE52.36 FAQ1 replaces
+  unit price with the referenced volatility or variance and quantity with
+  contractual notional. Merely selecting `Volatility` does not prepare this
+  input: the engine applies the SF multiplier but uses the supplied amount.
+- For amortising or accreting IR/credit trades, enter the time-weighted
+  average remaining notional under CRE52.37(2). CRR Art. 279b(2) also specifies
+  rules for variable notionals or quantities; apply the relevant rule before
+  entry. The engine cannot establish compliance from one scalar input.
+- Scale a leveraged swap to its equivalent unleveraged notional. For
+  multiple exchanges/payments, apply the regime-specific multiplier:
+  CRE52.37(4) refers to principal exchanges; CRR Art. 279b(2) specifies its
+  payment rule. These adjustments are not inferred automatically.
+- A qualifying settlement/reset can change M to the next reset date; it does
+  not automatically change E or the supervisory-duration period. See
+  [Margining and MPOR](Margining-and-MPOR) for conditions and limitations.
+
+For FX, the engine checks the entered notional currency but cannot verify
+that the user selected the required leg or the larger converted leg. For
+other risks it does not automatically apply an IR-style duration adjustment.
+See the [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
+for the one-row input conventions.
 
 ### 📐 Supervisory delta δ
 
 | Instrument | δ | Locator |
 | --- | --- | --- |
 | `Linear` (swaps, forwards, futures, CDS) | +1 long, −1 short in the primary risk factor | CRE52.39; CRR Art. 279a(1)(c) |
-| `Option` (European, American, Bermudan at the latest exercise date, Asian on the current average) | Bought call +N(d), sold call −N(d), bought put −N(−d), sold put +N(−d) | CRE52.40; CRR Art. 279a(1)(a); `CRR-RTS` Art. 5 |
+| `Option` (European, American, Bermudan at the latest exercise date, Asian on the current average) | Bought call +N(d₁), sold call −N(d₁), bought put −N(−d₁), sold put +N(−d₁) | CRE52.40; CRR Art. 279a(1)(a); `CRR-RTS` Art. 5 |
 | `CDO` (tranches, nth-to-default) | +15 / ((1 + 14A)(1 + 14D)) if protection is bought, negative if sold; nth-to-default as A = (n − 1)/k, D = n/k | CRE52.41; CRR Art. 279a(1)(b) |
 
 $$
-d = \frac{\ln\big((P + \lambda)/(K + \lambda)\big) + \tfrac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}
+d_1 = \frac{\ln\big((P + \lambda)/(K + \lambda)\big) + \tfrac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}
 $$
 
 P is the underlying price, K the strike, T the time to the latest exercise date
-in years, σ the supervisory option volatility and λ the shift:
+in years, σ the supervisory option volatility and λ the shift. N() is the
+standard normal cumulative distribution function; d₁ is its argument and
+is distinct from adjusted notional d. P, K and λ must use consistent units
+(for example, interest rates as decimals when applying the 0.10% threshold):
 
 | Regime | Interest-rate and commodity options | Other options |
 | --- | --- | --- |
 | `CRR` | λ computed per option (`CRR-RTS` Art. 5(2)): **max(0.10% − min(P, K), 0)** for interest rate, **max(−(1 + 0.1) × min(P, K), 0)** for commodity. An entered λ that differs is ignored with a warning | λ as entered, 0 if blank |
-| `BCBS` | λ as entered, 0 if blank: CRE52.40 leaves it to the bank's judgement | λ as entered, 0 if blank |
+| `BCBS` | Engine uses λ as entered, 0 if blank. The Basel interest-rate shift is subject to CRE52.40 FAQ2, including consistency within a currency; this is not a general authorisation for any commodity shift | Engine accepts the input, 0 if blank; regulatory admissibility is not established by acceptance |
+
+**Shift scope and consistency.** CRE52.40 FAQ2 describes the shift for
+negative-rate situations and requires the same parameter consistently for
+interest-rate options in the same currency, taking account of supervisory
+recommendations. The workbook does not enforce that cross-trade consistency.
+Under CRR, the specified shifted treatment applies to IR and commodity
+options under Delegated Regulation (EU) 2021/931, as amended by 2025/855.
+The engine's ability to accept an entered shift for other categories must
+not be read as regulatory permission to alter their prescribed delta.
 
 A trade with P + λ ≤ 0 or K + λ ≤ 0 is rejected, which is how a Basel option on
 a negative forward without an entered λ is treated (T22). Option checks: an
@@ -159,6 +216,15 @@ commodity trade selects its row by asset class and sub-class (for example
   factors are the same on both scales. An unrated name is entered as `CQS3`
   (0.54%), `CQS5` (1.6%) where CRR Art. 128 applies, or the step mapped from
   an internal rating (Art. 280c(5)(a)); there is no unrated sub-class.
+- **Credit indices and baskets.** The two fixed index factors do not cover
+  every CRR multi-name transaction. Art. 280c(5)(b)(i) applies the quoted-index
+  factors using the dominant credit quality for qualifying indices listed
+  on a recognised exchange. Other multi-name positions require a
+  notional-weighted average of constituent supervisory factors under
+  Art. 280c(5)(b)(ii). The workbook does not read constituents or calculate
+  that average. Do not map an arbitrary basket to `IG_INDEX` or `SG_INDEX`
+  and assume the prescribed calculation has been performed. Such cases
+  require a separately established treatment beyond these fixed defaults.
 - **One sub-class per reference.** A credit or equity entity, or a commodity,
   given two different sub-classes by two trades of the same netting set makes
   that netting set `INVALID`, so the result cannot depend on row order
@@ -181,7 +247,11 @@ commodity trade selects its row by asset class and sub-class (for example
 | Commodity | Energy, metals, agricultural, other; climatic conditions under CRR | Commodity type (risk factor) | Single-factor formula | `CO\|ENERGY\|STD` |
 | Other risks (CRR) | Per identical primary risk driver (risk factor) | The driver | SF × \|Σ D\| | `OT\|LONGEVITY INDEX X\|STD` |
 
-The asset-class add-on is the sum of its hedging-set add-ons. Locators: IR
+The table describes **standard** hedging sets. Basis and volatility
+transactions use separate sets as described below. All aggregation is within
+a legally recognised netting set; these formulas do not permit offsets
+between different netting sets. The asset-class add-on is the sum of its
+hedging-set add-ons. Locators: IR
 CRE52.56–.57, CRR Art. 280a; FX CRE52.58–.59, Art. 280b; credit CRE52.60–.64,
 Art. 280c; equity CRE52.65–.68, Art. 280d; commodity CRE52.69–.70, Art. 280e;
 other risks Art. 277a(1)(f), 280f; hedging sets CRE52.45, Art. 277a.
@@ -201,7 +271,7 @@ Basel ([#191](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/191)).
 With D1, D2, D3 the sums of the effective notionals in each bucket:
 
 $$
-\mathrm{EN} = \sqrt{D_1^2 + D_2^2 + D_3^2 + 1.4\,D_1 D_2 + 1.4\,D_2 D_3 + 0.6\,D_1 D_3}
+\mathrm{EN} = \sqrt{D_1^2 + D_2^2 + D_3^2 + 1.4 D_1 D_2 + 1.4 D_2 D_3 + 0.6 D_1 D_3}
 $$
 
 The cross terms are 2 × the bucket correlations 0.7, 0.7 and 0.3
@@ -217,14 +287,16 @@ sum of absolute bucket values, EN = |D1| + |D2| + |D3| (CRE52.57(5)), by setting
 
 One hedging set per currency pair, written in alphabetical order: EUR/USD and
 USD/EUR are the same hedging set, and a pair entered the other way round has
-its delta sign reversed, so a long USD/EUR forward offsets a long EUR/USD
-forward of the same notional. Both currencies need an FX rate on Params.
+its delta sign reversed, so opposite directional positions can offset when their adjusted notionals
+in reporting currency and maturity factors match. Equal numeric notionals
+expressed in different currencies do not establish equal effective notionals. Both currencies need an FX rate on Params.
 Within the hedging set the effective notionals are netted:
 AddOn = 4% × |Σ D|.
 
 ### 🏦 Credit and equity
 
-All credit trades form one hedging set, and all equity trades another. Within
+Standard credit trades form one hedging set, and standard equity trades another,
+within each netting set. Basis and volatility are separated. Within
 each, the trades on one entity (the risk factor or reference) are added into an
 entity add-on, and the entity add-ons are combined through one common factor:
 
@@ -246,7 +318,10 @@ under CRR, `CLIMATIC` forms a fifth hedging set of its own
 commodity type, which is the risk factor as entered, combined with the
 single-factor formula above with ρ = 40%, and the hedging-set add-ons are added.
 The fixture of CRE99 Example 3 enters WTI and Brent with one risk factor,
-`CRUDE OIL`, as one commodity type. Published check: Example 3, EAD **5,406** thousand (T07).
+`CRUDE OIL`, as one commodity type. This is the published example's mapping,
+not a general permission to disregard basis risk: CRE52.71 permits supervisors
+to require finer definitions for significant basis risk, including differences
+in product, location or quality. Published check: Example 3, EAD **5,406** thousand (T07).
 
 ### 🌀 Other risks (CRR only)
 
@@ -265,9 +340,16 @@ catastrophe-loss swap of 5,000 give 8% × (|10,000 − 4,000| + |5,000|) =
 | `Basis` (the difference between two risk factors in one currency) | Its own hedging set per label within the asset class, such as `IR\|EUR\|BASIS:<label>` | SF × 0.5 | CRE52.46, .73; CRR Art. 277a(2)(b), 280 |
 | `Volatility` (variance and volatility swaps, options on volatility) | Its own hedging sets per label, built as the class's standard hedging sets (CRE52.45) | SF × 5 | CRE52.47, .73; CRR Art. 277a(2)(a), 280 |
 
-The label is the user's: the CRR groups basis trades only when the pair of risk
-drivers is identical and positively correlated (Art. 277a(2)). Neither rule has
-a value test: a relation test checks that a basis swap adds half the add-on of
+The label must encode the required grouping; it is not a discretionary way
+to change offsets. The CRR groups basis trades only when the pair of risk
+drivers is identical and positively correlated (Art. 277a(2)); where the
+conditions do not hold, its fallback mapping applies. Basel basis sets are
+also specific to the pair of risk factors. Cross-currency swaps are not
+basis transactions merely because they have two floating legs (CRE52.46).
+For volatility, follow the applicable asset-class grouping and CRR risk-driver
+conditions. Different labels split the engine's sets, while identical labels
+can combine trades: the engine does not verify the economic suitability of
+the grouping. Neither rule has an adopted published or independent value test: a relation test checks that a basis swap adds half the add-on of
 a standard swap.
 
 ---
@@ -296,6 +378,12 @@ of 4% × 10,000 = **400** and EAD = 1.4 × (30 + 3,600) = **5,082**. Digital
 options are not supported: option legs are calculated as an ordinary
 combination ([#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120)).
 
+The general PFE formulas above assume the supported margin-agreement
+structure. Multiple agreements in one netting set or a shared agreement
+across netting sets require special treatment (CRE52.74–.76; CRR Art. 274(4),
+278(2)). Declared `MIXED` or `SHARED` structures are rejected by the engine;
+leaving the declaration blank does not establish eligibility.
+
 ---
 
 ## ✅ Evidence
@@ -309,6 +397,15 @@ combination ([#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120))
 | Credit, commodity aggregation; CRE52.72 factors used by the examples | Exercised | Not validated |
 | FX, equity, CDO delta, basis, volatility, sum of absolutes | Not validated | Not validated |
 | Climatic conditions, other risks | — | Not validated (T24–T27, illustrative) |
+
+The statuses refer to the tests adopted in the v1.0.1 catalogue; they do
+not certify every product, input convention or parameter combination.
+Published values are rounded: retain full precision in intermediate
+calculations. Numerical checks do not validate the user's risk mapping,
+collateral eligibility, notional preparation or label choices.
+
+Primary references: [Basel CRE52](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/52/inforce/2023-01-01/published/2020-06-05)
+and the CRR/RTS texts identified in [Regulatory Sources](Regulatory-Sources).
 
 ---
 
