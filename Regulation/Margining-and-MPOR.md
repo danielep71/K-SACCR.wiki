@@ -28,7 +28,7 @@ where the engine's choice is a recorded decision.
 ### Unmargined trades
 
 $$
-\mathrm{MF} = \sqrt{\min\big(\max(M,\; 10/250),\; 1\big)}
+\mathrm{MF} = \sqrt{\min\big(\max(M,  10/250),  1\big)}
 $$
 
 M is the trade's remaining maturity in years, floored at 10 business days and
@@ -106,7 +106,7 @@ The engine works out the MPOR of each margined netting set in four steps
 4. **Disputes:** if the flag is `Y`, the result is doubled.
 
 $$
-\mathrm{MPOR} = F + N - 1, \qquad \mathrm{MPOR}_{\mathrm{disputes}} = 2\,(F + N - 1)
+\mathrm{MPOR} = F + N - 1, \qquad \mathrm{MPOR}_{\mathrm{disputes}} = 2(F + N - 1)
 $$
 
 An MPOR override, if entered, replaces the result only when it is not below
