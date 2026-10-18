@@ -98,6 +98,11 @@ The PFE of a margined netting set uses a maturity factor driven by the margin
 period of risk instead of the trades' remaining maturity; that is on
 [Margining and MPOR](Margining-and-MPOR).
 
+Every input of the formula, down to the trade (select it to open the
+full-size version):
+
+[![What the exposure value is made of: EAD = alpha x (RC + PFE); RC = max(V - C, TH + MTA - NICA when margined, 0), never negative; PFE from the multiplier and the aggregate add-on, built from supervisory factors, correlations and effective notionals D = delta x d x MF with their trade-level inputs](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_EAD_tree.png)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_EAD_tree.svg)
+
 ---
 
 ## 🧱 Netting sets
@@ -137,6 +142,12 @@ Asset class  sum (IR, FX, other risks) or single-factor aggregation
              (credit, equity, commodity) of the hedging-set add-ons
 Netting set  aggregate add-on, multiplier, PFE, RC, EAD, cap                -> Results
 ```
+
+The same path as a picture: each trade is assigned top-down to its netting
+set, asset class and hedging set, then the figures are aggregated bottom-up to
+the exposure value (select it to open the full-size version):
+
+[![How SA-CCR aggregates a netting set: each trade is assigned to its netting set, asset class and hedging set; its effective notional is netted within the hedging set, multiplied by the supervisory factor and aggregated into asset-class add-ons, the aggregate add-on, the PFE and EAD = 1.4 x (RC + PFE)](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_aggregation.png)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_aggregation.svg)
 
 | Block | What it does | Where defined |
 | --- | --- | --- |

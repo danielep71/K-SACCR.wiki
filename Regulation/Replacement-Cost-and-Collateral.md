@@ -79,6 +79,12 @@ plus the MTA, less the independent collateral that protects against it. The
 engine implements both texts with one function, `SACCR_ReplacementCost`
 (also available as a [worksheet function](Worksheet-Functions)).
 
+The picture shows the two terms on an illustrative value path, and the PFE
+that follows during the margin period of risk (select it to open the
+full-size version):
+
+[![Replacement cost and potential future exposure: on an illustrative value path, RC = V - C at default when it exceeds TH + MTA - NICA, and the PFE is the rise over the MPOR; the add-on is aggregated from trade to hedging set, asset class and netting set; the multiplier falls from 1 towards its 5% floor as collateral exceeds the value of the trades](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_RC_PFE.png)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_RC_PFE.svg)
+
 CRE99 Example 5 shows the second term at work: V = 80, VM = 50, NICA = 150,
 TH = 0 and MTA = 5 (USD thousands, CRE99.80–.82), so V − C = −120 and
 TH + MTA − NICA = −145, and RC = max(−120, −145, 0) = **0**. The example's

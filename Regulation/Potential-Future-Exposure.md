@@ -46,6 +46,13 @@ Published checks: Example 2, V − C = −20 thousand, multiplier **0.965** (T05
 Example 5, V − C = −120 thousand, multiplier **0.958** (T13); Example 4,
 aggregate add-on **629** thousand (T09); Example 5, **1,401** thousand (T12).
 
+The add-on levels and the multiplier curve, plotted from the formula above;
+the replacement cost on the left is explained on
+[Replacement Cost and Collateral](Replacement-Cost-and-Collateral) (select it
+to open the full-size version):
+
+[![Replacement cost and potential future exposure: on an illustrative value path, RC = V - C at default when it exceeds TH + MTA - NICA, and the PFE is the rise over the MPOR; the add-on is aggregated from trade to hedging set, asset class and netting set; the multiplier falls from 1 towards its 5% floor as collateral exceeds the value of the trades](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_RC_PFE.png)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_RC_PFE.svg)
+
 ---
 
 ## 🧱 From trade to effective notional
