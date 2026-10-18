@@ -12,9 +12,8 @@
 > 📌 **Guide, not policy.** The [source register](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#source-register) and [docs/methodology/sources/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/README.md) govern; where this page differs, the repository wins.
 
 K-SACCR cites its rules from a fixed set of regulatory texts, each in a
-recorded version, and keeps a copy of each checked version it may reproduce in
-the repository, with its SHA-256 hash; BCBS 279 is cited but not copied
-([below](#-cre99-and-bcbs-279)). This page lists those texts, what each is relied on for,
+recorded version, and keeps a copy of each checked version in the repository,
+with its SHA-256 hash. This page lists those texts, what each is relied on for,
 when it was checked, and what has deliberately not been checked.
 
 **Status at `v1.0.1`.** A source register is a record of
@@ -38,6 +37,7 @@ an edit.
 | `EBA-QA-2023_6962` | EBA Single Rulebook Q&A 2023_6962 | Collateral C in the cap on the exposure value of a margined netting set (CRR Art. 274(3)): NICA | Final, published 15/03/2024 | Answer checked 2026-10-10 |
 | `BCBS` | Basel Framework, chapter CRE52, *Standardised approach to counterparty credit risk* | Basel SA-CCR | Effective 1 January 2023, last updated 5 June 2020 | Paragraph locators and the CRE52.72 table on 2026-10-09 |
 | `CRE54` | Basel Framework, chapter CRE54, *Capital requirements for bank exposures to central counterparties* | MPOR floor of client clearing: at least 5 days for the clearing member facing its client (CRE54.12); for the client facing its clearing member, 10 days, subject to the conditions of CRE54.15 (CRE54.14, CRE54.8(2); CRE54.16, CRE54.17) | Effective 1 January 2023, published 27 March 2020 | CRE54.8, CRE54.12 and CRE54.14 on 2026-10-16; CRE54.15 to CRE54.17 on 2026-10-18 |
+| `CRR-CCP` | Regulation (EU) No 575/2013, Article 4(1)(88)–(91) and Part Three, Title II, Chapter 6, Section 9 (Articles 300–311) | Exposures to central counterparties, for the clearing coverage; nothing is calculated from it yet | Consolidated text of 26.06.2026 (version 021.001) | Articles 4(1)(88)–(91) and 300–311 on 2026-10-18 |
 | `BCBS-279` | BCBS, *The standardised approach for measuring counterparty credit risk exposures* (2014) | Background; Annex 4a worked examples (printed pages 22–30) | March 2014, revised April 2014 | Example 4 on 2026-10-09 |
 | `CRE99` | Basel Framework, chapter CRE99, *Application guidance*: the SA-CCR worked examples | Published values of the `cre99-example-*` cases, in USD thousands; intermediate results unrounded, displayed results and final EAD rounded (CRE99.20); 250 business days a year (CRE99.28) | Effective 1 January 2023, published 27 March 2020 | The values used by Examples 1–5 on 2026-10-09 |
 
@@ -139,22 +139,24 @@ calculates risk weights; the user declares the arrangement. Listed and cleared p
 CRE99 prints the five SA-CCR worked examples first published in Annex 4a of
 BCBS 279 (2014). Their printed figures are the only `published` reference
 values of v1.0.1 (T01–T14). Every published value is cited from CRE99. BCBS 279
-is registered for background and for Example 4. Its 37-page PDF (March 2014,
-revised April 2014) is available from the
-[BIS publication page](https://www.bis.org/publ/bcbs279.htm), but its notice
-reserves all rights and allows only brief excerpts, so the repository cites it
-and does not copy it. See [Worked Examples](Worked-Examples).
+is registered for background and for Example 4; its 37-page PDF (March 2014,
+revised April 2014), from the
+[BIS publication page](https://www.bis.org/publ/bcbs279.htm), is kept with the
+other copies. See [Worked Examples](Worked-Examples).
 
 ---
 
 ## 🔐 Copies and hashes
 
-The repository keeps a copy of every checked version it may reproduce (all
-but BCBS 279) in
+The repository keeps a copy of every checked version in
 [docs/methodology/sources/](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/docs/methodology/sources),
 so a citation can be checked without searching for the right version. These are
 documentation copies: the authentic EU texts are those in the Official Journal
 of the European Union, and the authoritative Basel text is the one on bis.org.
+The copies are not covered by the repository's licence; each stays under its
+publisher's terms. The [BIS terms and conditions](https://www.bis.org/terms_conditions.htm)
+allow BIS material to be downloaded and redistributed for non-commercial
+purposes.
 
 | File | Source ID | Version | Retrieved | SHA-256 |
 | --- | --- | --- | --- | --- |
@@ -163,9 +165,11 @@ of the European Union, and the authoritative Basel text is the one on bis.org.
 | `BCBS_CRE52_effective_2023-01-01.pdf` | `BCBS` | Effective 1 January 2023, last updated 5 June 2020 | 2026-10-10 | `6ce15b86f1c67692e16806ae76df6bd97c8f19820a72c7ceb7ddac78b509c111` |
 | `BCBS_CRE99_effective_2023-01-01.pdf` | `CRE99` | Effective 1 January 2023, published 27 March 2020 | 2026-10-10 | `f0d86acfe451699d7c3d783822e2372b180798b3e4fdd7b4018524ba8a937855` |
 | `BCBS_CRE54_effective_2023-01-01.pdf` | `CRE54` | Effective 1 January 2023, published 27 March 2020 | 2026-10-16 | `44d8c361e8d5d827d8ebcde630024f3b6ed0de6efdda09cb5f43e010e85895d4` |
+| `CRR_575-2013_consolidated_2026-06-26_extract_CCP.pdf` | `CRR-CCP` | 26.06.2026, version 021.001 | 2026-10-18 | `73acdbba784b73e9a6c47f48008523340a5818124f3b7b6f1416de784191e047` |
+| `BCBS_279_revised_2014-04.pdf` | `BCBS-279` | March 2014, revised April 2014 | 2026-10-18 | `5f17fea239b28bc4cf152b11d3c44284b8f2dcc5e6c034a9e2f38dad1ede0b0f` |
 | `EBA_QA_2023_6962.md` | `EBA-QA-2023_6962` | Final, published 15/03/2024 | 2026-10-10 | `9eea2133a5ae404a80ef8c234b764d5c64db94b22059c0810fa618babfc37abb` |
 
-The CRR extract was cut from the full consolidated PDF, whose own SHA-256 is
+Both CRR extracts were cut from the full consolidated PDF, whose own SHA-256 is
 `6796302ed4213bcba4d4b9b17dc48aefcaf7ef586b875c30c8c71a7689288ecf` (895 pages).
 The addresses each file was retrieved from are in the
 [sources README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/README.md).
@@ -233,7 +237,7 @@ Basel framework either.
 | `CRR-RTS` Articles 1–4 (primary risk driver and risk-category mapping) and 6 (long or short position) | Not checked | The engine does not apply them: the user maps each leg of a transaction to its risk category and direction ([#38](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/38)) |
 | Collateral eligibility and haircuts (CRR Art. 276 and the CRR collateral rules, such as Art. 223; the Basel credit risk mitigation framework) | Cited, not checked: the Basel_vs_CRR sheet marks this row `CITED` | Collateral is an input after haircuts; eligibility is the user's |
 | CRE52 paragraphs outside the list above | Not located | A rule ID `CRE52` without a paragraph marks a paragraph not yet located |
-| BCBS 279 | Registered, cited, not copied: its notice reserves all rights | Every published value is cited from CRE99 |
+| BCBS 279 | Registered and copied; only Example 4 is checked | Every published value is cited from CRE99 |
 | bis.org downloads | Not reproducible byte for byte | Compare the text, not the hash |
 
 ---
