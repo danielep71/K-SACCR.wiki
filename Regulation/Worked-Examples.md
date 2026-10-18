@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [tests/expected/](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/expected) and [tests/fixtures/](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/fixtures), with [docs/methodology/TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md) and the catalogue in [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md#ported-prototype-catalogue), govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [tests/expected/](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/expected) and [tests/fixtures/](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/fixtures), with [docs/methodology/TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md) and the catalogue in [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md#ported-prototype-catalogue), govern; these files define the implementation and test specification. Applicable law and official regulatory texts prevail over repository documentation.
 
 The worked examples are the numerical test cases of K-SACCR: five Basel
 examples printed in CRE99, whose values are the only `published` evidence of
@@ -20,8 +20,7 @@ generated module `TEST_Cases` runs them in Excel through the input sheets.
 **Status at `v1.0.1`:** version 1.0.1, released on 2026-10-18
 ([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)).
 The values below are the expected values stored in the repository; the
-"template run" column shows what the template's TestCatalogue sheet holds from
-its last saved run of the demonstration portfolio.
+"template run" column is a saved demonstration-portfolio result, not a new Excel execution. The examples and catalogue mapping below describe v1.0.1; links to `main` may evolve. The fixed-version fixture and expected-file links below allow reproduction of that baseline.
 
 ---
 
@@ -38,7 +37,7 @@ its last saved run of the demonstration portfolio.
 A value matches when |actual − expected| ≤ max(absolute, relative × |expected|),
 both bounds stated on every output. A `published` value is printed in a
 registered source with an exact locator; an `illustrative` value shows a
-behaviour and validates nothing
+behaviour and can check regressions or input guards, but does not establish independent numerical validation of regulatory compliance
 ([reference classes](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md#reference-classes)).
 
 ---
@@ -48,7 +47,7 @@ behaviour and validates nothing
 All five are Basel (`BCBS`) cases. The values were checked against CRE99 on
 2026-10-09 ([Regulatory Sources](Regulatory-Sources)).
 
-| Test | Case | Quantity | Published (USD thousands) | Expected (USD) | Locator | Template run (thousands) |
+| Test | Case | Quantity | Published | Expected | Locator | Template run |
 | --- | --- | --- | --- | --- | --- | --- |
 | T01 | `cre99-example-1.bcbs` | Adjusted notional, EX1-T1 | 78,694 | 78,694,000 | CRE99.29 | 78,693.868 |
 | T02 | `cre99-example-1.bcbs` | Supervisory delta, EX1-T3 | −0.2694 | −0.2694 | CRE99.32 | −0.269395 |
@@ -64,6 +63,8 @@ All five are Basel (`BCBS`) cases. The values were checked against CRE99 on
 | T12 | `cre99-example-5.bcbs` | Aggregate add-on | 1,401 | 1,401,000 | CRE99.95 | 1,400.962 |
 | T13 | `cre99-example-5.bcbs` | Multiplier | 0.958 | 0.958 | CRE99.96 | 0.958123 |
 | T14 | `cre99-example-5.bcbs` | EAD | **1,879** | 1,879,000 | CRE99.97 | 1,879.213 |
+
+**Units:** monetary figures in the Published and Template run columns are USD thousands; monetary Expected figures are unscaled USD. Delta and multiplier are dimensionless; MPOR is in business days. The 500 USD tolerance applies only to the published monetary outputs, not to every row.
 
 T08–T10 are also printed in BCBS 279 Annex 4a, page 29. T02 is printed as
 −0.2694; the prototype catalogue had rounded it to −0.27. The template's
@@ -105,7 +106,7 @@ in EUR; the fixture holds every amount already in USD. Published:
 
 V = 20, RC = 20, multiplier 1. WTI and Brent are one commodity type, entered
 with the risk factor `CRUDE OIL`, in the energy hedging set; silver is in
-metals. Published: **EAD 5,406**.
+metals. This grouping reproduces the published example; it is not a universal permission to ignore material basis risk between oil products (CRE52.71). Published: **EAD 5,406**.
 
 > 📝 **5,405 or 5,406.** CRE99 prints a residual maturity of 9 months for the WTI
 > trade, MF = sqrt(0.75). The fixture enters that maturity as 270 days with
@@ -117,6 +118,13 @@ metals. Published: **EAD 5,406**.
 > TestCatalogue sheet therefore compares T07 within 2 thousand; the fixture
 > keeps the published tolerance of 500 USD. `DaysPerYear` is a day-count
 > convention and does not make the run `WHAT-IF`.
+>
+> **Different inputs, not an engine rounding error:** the fixture gives
+> 5,405,615.98 USD, within 500 USD of the published 5,406,000. The demo gives
+> 5,404,619.69 USD, outside that published tolerance; its `PASS` uses a
+> separate 2,000 USD tolerance. That demo result is not evidence of matching
+> the published benchmark within 500 USD. Reproducing the benchmark requires
+> the exact 0.75-year horizon, not changing the engine's rounding.
 
 ### 4️⃣ Example 4: interest rate and credit, unmargined
 
@@ -141,14 +149,62 @@ RC = max(80 − 200, 0 + 5 − 150, 0) = 0. The MPOR is 9 + 5 = **14** business 
 (CRE99.83, T11), the engine's 10 + 5 − 1, so every trade takes
 MF = 1.5 × sqrt(14 / 250). With V − C = −120, the published figures are
 aggregate add-on **1,401** (T12), multiplier **0.958** (T13) and
-**EAD 1,879** (T14): 1.4 × (0 + 0.958 × 1,401). The cap at the unmargined EAD
+**EAD 1,879** (T14). Using displayed, rounded inputs gives
+1.4 × (0 + 0.958 × 1,401) = 1,879.0212 thousand, an approximation.
+The full-precision calculation uses add-on 1,400,962.3796965722 USD and
+multiplier 0.958123327392663, giving **1,879,212.63 USD**. Both round to
+the published 1,879 thousand; intermediate rounded values must not replace
+full-precision values in the calculation. The cap at the unmargined EAD
 does not bind.
+
+
+### 🔢 Reproducing the five published examples
+
+The following amounts are **unscaled USD**, computed from the fixture inputs
+without rounding intermediates. They are an arithmetic cross-check, not a new
+Excel run or a newly registered independent expected-value source. Displayed
+amounts below are rounded to cents; the JSON expected values remain the
+published rounded benchmarks.
+
+| Example | RC | Aggregate add-on | Multiplier | EAD | Published EAD | Absolute difference |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 60,000.00 | 346,764.39 | 1 | 569,470.14 | 569,000 | 470.14 |
+| 2 | 0.00 | 282,128.83 | 0.965208281 | 381,238.32 | 381,000 | 238.32 |
+| 3 | 20,000.00 | 3,841,154.27 | 1 | 5,405,615.98 | 5,406,000 | 384.02 |
+| 4 | 40,000.00 | 628,893.22 | 1 | 936,450.51 | 936,000 | 450.51 |
+| 5 | 0.00 | 1,400,962.38 | 0.958123327 | 1,879,212.63 | 1,879,000 | 212.63 |
+
+For Example 3, the energy add-on is
+18% × abs(10,000,000 × sqrt(0.75) − 20,000,000) = 2,041,154.27 USD;
+the metals add-on is 18% × 10,000,000 = 1,800,000 USD. Add these and
+apply 1.4 × (20,000 + aggregate add-on). For Example 4, add the unrounded
+IR and credit add-ons from Examples 1 and 2. Example 5 recomputes the
+trade effective notionals with MF = 1.5 × sqrt(14 / 250), rather than
+reusing the unmargined add-ons unchanged.
+
+For all examples, obtain signed effective notionals from adjusted notional ×
+supervisory delta × maturity factor, then apply the asset-class aggregation
+rules. Credit uses the prescribed systematic and idiosyncratic aggregation;
+IR permits offsets within a currency's maturity buckets, not across currencies.
+Amounts are already converted into the fixture's calculation currency:
+an `EUR` interest-rate risk-factor label is not a request to convert that
+fixture's USD notional again.
+
+| Example | Fixed v1.0.1 inputs | Fixed v1.0.1 Basel expected outputs |
+| --- | --- | --- |
+| 1 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-1.bcbs.json) |
+| 2 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-2.bcbs.json) |
+| 3 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-3.bcbs.json) |
+| 4 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-4.bcbs.json) |
+| 5 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-5.bcbs.json) |
+
+Official source: [CRE99, examples 1–5](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/99/inforce/2023-01-01/published/2020-03-27), including the rounding convention in CRE99.20.
 
 ---
 
 ## 📙 Illustrative cases
 
-These cases show a behaviour; none counts as validation. Their values come
+These cases exercise behaviour and can detect regressions; none counts as independent regulatory numerical validation under the project evidence policy. Their values come
 from the maintainer's unreviewed hand calculations or from a Python
 implementation that is not in the repository, and stay illustrative until an
 independent derivation is committed and reviewed
@@ -210,7 +266,7 @@ A bought receiver swaption (a put), notional 10,000 EUR, exercisable on
 | `CRR` | max(0.10% − (−0.20%), 0) = 0.30% (T20) | δ = −0.9941752720429311 (T21) |
 | `BCBS` | None entered | P + λ ≤ 0: the trade is `EXCLUDED` (T22) and the netting set `INCOMPLETE: 1 of 1 trade(s) rejected` |
 
-Under Basel, the user enters a λ on the trade (CRE52.40 FAQ).
+Under Basel, the user enters a λ on the trade (CRE52.40 FAQ2), applying the required consistency across IR options in the same currency and considering supervisory guidance. The engine does not enforce that currency-wide consistency. T22 verifies rejection without a usable shift; it does not show that Basel cannot treat negative rates.
 
 ### 🛢️ Negative commodity price (T23)
 
@@ -233,13 +289,13 @@ A heating-degree-day swap, notional 1,000, sub-class `CLIMATIC`, in a CRR
 netting set: its hedging set is `CO|CLIMATIC|STD`, separate from the other
 commodity hedging sets, with a factor of 18% (CRR Art. 277a(1)(e)(v),
 280e(5)). The 18% was checked against Art. 280e(5) on 2026-10-09; that is a
-source check, not a numerical validation.
+source check, not a numerical validation. T27 checks the hedging-set key; it does not by itself validate the complete commodity add-on or EAD.
 
 ### 🏷️ Credit quality step (T28)
 
 A sold single-name CDS on a name of credit quality step 2 (`CQS2`), notional
 8 million EUR, in a margined CRR netting set: its supervisory factor is
-**0.42%** (CRR Art. 280c(5), Table 3), the factor Basel gives to rating `A`.
+**0.42%** (CRR Art. 280c(5), Table 3), the factor Basel gives to rating `A`. T28 checks that factor, not an entire credit-portfolio EAD or the correctness of the reference entity's rating assignment.
 
 ### 🧩 Economic-trade legs
 
@@ -270,14 +326,15 @@ it runs no Excel. In Excel, `TEST_Cases.RunCaseTests` (also run by
 `TEST_Suite.Test_RunAll` with every other suite) writes each fixture into the
 NettingSets and Trades sheets, sets its parameters, the regime and the FX rate
 of its currency to 1, runs the engine, compares the output cells within the
-stated tolerance and restores the workbook. See [Test Catalogue](Test-Catalogue) and
+stated tolerance and attempts to restore the workbook. Check the final suite result and `restore=PASS`; a failure to restore is a test failure requiring attention, not a successful run. See [Test Catalogue](Test-Catalogue) and
 [Validation Approach](Validation-Approach).
 
 ![TestCatalogue sheet with the 28 catalogue checks after a run](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_TestCatalogue.png)
 
 The TestCatalogue sheet runs the 28 catalogue checks on the template's
-demonstration portfolio, in thousands; the JSON fixtures above are the governing
-test data.
+demonstration portfolio: monetary values are in thousands, while ratios, factors and day counts keep their own units. The image is a static illustration, not evidence of the latest run. The JSON fixtures above are the governing test data.
+
+These examples cover selected rules and outputs, not the full SA-CCR product and arrangement scope. In particular, an excluded trade, a matching factor or a matching hedging-set label does not validate an entire asset class; the published examples do not validate CCP/client-clearing exceptions, and no published example here makes the margined-EAD cap bind. See [Regulatory Basis](Regulatory-Basis) for the rule-by-rule evidence and [Basel vs CRR](Basel-vs-CRR) for regime interpretations and limitations.
 
 ---
 
