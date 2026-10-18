@@ -39,43 +39,81 @@ regulation prints.
 
 SA-CCR gives an exposure value. It is not a capital calculation: the EAD is an
 input to the wider prudential framework, and risk-weighted assets and CVA are
-outside K-SACCR's first release (see [Regulatory Basis](Regulatory-Basis)).
+outside v1.0.1 (see [Regulatory Basis](Regulatory-Basis)).
+
+### 📋 Regulatory perimeter and choice of method
+
+CRE52.1 covers **OTC derivatives, exchange-traded derivatives and
+long-settlement transactions**. Under the CRR, long-settlement transactions
+are addressed by Article 273(8). Regulatory applicability and the workbook's
+supported inputs are separate questions: v1.0.1 calculates supported derivative
+legs, including linear futures, but does not implement the complete CCP
+capital framework or claim a dedicated long-settlement workflow. See the
+[methodology support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
+before representing a transaction in the workbook.
+
+SA-CCR is the standardised exposure method; **IMM** is the internal exposure
+model method and requires supervisory permission. This choice is distinct
+from the standardised or IRB approach used subsequently to calculate credit
+risk-weighted assets. The CRR also permits smaller derivative businesses to
+use simplified methods, subject to Article 273a:
+
+| Method | Derivative-business thresholds | K-SACCR v1.0.1 |
+| --- | --- | --- |
+| Full SA-CCR (Articles 274–280f) | No small-business threshold required | Supported within the documented instrument and netting-set scope |
+| Simplified SA-CCR (Article 281) | Both **≤ 10% of total assets** and **≤ EUR 300 million** | Not implemented; planned in v1.5.0 |
+| Original exposure method (Article 282) | Both **≤ 5% of total assets** and **≤ EUR 100 million** | Not implemented; planned in v1.6.0 |
+| IMM (Section 6) | Supervisory permission under Article 283 | Not implemented |
+
+The Article 273a thresholds concern the size of on- and off-balance-sheet
+derivative business under its prescribed valuation and aggregation rules,
+assessed monthly at month-end; they are not thresholds on SA-CCR EAD.
+Notification and loss-of-eligibility rules also apply (Articles 273a–273b).
 
 ---
 
 ## 🕸️ Where SA-CCR is used
 
-The EAD of a netting set is not only the input of the counterparty credit risk
-capital. The EU CRR takes the same risk-based SA-CCR exposure value into CCP
-exposures, large exposures and CVA risk, and recalculates SA-CCR with its own
-adjustments for the leverage ratio and the output floor (dashed in the
-picture).
+SA-CCR exposure values feed several parts of the EU prudential framework.
+Counterparty credit risk, CCP trade exposures, large exposures and certain
+CVA approaches use Chapter 6 exposure measures, subject to their own rules.
+The leverage ratio and the output floor involve distinct calculation contexts
+and adjustments (dashed in the picture); the risk-based EAD cannot simply be
+reused unchanged in every framework.
 
 ![Where SA-CCR is used in the EU CRR: counterparty credit risk, exposures to CCPs, large exposures and CVA risk take the risk-based exposure value; the leverage ratio and the output floor recalculate SA-CCR with their own adjustments; with the K-SACCR milestone or scope of each](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_uses_in_CRR.png)
 
-| Use | CRR | Since | How the SA-CCR value enters | K-SACCR |
+| Use | CRR | SA-CCR application / reform | How the SA-CCR value enters | K-SACCR |
 | --- | --- | --- | --- | --- |
 | Counterparty credit risk | Art. 107 | CRR2, 28 June 2021 | Exposure value times the counterparty's risk weight under the standardised approach | RWA planned in v1.10.0 |
 | Exposures to CCPs | Art. 301–311 | CRR2, 28 June 2021 | Trade exposures to a CCP are measured with the Chapter 6 methods | Planned in v1.0.2 |
 | Large exposures | Art. 390 | CRR2, 28 June 2021 | Derivatives enter at a standardised Chapter 6 exposure value; the internal model method is not used | Out of scope |
-| Leverage ratio | Art. 429c | CRR2, 28 June 2021 | SA-CCR with RC net of eligible cash variation margin only and a PFE multiplier of 1, except for client trades cleared through a QCCP | Out of scope |
+| Leverage ratio | Art. 429c | CRR2, 28 June 2021 | SA-CCR with specific collateral rules for RC and a PFE multiplier of 1; qualifying QCCP client clearing has exceptions under Art. 429c(4a) and (5) | Out of scope |
 | CVA risk | Art. 382–386 | CRR2; CRR3, 1 January 2025 | The CRR2 standardised method and the CRR3 basic approach (BA-CVA) take the netting set's exposure value; the standardised approach (SA-CVA) does not | Planned in v1.9.0 |
-| Output floor | Art. 92(3), 465 | CRR3, 1 January 2025 | Risk-weighted assets may not fall below 72.5% of the standardised amount, phased in from 50% in 2025; until 31 December 2029, contracts whose un-floored exposure value comes from the internal model method may use α = 1 in SA-CCR for the floor | Out of scope |
+| Output floor | Art. 92(3), 465 | CRR3, 1 January 2025 | Risk-weighted assets may not fall below 72.5% of the standardised amount, phased in from 50% in 2025; until 31 December 2029, institutions must use α = 1 in the SA-CCR floor calculation for Annex II contracts whose exposure values are calculated using IMM in the un-floored risk exposure amount (Art. 465(4)) | Out of scope |
 
-Institutions with a small derivative business may use the simplified SA-CCR
-or the original exposure method instead (Art. 273a), planned in v1.5.0 and
-v1.6.0. K-SACCR calculates only the exposure value at the centre of the
-picture; the picture is an orientation, not a source. The leverage ratio
-keeps α = 1.4 and sets the PFE multiplier to 1, while the α = 1 of
-Art. 465(4) applies only to the output floor: both are separate calculations
-from the risk-based SA-CCR. The sources are recorded in
+The dates above identify SA-CCR application or the relevant reform, not the
+first introduction of each prudential framework. K-SACCR v1.0.1 calculates
+the supported risk-based exposure value at the centre of the picture.
+
+For the leverage ratio, α remains 1.4. Article 429c(3) restricts recognition
+of collateral received for RC to eligible cash variation margin; paragraph
+(4a) permits wider collateral recognition for qualifying QCCP client clearing.
+Paragraph (5) sets the PFE multiplier to 1 **except for derivative contracts
+with clients cleared by a QCCP**.
+
+For the output floor, Article 465(4) **requires**, rather than merely permits,
+α = 1 until 31 December 2029 where its conditions are met. Any wording in the
+figure suggesting an optional election must be read subject to this requirement.
+This transition does not change α for the ordinary risk-based SA-CCR or the
+leverage ratio. The sources are recorded in
 [docs/assets/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/README.md#saccr-uses-in-crr).
 
 ---
 
 ## 🧮 The exposure formula
 
-Both texts calculate the exposure of a netting set in the same way
+For the ordinary risk-based calculation, both texts use the following formula
 (CRE52.1; CRR Art. 274(2)):
 
 $$
@@ -89,8 +127,8 @@ $$
 | Term | Meaning | Page |
 | --- | --- | --- |
 | **RC**, replacement cost | What the bank would lose if the counterparty defaulted today and the trades had to be replaced, after collateral; for a margined netting set, also the largest exposure the margin agreement lets build up without a call | [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) |
-| **PFE**, potential future exposure | A supervisory estimate of how much the exposure could grow before the trades are closed out or replaced | [Potential Future Exposure](Potential-Future-Exposure) |
-| **multiplier** | Reduces the PFE, down to a floor of 5%, when the netting set is out of the money or over-collateralised (CRE52.23; CRR Art. 278(3)) | [Potential Future Exposure](Potential-Future-Exposure) |
+| **PFE**, potential future exposure | A supervisory estimate of potential exposure growth: over the prescribed horizon for unmargined trades, or during the margin period of risk for margined trades | [Potential Future Exposure](Potential-Future-Exposure) |
+| **multiplier** | Ranges from 5% to 1 and recognises negative net value or excess collateral; PFE is therefore at least 5% of the aggregate add-on before any margined EAD cap (CRE52.23; CRR Art. 278(3)) | [Potential Future Exposure](Potential-Future-Exposure) |
 | **AddOn aggregate** | The sum of the asset-class add-ons, with no diversification across classes (CRE52.25; CRR Art. 278(1)) | [Potential Future Exposure](Potential-Future-Exposure) |
 | **α** | 1.4 in both texts; the workbook lets a netting set override it only for what-if runs | [Regulatory Basis](Regulatory-Basis) |
 
@@ -107,19 +145,23 @@ full-size version):
 
 ## 🧱 Netting sets
 
-Every SA-CCR figure is calculated **per netting set**: the trades with one
-counterparty that a netting agreement lets the bank settle as one net amount.
-The NettingSets sheet has one row per netting set, and the workbook takes the
-netting sets as entered: it has no input for the legal recognition of a netting
-agreement.
+The final SA-CCR EAD is calculated **per netting set**. Trades with the same
+counterparty can be grouped where a legally enforceable netting arrangement
+is recognised for prudential purposes. A transaction without such recognised
+netting must be treated as **its own netting set** (CRE52.1; CRR Articles 272
+and 295–298). One counterparty may therefore have several netting sets.
+
+The NettingSets sheet has one row per netting set. The workbook accepts that
+grouping as entered and does not determine legal enforceability or regulatory
+recognition: the user must establish those conditions before combining trades.
 
 | Kind | Definition | How K-SACCR treats it |
 | --- | --- | --- |
-| **Unmargined** | No margin agreement under which the counterparty posts variation margin. Under Basel this includes a one-way agreement where only the bank posts (CRE52.2) | `Margined = N`; RC from V and C; maturity factor from each trade's remaining maturity |
-| **Margined** | A margin agreement under which the counterparty posts variation margin. Under the CRR any margin agreement, one-way included (Art. 272(7), (7a)) | `Margined = Y`; RC also covers threshold and MTA; maturity factor from the MPOR; EAD capped at the unmargined EAD of the same netting set |
+| **Unmargined** | Under CRR, no margin agreement. Under Basel, no agreement obliging the counterparty to post variation margin; this includes a one-way agreement where only the bank posts (CRE52.2) | `Margined = N`; RC from V and C; maturity factor from each trade's remaining maturity |
+| **Margined** | Under Basel, an agreement obliging the counterparty to post variation margin. Under CRR, any margin agreement, including a one-way agreement where only the bank posts (Art. 272(7), (7a)) | `Margined = Y`; RC also covers threshold and MTA; maturity factor from the MPOR; EAD capped at the unmargined EAD of the same netting set |
 | **Not supported** | Several margin agreements in one netting set, or one agreement over several netting sets (CRE52.74–.75; CRR Art. 274(4), 275(3)) | Declared as `MIXED` or `SHARED`; the netting set is rejected |
 
-Every Results row has a status: only a `VALID` netting set has figures. A
+Every Results row has a status: only a `VALID` netting set reports an EAD. A
 netting set with a rejected trade is `INCOMPLETE` and its EAD is withheld
 rather than calculated on part of the portfolio; see
 [Outputs and Statuses](Outputs-and-Statuses).
@@ -137,9 +179,10 @@ Trade        adjusted notional d  x  supervisory delta  x  maturity factor MF
              = effective notional (CRR: "risk position", Art. 279)          -> TradeCalc
 Bucket       sum of effective notionals per IR maturity bucket,
              credit or equity entity, or commodity type                     -> Buckets
-Hedging set  add-on = supervisory factor x combined effective notional      -> HedgingSets
-Asset class  sum (IR, FX, other risks) or single-factor aggregation
-             (credit, equity, commodity) of the hedging-set add-ons
+Hedging set  IR: combine maturity buckets, then apply SF
+             FX, other risks: SF x absolute net effective notional
+             credit, equity, commodity: correlate entity/type add-ons       -> HedgingSets
+Asset class  sum the hedging-set add-ons; no offset across hedging sets
 Netting set  aggregate add-on, multiplier, PFE, RC, EAD, cap                -> Results
 ```
 
@@ -151,14 +194,24 @@ the exposure value (select it to open the full-size version):
 
 | Block | What it does | Where defined |
 | --- | --- | --- |
-| Adjusted notional d | Notional times supervisory duration for interest rate and credit; the notional for FX, equity, commodity and other risks | CRE52.34–.36; CRR Art. 279b |
-| Supervisory delta δ | +1 or −1 for linear trades; a Black-Scholes delta for options; a tranche formula for CDO tranches | CRE52.38–.41; CRR Art. 279a; `CRR-RTS` Art. 5 |
-| Maturity factor MF | sqrt(min(M, 1 year)) with a 10-day floor if unmargined; 1.5 x sqrt(MPOR / 250) if margined | CRE52.48–.53; CRR Art. 279c |
-| Supervisory factor SF | The volatility of the asset class, from 0.38% (top-rated credit) to 40% (electricity) | CRE52.72; CRR Art. 280a–280f |
-| Hedging sets | Groups of trades that may offset: same currency, same pair, all credit, all equity, a commodity group | CRE52.45; CRR Art. 277a |
+| Adjusted notional d | Interest rate and credit: notional in the calculation currency × supervisory duration. FX: converted foreign-leg notional, taking the larger converted leg if both are foreign. Equity and commodity: current unit price × quantity, converted to the calculation currency. Other risks: the most appropriate method under Art. 279b(1)(d) | CRE52.34–.36; CRR Art. 279b |
+| Supervisory delta δ | +1 or −1 for linear trades; a simplified supervisory Black–Scholes-type delta for options; a tranche formula for CDO tranches | CRE52.38–.41; CRR Art. 279a; `CRR-RTS` Art. 5 |
+| Maturity factor MF | Unmargined: sqrt(min(max(M, 10/250), 1)), with M in years; margined: 1.5 × sqrt(MPOR / 250), with MPOR in business days. The workbook uses 250 business days per year | CRE52.48–.53; CRR Art. 279c |
+| Supervisory factor SF | A regulatory scaling factor calibrated to exposure volatility. Base factors range from 0.38% (top-rated credit) to 40% (electricity); basis and volatility hedging sets apply coefficients of 0.5 and 5 respectively | CRE52.44, .72–.73; CRR Art. 280–280f |
+| Hedging sets | Groups within which permitted offsets are calculated: currency for IR, currency pair for FX, credit or equity entities within their class, commodity types within a commodity group; basis and volatility transactions form separate hedging sets | CRE52.45–.47; CRR Art. 277a |
 | Correlations | Between interest-rate maturity buckets, and between entities or commodity types and their common factor | CRE52.57, .61, .66, .70; CRR Art. 280a–280e |
-| Multiplier | Recognises negative value and excess collateral, floor 5% | CRE52.23; CRR Art. 278(3) |
+| Multiplier | Recognises negative value and excess collateral; the multiplier is floored at 5%, so PFE ≥ 5% × aggregate add-on before any margined EAD cap | CRE52.23; CRR Art. 278(3) |
 | Cap | A margined netting set's EAD is at most its EAD without margin | CRE52.2; CRR Art. 274(3) |
+
+### 🧬 Transactions with several risk drivers
+
+A transaction with more than one material risk driver may contribute to more
+than one risk category (CRR Art. 277; CRE52.26–.28). In K-SACCR the user enters
+it as legs sharing an Economic trade ID, with one leg per relevant category.
+Each leg carries the inputs required for its risk contribution, while the
+economic transaction's market value is entered **once**, on one leg, to avoid
+double-counting V and RC. The workbook does not determine material risk drivers
+or decompose complex payoffs automatically; see [Inputs](Inputs).
 
 ---
 
@@ -203,7 +256,10 @@ it to open the full-size version.
 
 [![SA-CCR EAD calculation reference card](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_EAD_reference.svg)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_EAD_reference.svg)
 
-The card summarises the methodology and is not a source. It gives S, E, M and
+The card summarises the methodology and is not a source. The illustrations
+use shortened labels: the adjusted-notional definitions above govern the
+meaning of "notional", and the methodology records the workbook's conservative
+MPOR treatment for CRR dispute/remargining combinations. It gives S, E, M and
 T in years of 365 days, the default of the `DaysPerYear` parameter; its values
 were checked against the methodology's parameter table on 2026-10-15
 ([docs/assets/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/README.md#ead-reference-card)).
@@ -216,11 +272,26 @@ The workbook shows the same card as a picture at the foot of its README sheet
 
 | Does | Does not |
 | --- | --- |
-| Calculate the full SA-CCR EAD of each netting set under CRR or Basel CRE52 | Price trades or source market data: values, prices, FX rates and collateral after haircuts are inputs |
+| Calculate SA-CCR EAD under CRR or Basel CRE52 for supported instruments and netting-set structures | Price trades or source market data: values, prices, FX rates and collateral after haircuts are inputs |
 | Show every trade, bucket, hedging-set and netting-set quantity | Calculate risk-weighted assets, CVA, CCP default-fund exposures or securities financing transactions |
 | Reject inputs it cannot calculate correctly, and withhold the EAD of the affected netting set | Calculate the simplified SA-CCR or the original exposure method (CRR Art. 281, 282) |
 | Classify every run as `REGULATORY` or `WHAT-IF` against the parameter set `CRE52-CRR-2026-10-09` | Decide eligibility, legal enforceability or the mapping of complex trades to risk drivers; those are the user's |
 | Reconcile its figures with a bank's own, per netting set and per trade leg | Certify a bank's figures or replace a regulatory approval |
+
+> 🏷️ **`REGULATORY` is a parameter classification.** It means that the run
+> matches the workbook's reference supervisory parameter set. It does not
+> certify legal eligibility, complete regulatory coverage, input correctness
+> or numerical validation. `WHAT-IF` identifies departures from that set; see
+> [Regulatory Basis](Regulatory-Basis).
+
+**Scope boundaries:** v1.0.1 does not support digital options or the
+`MIXED`/`SHARED` margin-agreement structures above. Automatic decomposition
+of option combinations and risk-driver mapping are not implemented; the user
+must supply supported legs. The optional special exposure reductions for
+sold options and sold credit protection under CRR Art. 274(5) and (7) are not
+applied. See the
+[methodology support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
+for the full list of supported, user-prepared and excluded treatments.
 
 ---
 
@@ -260,4 +331,5 @@ See [Worked Examples](Worked-Examples) and
 - [Regulatory Sources](Regulatory-Sources) · [Regulatory Basis](Regulatory-Basis) · [Basel vs CRR](Basel-vs-CRR)
 - [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) · [Margining and MPOR](Margining-and-MPOR) · [Potential Future Exposure](Potential-Future-Exposure)
 - [Worked Examples](Worked-Examples) · [How It Works](How-It-Works) · [Home](Home)
+- Official texts: [Basel CRE52](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/52/inforce/2023-01-01/published/2020-06-05) · [Consolidated CRR, 26 June 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02013R0575-20260626)
 - Repository: [methodology](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) · [EAD reference card](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_EAD_reference.svg)
