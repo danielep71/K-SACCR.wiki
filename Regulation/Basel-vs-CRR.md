@@ -24,6 +24,21 @@ validated against published or independent numerical expected values under the p
 
 ---
 
+## Why two regimes
+
+The toolkit calculates SA-CCR under two regimes: `CRR` (Regulation (EU) No 575/2013 and its delegated acts) and `BCBS` (Basel Framework, CRE52). `CRR` is the default.
+
+For an EU institution the CRR is the binding rule set, and regulatory figures must be produced under it. The `BCBS` regime does not replace it. It sits alongside it for the following uses.
+
+- **Seeing the effect of EU-specific rules.** The CRR transposes CRE52 with a number of deviations: one-way margin agreements, the margin period of risk floor for client-cleared trades, the other-risks asset class, the lambda shift for options on negative rates or prices, and the offset across interest-rate maturity buckets. Running the same portfolio under both regimes isolates the effect of each deviation. The `Basel_vs_CRR` sheet lists them with their legal references. Digital options are also treated differently, but the toolkit supports them in neither regime.
+- **Tracing a figure to the international standard.** Model reviewers, auditors and supervisors often start from CRE52. The `BCBS` result lets them reconcile a CRR figure with the standard it derives from, step by step.
+- **Monitoring exercises and peer comparison.** Basel III monitoring exercises, and comparisons with institutions outside the EU, use the Basel rules rather than the CRR.
+- **Groups with entities outside the EU.** Subsidiaries outside the EU follow national rules that implement the Basel Framework; CRE52 is a closer starting point for them than the CRR, though not a substitute for those national rules.
+
+Results under `BCBS` are not CRR figures, nor any jurisdiction's regulatory figures, and must not be used for EU regulatory reporting.
+
+---
+
 ## 🔀 Recorded differences
 
 | # | Topic | `CRR` (locator) | `BCBS` (locator) | Effect on numbers |
@@ -99,7 +114,7 @@ and the worked numbers are on
 
 ## 🤝 Where the texts agree
 
-The template's Basel_vs_CRR sheet compares 25 areas. Those marked *same* in
+The template's Basel_vs_CRR sheet compares 28 areas. Those marked *same* in
 substance run through one implementation:
 
 | Area | Both texts | Locators |
