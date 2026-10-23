@@ -3,7 +3,7 @@
 <p align="center">
 
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
-[![Rules](https://img.shields.io/badge/Rules-CRE52.48--.53_%C2%B7_CRE54_%C2%B7_CRR_279c_%C2%B7_285-1f3a5f?style=flat-square)](Regulatory-Sources)
+[![Rules](https://img.shields.io/badge/Rules-CRE52.48--.53_%C2%B7_CRE54_%C2%B7_CRR_279c_%C2%B7_285_%C2%B7_304-1f3a5f?style=flat-square)](Regulatory-Sources)
 [![MPOR](https://img.shields.io/badge/MPOR-F_%2B_N_%E2%88%92_1-6f42c1?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope)
 [![Evidence](https://img.shields.io/badge/Evidence-T11_published_%C2%B7_floors_illustrative-0969da?style=flat-square)](Worked-Examples)
 
@@ -18,8 +18,11 @@ This page gives both factors, every MPOR floor the engine applies, how
 remargining, disputes and large or illiquid netting sets change the MPOR, and
 where the engine's choice is a recorded decision.
 
-**Status at `v1.0.1`:** version 1.0.1, released on 2026-10-18
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)).
+**Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
+New in 1.0.2: the 10-day floor of trade exposures to a CCP and the per-trade
+horizon where the CCP retains VM, the role `MULTI`, settled-to-market trades,
+and an INFO line on Checks for every client-clearing and CCP netting set.
 
 ---
 
@@ -53,11 +56,18 @@ exposure and resets its value to zero uses the next reset date for M
 (CRE52.37(5); CRR Art. 279c(2)). A daily VM transfer alone is not such a
 settlement. The Basel FAQ on exchange-traded derivatives under CRE52.31–.32
 treats daily settled trades as unmargined with M at the 10-business-day
-floor; E remains the underlying end date. In the workbook, a qualifying
-linear trade can be entered with `Margined = N` and M equal to the next
-reset date. There is no settlement-type check; an option with expiry after
-that M is rejected. See [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#settlement-and-reset)
-for the supported input conventions and limitations.
+floor; E remains the underlying end date. From 1.0.2 (#360), a qualifying
+trade is declared with Settlement type `STM` and its next reset date in an
+unmargined netting set: M in the maturity factor is then the time to that
+date, floored at 10 business days, while M as entered, S, E and the option
+expiry T keep their meaning, so a settled option can expire after its reset
+date. The reset date must be after the reporting date and not after the
+maturity as entered. The qualification is the user's; an `STM` trade in a
+margined netting set makes it `INVALID`. Up to 1.0.1 such a trade was entered
+with M equal to the next reset date, and an option expiring after it was
+rejected. See [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#settled-to-market-input-contract)
+for the input contract and its limitations, and [Inputs](Inputs) for the
+columns.
 
 | M | 10 business days (0.04 years) or less | 3 months | 6 months | 9 months | 1 year or more |
 | --- | --- | --- | --- | --- | --- |
@@ -72,7 +82,10 @@ $$
 MPOR in business days (CRE52.52–.53; CRR Art. 279c(1)(b)). Every trade in a
 margined netting set takes the same factor, shown on TradeCalc as
 `MF margined` next to `MF unmargined`, which the [cap](Replacement-Cost-and-Collateral)
-still uses. This assumes the supported structure of one margin agreement
+still uses. The exception (from 1.0.2) is a `CCP` netting set whose CCP
+retains VM without protecting the collateral: there a trade whose own horizon
+exceeds the MPOR uses that horizon, so `MF margined` can differ between its
+trades ([below](#-trade-exposures-to-a-ccp)). This assumes the supported structure of one margin agreement
 per netting set. The margined factor is not capped at 1 by this formula;
 the separate EAD cap must still be applied.
 
@@ -137,11 +150,20 @@ override. It is not an exhaustive table of legal entitlements or CCP rules.
 | Bilateral | `N` | 10 | 10 | CRR Art. 285(2)(b); CRE52.50(1) |
 | Clearing member facing its client | `CM` | **5** | **5** | CRR Art. 279c(1)(b); CRE54.12 |
 | Client facing its clearing member | `CLIENT` | **5** | **10** | CRR Art. 279c(1)(b); CRE54.14–.17, CRE54.8(2) |
-| Large/illiquid flag set on a supported margined netting set | `N`, `CM` or `CLIENT`, flag `Y` | 20 | 20 | Engine applies one combined flag; exceptions and limitations below |
+| Trade exposure to a CCP (from 1.0.2) | `CCP` | 10 | 10 | CRR Art. 304(3)(b); CRE54.8(2) |
+| Multi-level client structure (from 1.0.2) | `MULTI` | — | — | Not calculated: the netting set is `INVALID` |
+| Large/illiquid flag set on a supported margined netting set | `N`, `CM`, `CLIENT` or `CCP`, flag `Y` | 20 | 20 | Engine applies one combined flag; exceptions and limitations below |
 
 The floors are the Params values `MPORFloorBilateral` (10),
 `MPORFloorCleared` (5) and `MPORFloorLarge` (20); any other value makes the
-run [`WHAT-IF`](Regulatory-Basis).
+run [`WHAT-IF`](Regulatory-Basis). The 10 days of a `CCP` netting set are a
+constant of the engine, not a Params value.
+
+Every margined `CM`, `CLIENT` and `CCP` netting set gets an INFO line on
+Checks (from 1.0.2) naming its role, the floor and the rule applied, and the
+20 days of the large or illiquid flag when it raises the floor, for example
+`Clearing member facing its client: MPOR floor 5 BD (CRE54.12; CRR Art.
+279c(1)).` An unmargined one gets a line saying that no MPOR floor applies.
 
 **Client clearing** ([#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39)).
 CRR Art. 279c(1), last subparagraph, replaces the 10-day minimum with five
@@ -161,11 +183,50 @@ Checks and is a documented [regime difference](Basel-vs-CRR).
 
 Eligibility, segregation and portability remain the user's responsibility.
 See [clearing coverage and decisions](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions)
-for the rationale and implementation boundaries. CCP-facing exposures and
-multi-level client structures are outside the v1.0.1 supported scope.
-Subsequent development on `main` rejects a declared `CCP` role; an exposure
-to a CCP entered as ordinary role `N` remains undetectable. A five-day client
-floor must not be used as a generic floor for every centrally cleared trade.
+for the rationale and implementation boundaries. A multi-level client
+structure is declared with role `MULTI` (from 1.0.2) and rejected:
+`INVALID: multi-level client structure, not supported`; entered as `CM` or
+`CLIENT` instead, it cannot be detected. A clearing member's trade exposure to
+a CCP has its own role, `CCP` ([below](#-trade-exposures-to-a-ccp)); a CCP
+entered as ordinary role `N` is calculated as bilateral and cannot be
+detected. A five-day client floor must not be used as a generic floor for
+every centrally cleared trade.
+
+### 🏦 Trade exposures to a CCP
+
+From 1.0.2 ([#112](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/112)),
+role `CCP` is the bank's trade exposure, as clearing member, to a CCP: its own
+trades and the client trades it must reimburse on the CCP's default. Its
+exposure value is SA-CCR, as for any netting set (CRR Art. 306(3); CRE54.8).
+Two NettingSets columns are required for it and blank for every other role:
+*QCCP (Y/N)* in R and *CCP retains VM, collateral not protected (Y/N)* in S
+([Inputs](Inputs)).
+
+| Item | Treatment | Locators |
+| --- | --- | --- |
+| MPOR floor, margined | 10 business days in both regimes, plus N − 1, doubled with disputes, raised by an override not below it | CRR Art. 304(3)(b); CRE54.8(2) |
+| Large or illiquid flag | Still sets 20 days, although the 5,000-trade floor does not apply to trade exposures: a conservative limitation of the one flag | CRR Art. 285(3)(a); CRE54.8(1) |
+| CCP retains VM, collateral not protected (S = `Y`) | Each trade's horizon is the lower of one year and its remaining maturity, at least 10 business days; the trade takes the larger of that horizon and the netting set's MPOR, in its own margined maturity factor. Needs Margined = `Y` | CRR Art. 304(3)(d); CRE54.8(3) |
+| Unmargined `CCP` netting set | No MPOR floor: each trade's unmargined maturity factor | CRE52.48; CRR Art. 279c(1)(a) |
+| QCCP status (R) | Your attestation; sets the risk-weight rule stated on Checks, not the exposure value: 2% for a QCCP, the standardised weight of the CCP, to be determined outside K-SACCR, for a non-qualifying one. Not applied | CRR Art. 4(1)(88), 306(1); CRE50.3, CRE54.7, CRE54.41 |
+
+With S = `Y`, the horizon in business days is
+min(`BusinessDaysPerYear`, M × `BusinessDaysPerYear`), at least
+`MinMaturityBD`, so
+
+$$
+\mathrm{MF}_i = \frac{3}{2}\sqrt{\frac{\max\big(\mathrm{MPOR},\ \max(10,\ \min(250,\ 250\,M_i))\big)}{250}}
+$$
+
+The illustrative case `illustrative-ccp-retained-vm` gives trades shorter
+than 10 business days, between the MPOR and a year, and over a year the
+margined factors 0.3, 1.0592 and 1.5, under CRR and BCBS.
+
+The EAD stays in the regime's total on Results; Checks gives each regime with
+`CCP` netting sets an INFO line with their number, how many are `VALID`, and
+their EAD. Default-fund contributions, their own funds requirements and the
+cap of CRR Art. 303(2) / CRE54.40 are not calculated
+([#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400)).
 
 ### 🔁 Remargining period N
 
@@ -240,7 +301,7 @@ These are not blanket exemptions from illiquidity or dispute requirements.
 
 The workbook cannot distinguish these conditions with its single
 large/illiquid flag. If `Y`, it uses 20 + N − 1 for every supported role in
-both regimes. CRR Art. 285(3) and (5) expressly support adding the frequency
+both regimes, `CCP` included. CRR Art. 285(3) and (5) expressly support adding the frequency
 adjustment; Basel CRE52.51 sets 20 days without expressly adding N − 1.
 The additional Basel adjustment and the inability to apply eligible
 trade-count relief are conservative implementation limitations, documented
@@ -262,12 +323,20 @@ Economic trades are counted separately from their risk-factor legs.
 | --- | --- | --- | --- | --- | --- |
 | Bilateral, daily | 10 | 1 | — | 10 | Derivation of fixture `illustrative-posted-vm-cap` |
 | Bilateral, weekly | 10 | 5 | — | **14** | CRE99 Example 5, CRE99.83: **T11, published** |
-| Clearing member, daily, either regime | 5 | 1 | — | 5 | `netting-set-clearing-member-crr`, `-bcbs` |
+| Clearing member, daily, either regime | 5 | 1 | — | 5 | `netting-set-clearing-member-crr`, `-bcbs`; `illustrative-clearing-member-listed` |
 | Client, daily, CRR | 5 | 1 | — | 5 | `netting-set-clearing-client-crr` |
 | Client, daily, Basel | 10 | 1 | — | 10 | `netting-set-clearing-client-bcbs` |
+| Client, weekly, CRR | 5 | 5 | — | 9 | `illustrative-clearing-client-listed` |
+| Client, weekly, Basel | 10 | 5 | — | 14 | `illustrative-clearing-client-listed` |
+| Client, daily, CRR | 5 | 1 | Disputes | 10 | `netting-set-clearing-client-disputes-crr` |
+| Client, daily, Basel | 10 | 1 | Disputes | 20 | `netting-set-clearing-client-disputes-bcbs` |
 | Bilateral, weekly, CRR | 10 | 5 | Disputes | 28 | `netting-set-mpor-disputes-weekly` |
 | Bilateral, weekly, Basel | 20 | 5 | Large or illiquid | 24 | `netting-set-mpor-large-weekly-bcbs` |
-| Clearing member, flagged large | max(5, 20) = 20 | 1 | Large or illiquid | 20 | Engine rule; no dedicated case |
+| Clearing member, flagged large, either regime | max(5, 20) = 20 | 1 | Large or illiquid | 20 | `netting-set-clearing-member-large-crr`, `-bcbs` |
+| CCP, daily, either regime | 10 | 1 | — | 10 | `netting-set-ccp-crr`, `-bcbs`; `illustrative-ccp-trade-exposure` |
+| CCP, weekly | 10 | 5 | — | 14 | `netting-set-ccp-weekly` |
+| CCP, daily | 10 | 1 | Disputes | 20 | `netting-set-ccp-disputes` |
+| CCP, flagged large | max(10, 20) = 20 | 1 | Large or illiquid | 20 | `netting-set-ccp-large` |
 
 Every case except T11 is illustrative.
 
@@ -275,7 +344,7 @@ Every case except T11 is illustrative.
 
 ## 🧪 CRE99 Example 5
 
-The margined example adopted in the v1.0.1 published validation catalogue: the trades of Examples 1 and 3 under a
+The margined example adopted in the published validation catalogue (unchanged in v1.0.2): the trades of Examples 1 and 3 under a
 margin agreement with **weekly** remargining, threshold 0, MTA 5, independent
 amount 150 and total collateral 200, of which 50 is VM (USD thousands,
 CRE99.80–.81). CRE99.83 gives MPOR = 9 + 5 = **14** business days, the
@@ -297,9 +366,11 @@ Example 5 is not the only published example involving margin agreements.
 | MPOR with remargining, F + N − 1 (CRE52.50) | Basel validated by T11; CRR not validated |
 | Margined maturity factor (CRE52.52; CRR Art. 279c(1)(b)) | Basel exercised by T14; CRR not validated |
 | Unmargined maturity factor (CRE52.48; CRR Art. 279c(1)(a)) | Basel exercised by T07; CRR not validated |
-| Client-clearing floors, disputes, large or illiquid (CRE52.51; CRE54; CRR Art. 279c(1), 285(3)–(5)) | Not validated: illustrative `TEST_InputValidation` cases only |
+| Client-clearing floors, disputes, large or illiquid (CRE52.51; CRE54; CRR Art. 279c(1), 285(3)–(5)) | Not validated: illustrative `TEST_InputValidation` cases and the illustrative `illustrative-clearing-*-listed` cases |
+| CCP floor and retained-VM horizon (CRE54.8(2)–(3); CRR Art. 304(3)(b), (d)) | Not validated: no published case; illustrative `illustrative-ccp-*` cases and `netting-set-ccp-*` cases, values from `tests/derivations/ccp_trade_exposure.py` |
+| Settled-to-market remaining maturity (CRE52.37(5); CRR Art. 279c(2)) | Not validated: illustrative `illustrative-settled-to-market-*` cases, values from `tests/derivations/settled_to_market.py` |
 
-The statuses describe checks actually adopted by the v1.0.1 catalogue, not
+The statuses describe checks actually adopted by the v1.0.2 catalogue, not
 the availability of published reference calculations. In particular,
 CRE99.84 supplies a margined maturity-factor reference; adding a dedicated
 expected MF and source locator to a passing test would be needed to promote

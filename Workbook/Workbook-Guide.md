@@ -5,13 +5,13 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Sheets](https://img.shields.io/badge/Sheets-16-217346?style=flat-square)
 ![Buttons](https://img.shields.io/badge/Buttons-4_macros-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** The template [`src/workbook/SACCR_Template.xlsx`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/src/workbook/SACCR_Template.xlsx) and the [README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md#how-a-run-works) govern; where this page differs, the repository wins.
 
-A map of the workbook built from the template at `v1.0.1`: what each of
+A map of the workbook built from the template at `v1.0.2`: what each of
 the 16 sheets is for, where its table starts, which buttons it carries, and
 how the workbook tells you whether its results still describe the inputs.
 
@@ -27,8 +27,8 @@ names**, not fixed rows, so rows can move without breaking the engine.
 | ---: | --- | --- | --- | --- |
 | 1 | `README` | Guide | — | How to use, sign and input conventions, methodology summary, sheet list, worksheet functions, scope and limitations, and the reference card picture (heading C76) |
 | 2 | `Params` | Input | `Params_Code` (C5), `SF_Table` (C28:K54), `FX_Table` (C57:E62) | Run parameters, supervisory-factor table, FX rates |
-| 3 | `NettingSets` | Input | `NettingSets_Header` (C6) | One row per netting set |
-| 4 | `Trades` | Input | `Trades_Header` (C4) | One row per trade leg |
+| 3 | `NettingSets` | Input | `NettingSets_Header` (C6) | One row per netting set, columns C–S |
+| 4 | `Trades` | Input | `Trades_Header` (C4) | One row per trade leg, columns C–AD |
 | 5 | `Results` | Output | `Results_Header` (C6) | One row per netting set, TOTAL rows per regime; run summary C4, status C5 |
 | 6 | `HedgingSets` | Output | `HedgingSets_Header` (C5) | Effective notionals and add-ons per hedging set |
 | 7 | `Buckets` | Output | `Buckets_Header` (C5) | IR maturity buckets, FX pairs, credit/equity entities, commodity types |
@@ -40,7 +40,7 @@ names**, not fixed rows, so rows can move without breaking the engine.
 | 13 | `TradeReconciliation` | Output | `TradeReconciliation_Header` (C6); summary C4, status C5 | Bank figures against TradeCalc |
 | 14 | `TestCatalogue` | Regression | Header row 6, tests in rows 7–34 | 28 reference tests read from Results and TradeCalc |
 | 15 | `FormulaTest` | Unit tests | Tolerance E4 (`FormulaTest_Tolerance`), header row 6, tests in rows 7–28 | The `SACCR_*` functions against Excel's own formulas |
-| 16 | `Basel_vs_CRR` | Documentation | Header row 5, rows 6–30 | 25 rows comparing CRE52 and the CRR, with the workbook treatment |
+| 16 | `Basel_vs_CRR` | Documentation | Header row 5, rows 6–33 | 28 rows comparing CRE52 and the CRR, with the workbook treatment |
 
 Detailed column lists are on [Inputs](Inputs) (sheets 2–4),
 [Outputs and Statuses](Outputs-and-Statuses) (5–9) and
@@ -85,6 +85,7 @@ are silent entry points (`RunSACCR_Silent`, `ExportEvidence_Silent`,
 | Red repeated keys | A repeated key in a keyed column is shown in red (conditional formatting) |
 | Bold | The TOTAL rows on Results, and the severity cell of each ERROR line on Checks |
 | Red status cell | Results C5 turns red when it reads `OUT OF DATE` |
+| Light-red rows | Results rows whose status is `INVALID` or `INCOMPLETE` (conditional formatting, from 1.0.2), so withheld EADs stand out; `VALID`, `NO TRADES` and TOTAL rows are not highlighted |
 | Basel_vs_CRR colours | Column G is green when it starts with "Same" and red bold otherwise; column K is black for `VERIFIED` and red bold otherwise (conditional formatting, #296) |
 
 Data validation guides typing but does not protect against pasted values; the
@@ -99,7 +100,7 @@ Results carries two cells above its table:
 | Cell | Content | Written by |
 | --- | --- | --- |
 | **C4** — run summary | `Last run <time> \| reporting date … \| ccy … \| economic trades used … of …, legs … of … \| errors …, warnings … \| regulatory parameters CRE52-CRR-2026-10-09 \| inputs <fingerprint> \| <seconds> s`, plus `\| EAD withheld for N netting set(s): …` when any, split by regime (for example `\| EAD withheld for 2 netting set(s): BCBS 2`, #276). Other forms: `Last validation …`, `Last run … FAILED - …`, `Outputs cleared …` | The macro, at the end of each operation |
-| **C5** — status | `Inputs unchanged since the last run (inputs XXXXXXXX); outputs are checked when evidence is exported` (1.0.0: `Results current (inputs XXXXXXXX)`), `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.`, `No results: press Run SA-CCR.` or `Status unavailable: <reason>` | The formula `=ResultsStatusText(SACCR_RunInputs, NettingSets!$C:$Q, Trades!$C:$AA, Params!$1:$1048576)` |
+| **C5** — status | `Inputs unchanged since the last run (inputs XXXXXXXX); outputs are checked when evidence is exported` (1.0.0: `Results current (inputs XXXXXXXX)`), `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.`, `No results: press Run SA-CCR.` or `Status unavailable: <reason>` | The formula `=ResultsStatusText(SACCR_RunInputs, NettingSets!$C:$S, Trades!$C:$AC, Params!$1:$1048576)` (`$C:$Q` and `$C:$AA` up to 1.0.1) |
 
 C5 is a formula, not a macro write, so Excel recalculates it whenever an input
 changes and Undo keeps working. In manual calculation press **F9** to refresh
@@ -200,10 +201,13 @@ rule written with Excel's own functions, with a tolerance in E4. See
 
 ### Basel_vs_CRR
 
-25 numbered rows, each with the area, the Basel CRE52 rule, the EU CRR rule,
+28 numbered rows, each with the area, the Basel CRE52 rule, the EU CRR rule,
 whether they are the same or different, the effect on the numbers, the
-workbook treatment, the tests that cover it and the source-check status. Its
-header names the texts compared: the CRR consolidated version of 26/06/2026,
+workbook treatment, the tests that cover it and the source-check status. In
+1.0.2 (#389) eight rows were completed or qualified and three added (equity
+and commodity adjusted notional, variable notional or quantity, multiple
+exchanges and leverage); the Source check header says that it records a text
+check, not numerical validation. Its header names the texts compared: the CRR consolidated version of 26/06/2026,
 Delegated Regulation (EU) 2021/931 as amended by (EU) 2025/855, the EBA Q&A,
 CRE52 with its FAQs and the CRE99 examples. The regulation section of this
 wiki explains the differences: [Basel vs CRR](Basel-vs-CRR).
@@ -218,7 +222,9 @@ wiki explains the differences: [Basel vs CRR](Basel-vs-CRR).
 </details>
 
 > ℹ️ The screenshots were taken by the owner in Excel for Windows on
-> 2026-10-16 with the demonstration portfolio. Their numbers follow that
+> 2026-10-16 with the demonstration portfolio, except Basel_vs_CRR, retaken on
+> 2026-10-17 and on 2026-10-20 after the revision of its rows. They do not show
+> the input columns and the Results highlight added in 1.0.2. Their numbers follow that
 > machine's regional settings (decimal comma); the workbook itself reads and
 > writes locale-independent values.
 

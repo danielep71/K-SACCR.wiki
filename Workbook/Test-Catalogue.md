@@ -4,17 +4,19 @@
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Suites](https://img.shields.io/badge/Suites-8-2ea44f?style=flat-square)
-![Cases](https://img.shields.io/badge/Cases-230-2ea44f?style=flat-square)
-![Checks](https://img.shields.io/badge/Checks-1033-2ea44f?style=flat-square)
+![Cases](https://img.shields.io/badge/Cases-288-2ea44f?style=flat-square)
+![Checks](https://img.shields.io/badge/Checks-1283-2ea44f?style=flat-square)
 ![Published](https://img.shields.io/badge/Published-T01--T14-0969da?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md), the expected files in [`tests/expected/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/expected) and [`.github/excel-evidence-policy.json`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/.github/excel-evidence-policy.json) govern; where this page differs, the repository wins.
 
-The tests of K-SACCR at `v1.0.1`: the **28 catalogue IDs** T01–T28
-ported from the prototype workbook's TestCatalogue sheet (#59), the **eight
-Excel suites** with their case and check counts, how to run them, and the
+The tests of K-SACCR at `v1.0.2`: the **28 catalogue IDs** T01–T28
+ported from the prototype workbook's TestCatalogue sheet (#59), the
+illustrative cases for client clearing, CCP trade exposures and
+settled-to-market trades added in 1.0.2, the **eight Excel suites** with
+their case and check counts, how to run them, and the
 TestCatalogue sheet in the workbook. Only T01–T14 are `published` values;
 everything else is `illustrative` and validates nothing (see
 [Validation Approach](Validation-Approach)).
@@ -75,16 +77,36 @@ A value matches when `|actual − expected| ≤ max(absolute, relative × |expec
   `NS-GAMMA`. Netting sets duplicated per regime in the workbook
   (`BCBS-EX5`/`CRR-EX5`, `BCBS-VMCAP`/`CRR-VMCAP`, `BCBS-NEGIR`/`CRR-NEGIR`)
   are one fixture with an expected file per regime.
-- `illustrative` values came from a Python implementation that is not in the
-  repository or from unreviewed hand calculations; they stay illustrative
-  until an independent derivation is committed and reviewed
+- `illustrative` values of T15–T28 came from a Python implementation that is
+  not in the repository or from hand calculations; they stay illustrative
+  unless an external implementation registered as a source reproduces them
   ([#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)).
 
 **Four more expected files** carry no catalogue ID:
 `illustrative-ir-sum-of-absolutes.bcbs` (the CRE52.57(5) sum of absolutes),
 `illustrative-ir-swap-unmargined.bcbs` and `.crr`, and
-`illustrative-partly-rejected.crr` (an `INCOMPLETE` netting set). With the
-16 catalogue files this makes **20 expected files with 39 checks**, which is
+`illustrative-partly-rejected.crr` (an `INCOMPLETE` netting set).
+
+**Thirteen expected files added in 1.0.2**, all `illustrative`, with values
+from the separate Python derivations in
+[`tests/derivations/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/derivations),
+which share no code with the engine:
+
+| Fixture | Regimes | Shows | Derivation |
+| --- | --- | --- | --- |
+| `illustrative-clearing-member-listed` | CRR, BCBS | A listed equity index future and call in a margined `CM` netting set, daily remargining: MPOR 5 in both regimes (#359) | `clearing_listed.py` |
+| `illustrative-clearing-client-listed` | CRR, BCBS | The same as `CLIENT`, weekly remargining: MPOR 9 under CRR, 14 under BCBS (#359) | `clearing_listed.py` |
+| `illustrative-ccp-trade-exposure` | CRR, BCBS | A margined `CCP` netting set facing a QCCP, daily remargining: MPOR 10, the same EAD in both regimes (#112) | `ccp_trade_exposure.py` |
+| `illustrative-ccp-retained-vm` | CRR, BCBS | The same set with retained VM: trade margined maturity factors 0.3, 1.0592 and 1.5 (#112) | `ccp_trade_exposure.py` |
+| `illustrative-ccp-non-qualifying` | CRR | The first set with QCCP = `N`: the same EAD (#112) | `ccp_trade_exposure.py` |
+| `illustrative-settled-to-market-daily` | CRR, BCBS | An equity index future and call reset the next business day: MF 0.2 (#360) | `settled_to_market.py` |
+| `illustrative-settled-to-market-periodic` | CRR, BCBS | A five-year swap, an equity call and a Brent forward reset in 30 days; the swap keeps its bucket by E, the forward's reset falls on its maturity (#360) | `settled_to_market.py` |
+
+They check, depending on the case, MPOR, RC, deltas, add-ons, multiplier, EAD,
+cap flag, status, and the trade quantities `remaining_maturity`,
+`maturity_factor` and `maturity_factor_margined`. Together with the 16
+catalogue files and the four above this makes **33 expected files with 186
+checks**, which is
 exactly what `TEST_Cases` runs.
 
 ---
@@ -99,12 +121,12 @@ Excel**.
 | 1 | `TEST_Harness` | `TEST_Harness.RunTests` | Worksheet-function regression with a completeness and cleanup verdict (checks = assertions) | 4 | 6 |
 | 2 | `TEST_Formulas` | `TEST_Formulas.RunFormulaTests` | Domain and Excel-error contract of every `SACCR_*` function | 9 | 82 |
 | 3 | `TEST_MainState` | `TEST_MainState.RunMainStateTests` | Excel state, stale-result detection, failure paths of the macros, output-table names | 29 | 501 |
-| 4 | `TEST_Cases` | `TEST_Cases.RunCaseTests` | The numerical cases generated from `tests/fixtures/` and `tests/expected/` | 20 | 39 |
-| 5 | `TEST_InputValidation` | `TEST_InputValidation.RunInputValidationTests` | Rejection of malformed inputs and the input conventions | 133 | 209 |
-| 6 | `TEST_Aggregation` | `TEST_Aggregation.RunAggregationTests` | Row-order independence and offsets | 11 | 11 |
+| 4 | `TEST_Cases` | `TEST_Cases.RunCaseTests` | The numerical cases generated from `tests/fixtures/` and `tests/expected/` | 33 | 186 |
+| 5 | `TEST_InputValidation` | `TEST_InputValidation.RunInputValidationTests` | Rejection of malformed inputs and the input conventions | 177 | 308 |
+| 6 | `TEST_Aggregation` | `TEST_Aggregation.RunAggregationTests` | Row-order independence, offsets and a mixed clearing population | 12 | 15 |
 | 7 | `TEST_Invariants` | `TEST_Invariants.RunInvariantTests` | Relations every result must satisfy | 4 | 23 |
 | 8 | `TEST_Reconcile` | `TEST_Reconcile.RunReconcileTests` | Netting-set and trade-leg reconciliation, and the evidence export | 20 | 162 |
-| | **Total** | | | **230** | **1033** |
+| | **Total** | | | **288** | **1283** |
 
 On 32-bit Excel `TEST_Formulas` skips two `LongLong` checks (80). Suites 4–7
 need `TEST_CaseRunner`; suites 2–8 run the real engine or write to sheets, so
@@ -130,11 +152,23 @@ What each suite checks, in short:
 - **TEST_InputValidation** — missing and duplicate IDs, unreadable dates and
   codes, error values, broken layout names, out-of-range values, invalid
   netting-set terms, malformed economic trades, and the date, IR bucket, FX
-  pair and number-format conventions, plus `REGULATORY` / `WHAT-IF`.
+  pair and number-format conventions, plus `REGULATORY` / `WHAT-IF`. From
+  1.0.2 also the client-clearing floors with the large flag, disputes and
+  overrides, role `MULTI`, the INFO lines (`netting-set-clearing-*`), the
+  `CCP` inputs, floors, horizon, risk-weight texts and per-regime subtotal
+  (`netting-set-ccp-*`, `netting-set-qccp-on-role-n`,
+  `netting-set-retained-vm-on-role-cm`), and the settled-to-market rules
+  (`stm-*`, `settlement-*`, `legs-settlement-*`, `legs-reset-differ`).
 - **TEST_Aggregation** — the demo portfolio in original, reversed and rotated
   order gives the same Results; two opposite swaps in one bucket offset
   exactly; nothing offsets across currencies, IR and inflation, netting sets,
-  entities, or standard and basis hedging sets.
+  entities, or standard and basis hedging sets. From 1.0.2,
+  `aggregation-mixed-clearing-population` (#361) runs an ordinary, a `CM`, a
+  `CLIENT` and a `CCP` netting set holding the same swap, and a `CCP` set
+  without its QCCP status, under CRR: each `VALID` set takes its role's MPOR
+  (10, 5, 5 and 10), `TOTAL CRR` sums the four and reads `4 of 5 netting
+  set(s) VALID; 1 withheld`, and the CCP line on Checks names one of two CCP
+  sets `VALID` with its EAD.
 - **TEST_Invariants** — recomputes add-on, RC, multiplier, PFE, EAD, cap and
   the TOTAL rows from Results; a second run writes identical outputs;
   `IRBucketOffset` = FALSE makes a CRR set with IR trades `INVALID`;
@@ -171,25 +205,25 @@ Test_RunAll
 It runs the eight suites in the order above and prints one line per suite,
 the failure lines of a suite that failed, and a final `RESULT=` line. An error
 raised by a suite counts as its failure and the next suite still runs. The
-owner's run at the certification of 1.0.1, after the eight suites had each
-been run on their own:
+owner's run on the development branch just before the certification of
+1.0.2:
 
 ```text
-SACCR TEST SUMMARY 2026-10-18 18:17:50
+SACCR TEST SUMMARY 2026-10-22 22:59:09
   PASS  TEST_Harness          completeness=COMPLETE; cases=4; assertions=6; failures=0; cleanup=PASS  (0,0 s)
   PASS  TEST_Formulas         cases=9; checks=82; failures=0  (0,1 s)
-  PASS  TEST_MainState        cases=29; checks=501; failures=0; caller_state=RESTORED  (18,6 s)
-  PASS  TEST_Cases            cases=20; checks=39; failures=0; restore=PASS  (3,0 s)
-  PASS  TEST_InputValidation  cases=133; checks=209; failures=0; restore=PASS  (15,0 s)
-  PASS  TEST_Aggregation      cases=11; checks=11; failures=0; restore=PASS  (2,8 s)
-  PASS  TEST_Invariants       cases=4; checks=23; failures=0; restore=PASS  (1,5 s)
-  PASS  TEST_Reconcile        cases=20; checks=162; failures=0  (8,7 s)
-RESULT=PASS; suites=8; passed=8; failed=0; seconds=49,8
+  PASS  TEST_MainState        cases=29; checks=501; failures=0; caller_state=RESTORED  (28,9 s)
+  PASS  TEST_Cases            cases=33; checks=186; failures=0; restore=PASS  (5,3 s)
+  PASS  TEST_InputValidation  cases=177; checks=308; failures=0; restore=PASS  (26,7 s)
+  PASS  TEST_Aggregation      cases=12; checks=15; failures=0; restore=PASS  (2,9 s)
+  PASS  TEST_Invariants       cases=4; checks=23; failures=0; restore=PASS  (3,5 s)
+  PASS  TEST_Reconcile        cases=20; checks=162; failures=0  (11,8 s)
+RESULT=PASS; suites=8; passed=8; failed=0; seconds=79,2
 ```
 
-Release 1.0.1 was certified at `31222d1` with each of the eight suites run on
-its own, all passing (230 cases, 1,033 checks; see
-[Open Items and Limitations](Open-Items-and-Limitations)).
+The certification itself ran each of the eight suites on its own, at the
+tagged commit `cfb88e5`, all passing with the same counts (288 cases, 1,283
+checks; see [Open Items and Limitations](Open-Items-and-Limitations)).
 The summary is an index: the Excel evidence record needs each suite's own full
 log (see [Validation Approach](Validation-Approach)).
 
@@ -214,11 +248,11 @@ It differs from the versioned cases above in units and one tolerance:
 | --- | --- | --- |
 | CRE99 amounts | USD **thousands**, as the demo portfolio enters them | USD unscaled (× 1,000) |
 | T02 | −0.2694, tolerance 0.00005 (since [#267](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/267)) | −0.2694, tolerance 0.00005 |
-| T07 | 5,406, tolerance 2 (the demo's WTI leg is 0.7507 years) | 5,406,000, tolerance 500 with exactly 0.75 years |
+| T07 | 5,406, tolerance 2: the demo's 9-month leg is 274 days, 0.7507 years, as no date gives 0.75 years at 365 days, so the demo shows 5,404.62, 1.38 below; an input difference, not engine rounding (its Note says so from 1.0.2) | 5,406,000, tolerance 500 with exactly 0.75 years (`DaysPerYear` 360) |
 | Authority | A workbook view; values shown are from the last run | The versioned reference, validated by `tools/check.py` and run in Excel |
 
 Its source-status labels are "Official published value (rounded)" (T01–T14),
-"Illustrative - Python value, not in repository", "Illustrative - unreviewed
+"Illustrative - separate unreviewed calculation", "Illustrative - unreviewed
 hand calculation" and "Engineering scenario - not authoritative" (#274); the
 repository's classes are only `published` (T01–T14) and `illustrative` (the
 rest).

@@ -17,8 +17,11 @@ page follows it from the multiplier down to each trade, then back up through
 buckets, hedging sets and asset classes, with every supervisory parameter the
 engine uses.
 
-**Status at `v1.0.1`:** version 1.0.1, released on 2026-10-18
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)).
+**Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
+The add-on rules and parameters are unchanged from 1.0.1; 1.0.2 changes the
+maturity factor of settled-to-market trades and of trades in a `CCP` netting
+set whose CCP retains VM ([Margining and MPOR](Margining-and-MPOR)).
 Parameter values as checked on 2026-10-09 and built into the parameter set
 `CRE52-CRR-2026-10-09`.
 
@@ -130,9 +133,11 @@ it does not derive quantity × price or read an amortisation schedule.
   multiple exchanges/payments, apply the regime-specific multiplier:
   CRE52.37(4) refers to principal exchanges; CRR Art. 279b(2) specifies its
   payment rule. These adjustments are not inferred automatically.
-- A qualifying settlement/reset can change M to the next reset date; it does
-  not automatically change E or the supervisory-duration period. See
-  [Margining and MPOR](Margining-and-MPOR) for conditions and limitations.
+- A qualifying settlement/reset changes M to the next reset date; it does
+  not change E or the supervisory-duration period. From 1.0.2 it is declared
+  with Settlement type `STM` and the next reset date, keeping the contractual
+  M, E and T as entered. See [Margining and MPOR](Margining-and-MPOR) for
+  conditions and limitations.
 
 For FX, the engine checks the entered notional currency but cannot verify
 that the user selected the required leg or the larger converted leg. For
@@ -397,8 +402,9 @@ leaving the declaration blank does not establish eligibility.
 | Credit, commodity aggregation; CRE52.72 factors used by the examples | Exercised | Not validated |
 | FX, equity, CDO delta, basis, volatility, sum of absolutes | Not validated | Not validated |
 | Climatic conditions, other risks | — | Not validated (T24–T27, illustrative) |
+| Equity add-on and option delta in client-clearing and settled-to-market cases (from 1.0.2) | Not validated (`illustrative-clearing-*-listed`, `illustrative-settled-to-market-*`) | Not validated (the same cases) |
 
-The statuses refer to the tests adopted in the v1.0.1 catalogue; they do
+The statuses refer to the tests adopted in the v1.0.2 catalogue; they do
 not certify every product, input convention or parameter combination.
 Published values are rounded: retain full precision in intermediate
 calculations. Numerical checks do not validate the user's risk mapping,

@@ -13,14 +13,14 @@
 
 The worked examples are the numerical test cases of K-SACCR: five Basel
 examples printed in CRE99, whose values are the only `published` evidence of
-v1.0.1, and a set of illustrative cases that show the CRR rules and the engine's
+v1.0.2, and a set of illustrative cases that show the CRR rules and the engine's
 behaviour. Each case is a JSON fixture with one expected file per regime; the
 generated module `TEST_Cases` runs them in Excel through the input sheets.
 
-**Status at `v1.0.1`:** version 1.0.1, released on 2026-10-18
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)).
+**Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
 The values below are the expected values stored in the repository; the
-"template run" column is a saved demonstration-portfolio result, not a new Excel execution. The examples and catalogue mapping below describe v1.0.1; links to `main` may evolve. The fixed-version fixture and expected-file links below allow reproduction of that baseline.
+"template run" column is a saved demonstration-portfolio result, not a new Excel execution. The examples and catalogue mapping below describe v1.0.2; links to `main` may evolve. The fixed-version fixture and expected-file links below allow reproduction of that baseline. The CRE99 and T15–T28 values are those of 1.0.1; 1.0.2 adds the illustrative [clearing, CCP and settled-to-market cases](#-clearing-ccp-and-settled-to-market-cases-from-102).
 
 ---
 
@@ -32,6 +32,7 @@ The values below are the expected values stored in the repository; the
 | Rounding | CRE99 keeps intermediate results unrounded and rounds the displayed results and the final EAD (CRE99.20) | Full precision |
 | Tolerance | Half a unit of the last printed digit: **500 USD** for amounts, 0.0005 for a multiplier printed to three decimals, 0.00005 for the delta printed to four, 0 for the MPOR; relative tolerance 0 | As stored on each output: the catalogue's tolerances for T15–T28 (500 USD for T15; 1e-9 relative or 1e-9 to 1e-12 absolute for the others), 0.01 USD absolute and 1e-9 relative for the sum-of-absolutes case, 1e-6 absolute for the format example |
 | Valuation date | 2026-09-30 | 2026-09-30 (2026-01-02 for the format example) |
+| Tolerance of the 1.0.2 cases | — | As stored on each output, for example 1e-9 for an MPOR or a maturity factor and 1e-6 absolute for an amount, with 1e-9 relative |
 | Day count | 365 days a year, except Example 3: `DaysPerYear` 360 | 365 days a year; 250 business days |
 
 A value matches when |actual − expected| ≤ max(absolute, relative × |expected|),
@@ -190,13 +191,16 @@ Amounts are already converted into the fixture's calculation currency:
 an `EUR` interest-rate risk-factor label is not a request to convert that
 fixture's USD notional again.
 
-| Example | Fixed v1.0.1 inputs | Fixed v1.0.1 Basel expected outputs |
+| Example | Fixed v1.0.2 inputs | Fixed v1.0.2 Basel expected outputs |
 | --- | --- | --- |
-| 1 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-1.bcbs.json) |
-| 2 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-2.bcbs.json) |
-| 3 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-3.bcbs.json) |
-| 4 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-4.bcbs.json) |
-| 5 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.1/tests/expected/cre99-example-5.bcbs.json) |
+| 1 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-1.bcbs.json) |
+| 2 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-2.bcbs.json) |
+| 3 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-3.bcbs.json) |
+| 4 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-4.bcbs.json) |
+| 5 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-5.bcbs.json) |
+
+The 1.0.2 fixtures add the CCP and settlement fields of the new format, left
+blank (`null`, `ordinary`); the inputs and expected values are those of 1.0.1.
 
 Official source: [CRE99, examples 1–5](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/99/inforce/2023-01-01/published/2020-03-27), including the rounding convention in CRE99.20.
 
@@ -204,12 +208,13 @@ Official source: [CRE99, examples 1–5](https://www.bis.org/committees/bcbs/bas
 
 ## 📙 Illustrative cases
 
-These cases exercise behaviour and can detect regressions; none counts as independent regulatory numerical validation under the project evidence policy. Their values come
-from the maintainer's unreviewed hand calculations or from a Python
-implementation that is not in the repository, and stay illustrative until an
-independent derivation is committed and reviewed
-([#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)). Every CRR
-value in the suite is illustrative.
+These cases exercise behaviour and can detect regressions; none counts as independent regulatory numerical validation under the project evidence policy. The values of T15–T28
+come from the maintainer's hand calculations or from a Python implementation
+that is not in the repository; those of the 1.0.2 cases from separate
+derivations in `tests/derivations/`. They stay illustrative unless an external
+implementation registered as a source reproduces them
+([#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)); no
+independent review is required. Every CRR value in the suite is illustrative.
 
 | Test | Case | Quantity | Expected | What it shows |
 | --- | --- | --- | --- | --- |
@@ -316,6 +321,32 @@ set is `INCOMPLETE: 2 of 2 trade(s) rejected`.
 | `illustrative-ir-swap-unmargined.bcbs`, `.crr` | RC 100,000 EUR | Format example: one 5-year swap worth 100,000 with no collateral |
 | `illustrative-partly-rejected.crr` | PR-1 `OK`, PR-2 `EXCLUDED`, netting set `INCOMPLETE: 1 of 2 trade(s) rejected` | A matured trade is rejected and the EAD withheld rather than calculated on the rest |
 
+### 🏦 Clearing, CCP and settled-to-market cases (from 1.0.2)
+
+Thirteen expected files added in 1.0.2, valued on 2026-09-30 in EUR, each
+under CRR and BCBS unless stated. Their values come from separate Python
+implementations in
+[`tests/derivations/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/derivations)
+that share no code with the engine; they are `illustrative`.
+
+| Case | Netting set | Expected (CRR / BCBS) | What it shows |
+| --- | --- | --- | --- |
+| `illustrative-clearing-member-listed` | Margined, role `CM`, daily remargining: a listed equity index future and a bought call expiring with it | MPOR 5 / 5; RC 80,000; call δ 0.524741; EAD 486,904.87 / 486,904.87 EUR | The clearing member's 5-day floor in both regimes (#359) |
+| `illustrative-clearing-client-listed` | The same as role `CLIENT`, weekly remargining | MPOR 9 / 14; EAD 614,987.67 / 739,335.84 EUR | The client's 5-day floor under CRR, 10 under BCBS, plus N − 1 (#359) |
+| `illustrative-ccp-trade-exposure` | Margined, role `CCP`, QCCP `Y`, no retained VM, daily remargining: the same future and call | MPOR 10 / 10; MF margined 0.3; EAD 642,195.55 / 642,195.55 EUR | The 10-day floor of a trade exposure to a CCP, the same EAD in both regimes (#112) |
+| `illustrative-ccp-retained-vm` | The same role with retained VM: equity forwards maturing in 7 days, 182 days and two years | MPOR 10; trade MF margined 0.3, 1.0592062 and 1.5; EAD 218,844.52 EUR (both regimes) | Each trade's horizon: the 10-day floor, 182/365 × 250 business days, and one year (#112) |
+| `illustrative-ccp-non-qualifying` (CRR) | The first `CCP` set with QCCP `N` | EAD 642,195.55 EUR | The QCCP status changes the stated risk weight, not the EAD (#112) |
+| `illustrative-settled-to-market-daily` | Unmargined: an equity index future and a bought call, `STM`, reset the next day | M 1/365 years; MF 0.2; EAD 353,463.70 EUR (both regimes) | M at the 10-day floor; the call keeps its expiry for the delta (#360) |
+| `illustrative-settled-to-market-periodic` | Unmargined: a five-year EUR swap, an equity index call and a Brent forward, `STM`, reset in 30 days | M 30/365 years; MF 0.286691; EAD 266,378.10 EUR (both regimes) | The swap keeps its supervisory duration and its bucket by E; the forward's reset falls on its maturity date, which is accepted (#360) |
+
+`TEST_Aggregation` adds a mixed clearing population (#361): an ordinary, a
+`CM`, a `CLIENT` and a `CCP` netting set holding the same swap, margined with
+daily remargining under CRR, and a `CCP` set without its QCCP status. Each
+`VALID` set takes its role's MPOR (10, 5, 5 and 10 business days), `TOTAL CRR`
+is the sum of the four EADs and reads `4 of 5 netting set(s) VALID; 1
+withheld`, and the CCP line on Checks names one of two CCP sets `VALID` with
+its EAD.
+
 ---
 
 ## ▶️ Running the cases
@@ -334,7 +365,7 @@ stated tolerance and attempts to restore the workbook. Check the final suite res
 The TestCatalogue sheet runs the 28 catalogue checks on the template's
 demonstration portfolio: monetary values are in thousands, while ratios, factors and day counts keep their own units. The image is a static illustration, not evidence of the latest run. The JSON fixtures above are the governing test data.
 
-These examples cover selected rules and outputs, not the full SA-CCR product and arrangement scope. In particular, an excluded trade, a matching factor or a matching hedging-set label does not validate an entire asset class; the published examples do not validate CCP/client-clearing exceptions, and no published example here makes the margined-EAD cap bind. See [Regulatory Basis](Regulatory-Basis) for the rule-by-rule evidence and [Basel vs CRR](Basel-vs-CRR) for regime interpretations and limitations.
+These examples cover selected rules and outputs, not the full SA-CCR product and arrangement scope. In particular, an excluded trade, a matching factor or a matching hedging-set label does not validate an entire asset class; the published examples do not validate CCP/client-clearing exceptions or settled-to-market trades, and no published example here makes the margined-EAD cap bind. See [Regulatory Basis](Regulatory-Basis) for the rule-by-rule evidence and [Basel vs CRR](Basel-vs-CRR) for regime interpretations and limitations.
 
 ---
 

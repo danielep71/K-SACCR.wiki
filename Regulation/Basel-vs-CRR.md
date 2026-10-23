@@ -17,10 +17,10 @@ has one implementation; where they differ, the difference is recorded with
 locators in both texts before any code depends on it, and a test case shows it.
 This page distinguishes recorded implementation differences, regulatory input requirements, adopted interpretations and unsupported treatments. A shared VBA formula does not establish that the two regimes prescribe identical inputs or eligibility conditions.
 
-**Version scope:** the eight numbered rows and their test catalogue describe `v1.0.1`; the badge counts that recorded inventory, not every possible legal difference. Additional input requirements and limitations are discussed below. Version 1.0.1 was
-released on 2026-10-18 ([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)). The CRR
-side of each row is implemented but, like every CRR rule in v1.0.1, not
-validated against published or independent numerical expected values under the project evidence policy (see [Regulatory Basis](Regulatory-Basis)). This does not mean there are no CRR tests or source checks. Later changes on `main` must be distinguished from the released workbook; in particular, the current [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md) records an explicit `CCP` role that rejects unsupported CCP-facing sets.
+**Version scope:** the eight numbered rows and their test catalogue describe `v1.0.2`; the badge counts that recorded inventory, not every possible legal difference. Release 1.0.2 adds no recorded difference: its trade exposures to a CCP and settled-to-market trades follow the same rules in both regimes, and only the QCCP definition follows each regime's text (below). Additional input requirements and limitations are discussed below. Version 1.0.2 was
+released on 2026-10-23 ([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)). The CRR
+side of each row is implemented but, like every CRR rule in v1.0.2, not
+validated against published or independent numerical expected values under the project evidence policy (see [Regulatory Basis](Regulatory-Basis)). This does not mean there are no CRR tests or source checks. The [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md) records every clearing arrangement and its treatment in both regimes.
 
 ---
 
@@ -62,7 +62,7 @@ Results under `BCBS` are not CRR figures, nor any jurisdiction's regulatory figu
 | 4 | Sub-classes `AAA`–`CCC` and `CQS1`–`CQS6` side by side in the factor table; unrated names entered as `CQS3`, `CQS5` or the mapped step | T28 (CRR only), fixture `illustrative-credit-quality-step` |
 | 5 | CRR: λ computed per option, an entered λ ignored with a warning. Basel: λ from the Lambda shift column, with compliance and currency consistency checked by the user; acceptance of a commodity shift is not proof of regulatory permission. A trade with P + λ or K + λ ≤ 0 is rejected | T20, T21 (CRR), T22 (Basel), fixture `illustrative-negative-ir-forward`; T23 (CRR only), `illustrative-negative-commodity-price` |
 | 6 | The bucket follows the netting set's regime; its key stays `<1Y` in both | `TEST_InputValidation` `ir-bucket-boundaries-crr`, `-bcbs`; the add-on effect in `ir-bucket-offset-crr`, `-bcbs` |
-| 7 | Client clearing role `N`, `CM` or `CLIENT` on NettingSets: `CM` takes `MPORFloorCleared` (5) in both regimes, `CLIENT` under CRR only; a Basel client keeps `MPORFloorBilateral` (10), with an `INFO` line | `TEST_InputValidation` `netting-set-clearing-client-crr`, `-bcbs`; for `CM`, `netting-set-clearing-member-crr`, `-bcbs` |
+| 7 | Client clearing role on NettingSets: `CM` takes `MPORFloorCleared` (5) in both regimes, `CLIENT` under CRR only; a Basel client keeps `MPORFloorBilateral` (10). From 1.0.2 every `CM` and `CLIENT` set gets an `INFO` line naming its role, floor and rule, the Basel client's marked as a conservative interpretation | `TEST_InputValidation` `netting-set-clearing-client-crr`, `-bcbs`, `netting-set-clearing-client-disputes-crr`, `-bcbs`; for `CM`, `netting-set-clearing-member-crr`, `-bcbs`; `illustrative-clearing-client-listed` (weekly remargining: MPOR 9 under CRR, 14 under Basel) |
 | 8 | Basel: `Margined = N` with negative VM is accepted, with an `INFO` line. CRR: rejected. Classification follows the actual agreement, not the current sign of VM; a one-way agreement must be represented with its real terms, not an invented receive-side threshold | `TEST_InputValidation` `netting-set-unmargined-vm-posted-crr`, `-bcbs` (Basel RC 1,030) |
 
 Every regime difference has a case that shows it, as the
@@ -129,7 +129,9 @@ substance run through one implementation:
 | Inflation | Interest rate, own hedging set per currency, 0.5% | Basel FAQ; CRR Art. 277(4)(a), 277a(1) |
 | Supervisory option volatilities | The same table, with 150% for other risks under CRR | CRE52.72; CRR Art. 279a Table 1; `CRR-RTS` Art. 5(3) |
 | Maturity factor | sqrt(min(max(M, 10 / OneBusinessYear), 1)) unmargined; 1.5 × sqrt(MPOR / OneBusinessYear) margined. The engine uses 250 business days per year; applicable horizons and floors still matter | CRE52.48–.52; CRR Art. 279c |
-| Sold options and sold protection | Optional reductions in both, with conditions that must be distinguished; not applied by K-SACCR, which can give a higher EAD (see below) | CRE52.1 FAQ1–2; CRR Art. 274(5), (7) |
+| Settled-to-market trades (from 1.0.2) | Remaining maturity is the time to the next reset date, floored at 10 business days; E and T keep their roles | CRE52.37(5), CRE52.48, Basel FAQ to CRE52.31–.32; CRR Art. 279b(1)(a), 279c(1)(a), 279c(2) |
+| Trade exposure to a CCP (from 1.0.2) | MPOR floor of 10 business days; where the CCP retains VM and the collateral is not protected, each trade's horizon is the lower of one year and its remaining maturity, at least 10 business days; risk weight 2% for a QCCP (stated on Checks, not applied) | CRE54.7, CRE54.8(2)–(3); CRR Art. 304(3)(b), (d), 306(1)(a) |
+| Sold options and sold protection | Optional reductions in both, with conditions that must be distinguished; not applied by K-SACCR, which gives an EAD not lower than with them (see below) | CRE52.1 FAQ1–2; CRR Art. 274(5), (7) |
 
 ### Input requirements, interpretations and unsupported treatments
 
@@ -141,6 +143,9 @@ substance run through one implementation:
 | Proportional alternatives | EU only: simplified SA-CCR and the original exposure method (CRR Art. 273a, 281, 282) | Not implemented |
 | Collateral eligibility and haircuts | Different rule sets (Basel credit risk mitigation; CRR Art. 276, 223) | Collateral is an input after haircuts |
 | MPOR after qualifying disputes | Basel doubles F + N − 1 (CRE52.51(3)); the CRR minimum is 2F + N − 1 under the documented reading of Art. 285(4)–(5). The trigger and subsequent application period must also be met | The engine uses 2 × (F + N − 1) in both regimes: a recorded decision, higher than the CRR minimum when N > 1; see [Margining and MPOR](Margining-and-MPOR) |
+| QCCP status (from 1.0.2) | CRR: a CCP authorised or recognised under Regulation (EU) No 648/2012 (Art. 4(1)(88)); Basel: a QCCP as defined in CRE50.3, so a CCP outside the EU can qualify for a Basel netting set | NettingSets column R, read under the netting set's regime; the user's attestation. It sets only the risk-weight rule stated on Checks, not the EAD |
+| Trade-count floor for trade exposures to a CCP | Does not apply (CRR Art. 285(3)(a); CRE54.8(1)) | The one large-or-illiquid flag still sets 20 days for a `CCP` netting set: a conservative limitation in both regimes |
+| Settled-to-market trades in a margined netting set | CRE52.74 and CRR Art. 274(4) treat a mixed netting set | Not implemented: the netting set is `INVALID`, a limitation of the engine, not a regulatory prohibition |
 
 
 These items can affect exposure through the inputs, the eligible netting or
@@ -188,10 +193,12 @@ contract, aggregation boundaries and the limits on supported credit baskets.
   not implemented; its absence does not mean every result must be strictly
   greater than a result with relief.
 - **Clearing scope:** the `CM` role represents the clearing member facing its
-  client, not the member facing a CCP. CCP-facing exposure, multi-level client
-  structures, retained VM and the associated collateral-protection conditions
-  require separate treatment. The combined large/illiquid flag does not
-  implement every clearing exemption. See [Margining and MPOR](Margining-and-MPOR)
+  client, not the member facing a CCP. From 1.0.2 the member's trade exposure
+  to a CCP has its own role, `CCP`, with its QCCP status and retained VM; the
+  protection of posted collateral stays the user's, multi-level client
+  structures are rejected when declared with role `MULTI`, and a CCP entered
+  with role `N` is calculated as bilateral. The combined large/illiquid flag
+  does not implement every clearing exemption. See [Margining and MPOR](Margining-and-MPOR)
   and the clearing coverage matrix. Risk weights and default-fund capital must
   not be confused with the SA-CCR exposure value.
 
@@ -202,7 +209,8 @@ against a published or independent expected value` describe different evidence.
 An illustrative case can verify a branch or rejection without establishing an
 independent regulatory numerical benchmark. Identical results under both
 regime flags do not by themselves validate either regulatory interpretation.
-The v1.0.1 examples above retain their catalogue status; no new independent
+The v1.0.2 examples above retain their catalogue status; the clearing, CCP and
+settled-to-market cases added in 1.0.2 are illustrative, and no independent
 validation is claimed by this documentation update.
 
 Primary references: [Basel CRE52](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/52/inforce/2023-01-01/published/2020-06-05),
@@ -221,6 +229,16 @@ the Basel and EU rule, whether they are the same, the effect on numbers, the
 workbook treatment, the tests and the status of the source check.
 
 ![Basel_vs_CRR sheet of the workbook](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Basel_vs_CRR.png)
+
+It has 28 numbered rows. In 1.0.2
+([#389](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/389)) eight
+rows were completed or qualified (among them the Basel lambda, listed credit
+indices and multi-name positions, the Basel client's 10 days, the CRR basis
+conditions, the sold-option and sold-protection reductions and the cap
+columns) and three added: equity and commodity adjusted notional, variable
+notional or quantity, and multiple exchanges and leverage. The column K header
+reads *Source check (text, not numerical validation)*; the screenshot was
+retaken after that revision.
 
 Column G (same or different) is green when it starts with "Same" and red bold
 otherwise; column K (source check) is black for `VERIFIED` and red bold

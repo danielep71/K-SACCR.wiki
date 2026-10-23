@@ -11,7 +11,7 @@
 > 📌 **Guide, not policy.** [INSTALLATION.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md) (its troubleshooting table) and [tools/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tools/README.md#local-vba-synchronization) govern; where this page differs, the repository wins.
 
 Symptoms, what they mean and what to do, grouped by where you meet them.
-Message texts are quoted as the code at `v1.0.1` writes them; `…`
+Message texts are quoted as the code at `v1.0.2` writes them; `…`
 stands for the variable part. Suspected security problems go through
 [SECURITY.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/SECURITY.md),
 not issues.
@@ -23,7 +23,7 @@ not issues.
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | Buttons do nothing, or "macros have been disabled" | Macros not enabled for the file | Open the `.xlsm` and click **Enable Content**, within your organisation's macro policy |
-| "Microsoft has blocked macros from running because the source of this file is untrusted" | The file carries the downloaded-from-internet mark | Close it, right-click → **Properties** → tick **Unblock**, reopen (the README sheet's step 1). For the released `K-SACCR_1.0.1.xlsm`, check its SHA-256 against `SHA256SUMS.txt` first ([INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook)) |
+| "Microsoft has blocked macros from running because the source of this file is untrusted" | The file carries the downloaded-from-internet mark | Close it, right-click → **Properties** → tick **Unblock**, reopen (the README sheet's step 1). For the released `K-SACCR_1.0.2.xlsm`, check its SHA-256 against `SHA256SUMS.txt` first ([INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook)) |
 | Buttons say the macro cannot be found | `M_Main` not imported, or the workbook saved as `.xlsx` | Save as `.xlsm`; import `M_Main` (and the other production modules) |
 | Compile error or missing procedure | Components from different commits, or an extra reference | Re-import everything from one commit; keep only the four default references |
 | "Ambiguous name detected" | A duplicate or older copy of a module (for example `ThisWorkbook1`, or an old `M_Engine`) | Remove the duplicate; never import a `.cls` document module — paste its code |
@@ -60,6 +60,7 @@ Errors raised by the macros appear as `Unexpected error <number>: …`.
 | `Workbook name '…_Header' is missing or no longer refers to the first header cell, in column C, of … - rebuild the workbook from the template.` (`ERR_OUTPUT_LAYOUT` for an output table, a Checks line for an input table) | The workbook was built from a template older than the `*_Header` names (#253), or a name was deleted or moved out of column C | **Rebuild the workbook from the current template** and copy your inputs in; syncing VBA does not add names |
 | `Workbook name '…' is missing or no longer refers to a cell (#REF!); every parameter is read through its name.` | A Params name was deleted | Rebuild from the template, or restore the name |
 | `Header must be '…' (found …) - a column was inserted, deleted or moved, or the header renamed.` | Columns of NettingSets or Trades changed | Undo the column change; the engine reads by column number |
+| The same message for `QCCP (Y/N)` or `Settlement type (N/STM)` | A workbook built from a 1.0.1 or earlier template, run with the 1.0.2 VBA: it lacks NettingSets R:S or Trades AB:AC (from 1.0.2) | Rebuild from the 1.0.2 template and move the inputs by header ([Getting Started › Moving inputs from 1.0.1](Getting-Started#-moving-inputs-from-101)) |
 | `Excel did not finish recalculating the inputs, so the operation was not started and the previous results are no longer reported as current.` (`ERR_RECALC_PENDING`) | The pre-run recalculation was interrupted (for example with **Esc**) or did not finish | Let Excel finish (F9 in manual calculation), then **Run SA-CCR** again |
 | `The workbook uses the 1904 date system, which is not supported. Clear 'Use 1904 date system' in File > Options > Advanced and check the dates.` | The workbook (often one that came from a Mac) uses the 1904 system | Clear the option **and check every date**, as the message says: the same serial number means a different date in the two systems (about four years apart) |
 | `Rate of the reporting currency must be 1 (found …): rates are units of the reporting currency per unit (#41).` | The FX table gives the reporting currency a rate other than 1 | Set it to 1; rates are units of reporting currency per unit |
@@ -101,6 +102,9 @@ an EAD from the rest.
 | `no supervisory factor for '…' (check sub-class)` | Use a sub-class that exists in the factor table for the regime |
 | `interest-rate risk factor must be a 3-letter currency code such as EUR, or EUR-INFL for inflation` | Correct the risk factor |
 | `exactly one leg must be the MtM leg (MtM leg = Y), found …` / `… must be 0 (found …)` / `its legs are in different netting sets (…)` | Fix the economic trade: one Y leg carrying the MtM, the others N with MtM 0, all in one netting set |
+| `a settled-to-market trade (STM) needs its next reset date` / `a next reset date is given but the settlement type is not STM …` / `settlement type must be N, STM or blank (found …)` (from 1.0.2) | Enter `STM` with its reset date, or clear the reset date of an ordinary trade |
+| `next reset date must be after the reporting date (the MtM is the value after that day's settlement)` / `next reset date is after the maturity date` (from 1.0.2) | Enter the first reset after the reporting date, not after M; M stays the contractual maturity |
+| `its legs have different settlement types (…)` / `its legs have different next reset dates` (from 1.0.2) | Give every leg of the economic trade the same settlement type and reset date |
 | `Row has trade data but no Trade ID - trade rejected.` | Give the row an ID, or clear it completely |
 
 ### Withheld netting sets (`ERROR`, `EAD withheld: …`)
@@ -108,7 +112,12 @@ an EAD from the rest.
 | Message | Status on Results | What to do |
 | --- | --- | --- |
 | `EAD withheld: N trade(s) rejected - see the Trades messages.` | `INCOMPLETE: N of M trade(s) rejected` | Fix the rejected trades listed above it |
-| `EAD withheld: N invalid netting-set field(s).` | `INVALID: N input error(s)` | Fix the NettingSets fields reported for that ID (Y/N flags, negative TH or MTA, regime, MIXED/SHARED, VM on an unmargined set, …) |
+| `EAD withheld: N invalid netting-set field(s).` | `INVALID: N input error(s)` | Fix the NettingSets fields reported for that ID (Y/N flags, negative TH or MTA, regime, MIXED/SHARED, VM on an unmargined set, the CCP columns, …) |
+| `QCCP (Y/N) is required for Client clearing role CCP.` / `CCP retains VM (Y/N) is required for Client clearing role CCP.` (from 1.0.2) | `INVALID: N input error(s)` | Enter `Y` or `N` in R and S of the `CCP` netting set |
+| `QCCP applies only to Client clearing role CCP - leave it blank (found …).` / `CCP retains VM applies only to Client clearing role CCP - leave it blank (found …).` (from 1.0.2) | `INVALID: N input error(s)` | Clear R and S on every netting set that is not `CCP` |
+| `CCP retains VM is Y on an unmargined netting set: variation margin needs Margined = Y.` (from 1.0.2) | `INVALID: N input error(s)` | Set Margined = Y, or S = N |
+| `A multi-level client structure is not supported (CRE54.14(3); CRR Art. 305(4)).` (from 1.0.2) | `INVALID: multi-level client structure, not supported` | Role `MULTI` is not calculated; K-SACCR does not model multi-level client structures |
+| `Trade … is settled-to-market (STM) in a margined netting set: STM requires unmargined treatment; mixed margined/unmargined netting sets are not supported (CRE52.74; CRR Art. 274(4)) - netting set INVALID, EAD withheld.` (from 1.0.2) | `INVALID: STM requires unmargined treatment; mixed margined/unmargined netting sets are not supported` | Enter settled trades in an unmargined netting set; do not declare daily VM as `STM` |
 | `Reference '…' … on another trade of the netting set - netting set INVALID, EAD withheld.` | `INVALID` | Give the entity or commodity one sub-class |
 | `IRBucketOffset is FALSE, but the CRR allows only the formula with offsets across maturity buckets (Art. 280a(3)) - netting set INVALID, EAD withheld.` | `INVALID` | Set `IRBucketOffset` to TRUE, or use BCBS |
 | `Netting set ID listed twice - row ignored and EAD withheld.` | `INVALID` | Make the IDs unique |

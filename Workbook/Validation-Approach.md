@@ -13,7 +13,7 @@
 
 A green check mark can mean many different things. This page separates them:
 which evidence exists, what each kind supports and does not, the policy
-accepted for v1.0.0 and kept in v1.0.1, how a run in Excel is recorded and validated against an
+accepted for v1.0.0 and kept in v1.0.1 and v1.0.2, how a run in Excel is recorded and validated against an
 exact commit, and how to reconcile your own figures step by step.
 
 ---
@@ -25,7 +25,7 @@ exact commit, and how to reconcile your own figures step by step.
 | Static checks (`python tools/check.py`, CI job **Repository integrity**) | Source layout, VBA file integrity, jumps, conditional compilation, public API, test-case file format, the generated case module, the evidence policy, changelog, whitespace | That the VBA compiles, runs in Excel, or computes any SA-CCR number correctly |
 | Compile and import in Excel | The recorded host accepts the code of that commit | Numerical correctness |
 | `published` cases (T01–T14, CRE99) | The specific Basel quantities, within the tolerance of the printed rounding | All Basel rules; any CRR rule |
-| `illustrative` cases (T15–T28 and four more) | Regression: the behaviour does not change unnoticed | Validation of any kind |
+| `illustrative` cases (T15–T28, four more, and from 1.0.2 the clearing, CCP and settled-to-market cases from `tests/derivations/`) | Regression: the behaviour does not change unnoticed | Validation of any kind |
 | Invariants, aggregation and input-validation suites | Internal consistency, row-order independence, rejection of bad inputs | That the regulatory interpretation is right |
 | FormulaTest | Excel's own formulas and the VBA functions agree on the inputs shown | Independent review of the rule itself |
 | Reconciliation with a bank's figures | Where two implementations agree or differ, figure by figure | Independent validation of either (#100) |
@@ -33,25 +33,40 @@ exact commit, and how to reconcile your own figures step by step.
 
 The repository's reference classes for expected values are:
 
-| Class | Meaning | In v1.0.1 |
+| Class | Meaning | In v1.0.2 |
 | --- | --- | --- |
 | `published` | Printed in a registered source (CRE99 / BCBS 279 Annex 4a), checked against the text | T01–T14 |
-| `independent` | Computed outside K-SACCR by a separate method, from the cited rules, and reviewed by someone other than the author of the code under test | **None**: the project has one maintainer, who also wrote the code |
-| `illustrative` | Shows a format or a behaviour; not a validated figure | Every other expected value |
+| `independent` | Computed by an external implementation that the project's maintainer did not write, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | **None**: no external implementation is registered as a source |
+| `illustrative` | Shows a format or a behaviour; not a validated figure | Every other expected value, including the clearing, CCP and settled-to-market values of 1.0.2, derived by the scripts in `tests/derivations/` |
+
+From 1.0.2 **independent review is no longer required** anywhere: the project
+has one maintainer, who also writes the code under test, and no reviewer. A
+value the maintainer derives from a regulation stays `illustrative`, however
+it was derived; an `independent` value can come only from an external
+implementation registered as a source (#410). Acceptance criteria ask for
+`published` values where a registered source prints them, and otherwise for
+`illustrative` values from a derivation separate from the code under test.
+Regression, boundary and rejection tests are evidence that the software
+behaves as specified, not that a figure is correct.
 
 ---
 
-## 📜 Accepted policy (v1.0.0, kept in v1.0.1)
+## 📜 Accepted policy (v1.0.0, kept in v1.0.1 and v1.0.2)
 
 The policy ([#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)):
 
-- v1.0.1, like v1.0.0, validates rules **only** with the `published` values of CRE99,
-  checked against the registered text: **T01–T14**.
+- v1.0.2, like v1.0.0 and v1.0.1, validates rules **only** with the
+  `published` values of CRE99, checked against the registered text:
+  **T01–T14**.
 - There are no `independent` values; every other case stays `illustrative`
-  and **never counts** as validation.
-- Because the published examples are Basel examples, **CRR rules are
-  implemented and tested against illustrative values, but not numerically
-  validated** in v1.0.1, and the release says so.
+  and **never counts** as validation. That includes the client-clearing, CCP
+  and settled-to-market rules added in 1.0.2: they are implemented and tested
+  on illustrative values only.
+- Because the published examples are Basel examples, they substantiate the
+  Basel cases and the calculation paths they exercise, not the whole
+  framework. **CRR rules are implemented and tested against illustrative
+  values, but not numerically validated** in v1.0.2, and the release says so;
+  CRR provisions were checked against the registered sources.
 - A later release cross-checks results against a second source:
   [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)
   (milestone v1.3.0).
@@ -128,8 +143,8 @@ non-passing or invalid record, 2 a command or output error.
 > only about the last 200 lines, and the suites print nowhere else. A run that
 > prints more loses its first lines — the header and first `CASE` lines — and
 > its log fails validation (`EVIDENCE_INVALID`). `TEST_InputValidation`
-> prints 139 lines on a pass, so a failing run with more than about 60
-> `FAILURE=` lines overflows. `TEST_MainState` and `TEST_Reconcile` run the
+> prints 183 lines on a pass (139 in 1.0.1), so a failing run with more than
+> about 15 `FAILURE=` lines overflows. `TEST_MainState` and `TEST_Reconcile` run the
 > workbook macros, whose run messages would overflow the window on their own;
 > both set `M_Main.gQuietLog` for their run, as `Test_RunAll` does (#303).
 > Before copying, check the first line in the
@@ -150,19 +165,26 @@ exactly the source of one commit.
 
 ---
 
-## 📍 Where the evidence stands (release 1.0.1)
+## 📍 Where the evidence stands (release 1.0.2)
 
-Release 1.0.1 was certified in Excel at
-[`31222d1`](https://github.com/danielep71/VBA-SACCR-Toolkit/commit/31222d1054cd90e57985efa88c4056f50f59f202),
-the commit tagged `v1.0.1`: compile **PASS**; all eight suites **PASS**, each
-run on its own (230 cases, 1,033 checks); the evidence validator **PASS** with
-the candidate's own policy and no deviation; source round trips **PASS** for
-the release workbook (24 components) and the certified development workbook
-(35 components), both bound to their workbook
-([#308](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/308)). The
-published workbook was then checked as a user would use it. The tag message
-and the release notes record the certification; see
+Release 1.0.2 was certified in Excel at
+[`cfb88e5`](https://github.com/danielep71/VBA-SACCR-Toolkit/commit/cfb88e52d3958d7b0e210e14e8aa46d54492efba),
+the commit tagged `v1.0.2`, on Excel for Microsoft 365, Version 2608 (Build
+16.0.20326.20072), 64-bit, Windows 11 Enterprise 25H2 x64: compile **PASS**;
+all eight suites **PASS**, each run on its own (288 cases, 1,283 checks); the
+evidence validator **PASS**; source round trips **PASS** with
+`binding=VERIFIED` for the release workbook (24 components) and the certified
+development workbook (35 components). One deviation is declared: a first
+attempt failed `TEST_MainState` on a recalculation interrupted in the Excel
+session; it is kept in the evidence, and a second attempt on a fresh workbook
+from the template passed every suite, with no code changed in between. The
+tag message and the release notes record the certification; see
 [Open Items and Limitations](Open-Items-and-Limitations).
+
+Release 1.0.1 was certified at
+[`31222d1`](https://github.com/danielep71/VBA-SACCR-Toolkit/commit/31222d1054cd90e57985efa88c4056f50f59f202)
+(230 cases, 1,033 checks) with no deviation
+([#308](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/308)).
 
 Release 1.0.0 (`87194e8`, [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46))
 declared one deviation: its evidence validator rejected the record only

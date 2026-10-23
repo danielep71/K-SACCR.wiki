@@ -22,8 +22,9 @@ This page gives the RC formulas as the engine implements them, how
 collateral and variation margin enter them in each regime, the cap on the EAD
 of a margined netting set, and a worked example in which the cap binds.
 
-**Status at `v1.0.1`:** version 1.0.1, released on 2026-10-18
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)).
+**Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
+([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
+The RC and cap rules are unchanged from 1.0.1.
 
 ---
 
@@ -143,9 +144,9 @@ independent collateral posted are both €10 million, so NICA = 0:
 
 This distinguishes an RC of €1 million from today's net exposure of
 €0.5 million. The reference is published, but this additional example is not
-an implemented validation case in the v1.0.1 catalogue.
+an implemented validation case in the v1.0.2 catalogue.
 
-The v1.0.1 traceability table calls margined RC **exercised** because the
+The v1.0.2 traceability table calls margined RC **exercised** because the
 catalogued published EAD T14 depends on it. That describes the tests actually
 adopted, not the absence of a published RC: CRE99.82 explicitly presents the
 RC calculation, and CRE99.102–.104 gives the further example above. Promoting
@@ -191,9 +192,13 @@ illustrative). This is a recorded [regime difference](Basel-vs-CRR).
 Settlement is different from collateral: a contractual payment that settles
 the exposure and resets the contract's value to zero is not simply VM held
 against an unchanged MtM. Qualifying settlement/reset terms can change the
-remaining maturity under CRE52.37(5) and CRR Art. 279c(2). See the
+remaining maturity under CRE52.37(5) and CRR Art. 279c(2). From 1.0.2 such a
+trade is declared with Settlement type `STM` and its next reset date in an
+unmargined netting set; daily variation margin alone is not `STM`, and an
+`STM` trade in a margined netting set makes it `INVALID`. See
+[Margining and MPOR](Margining-and-MPOR) and the
 [settlement and reset coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#settlement-and-reset)
-for the input conventions and current limitations.
+for the input contract and its limitations.
 
 ---
 
@@ -330,6 +335,7 @@ case: the cap does not bind and the EAD equals the Basel 1,879 thousand.
 | --- | --- | --- |
 | Several margin agreements, or margined and unmargined trades, in one netting set | CRE52.74; CRR Art. 274(4) | Enter `MIXED` in the `Margin agreements` column: the netting set is `INVALID` |
 | One margin agreement over several netting sets | CRE52.75; CRR Art. 275(3), 278(2) | Enter `SHARED`: the netting set is `INVALID` |
+| A settled-to-market trade in a margined netting set (from 1.0.2) | CRE52.74; CRR Art. 274(4) | `INVALID: STM requires unmargined treatment; mixed margined/unmargined netting sets are not supported`, a limitation of the engine |
 
 Declaring them is what keeps such a netting set from being calculated as if it
 had a single agreement of its own. A blank means the ordinary supported
@@ -338,10 +344,15 @@ error. Leaving the field blank does not establish that the agreement really
 has a supported structure: the workbook cannot infer an undeclared legal
 arrangement from the amounts.
 
-CCP-facing exposures and their collateral-specific treatment are outside the
-v1.0.1 scope. Subsequent development on `main` explicitly rejects a declared
-`CCP` role; a CCP entered as an ordinary counterparty remains undetectable.
-See [Regulatory Basis](Regulatory-Basis) and the
+From 1.0.2 a clearing member's trade exposure to a CCP (role `CCP`) uses the
+same RC and cap as any netting set: its exposure value is SA-CCR. Collateral
+the bank posted to the CCP and that is held bankruptcy remote is left out of
+NICA by the user; posted collateral that is not bankruptcy remote is entered
+in NICA with a negative sign (CRE52.17; CRE54.21, .23; CRR Art. 306(2)).
+Whether the CCP retains VM without protecting the collateral changes only
+the maturity factor ([Margining and MPOR](Margining-and-MPOR)). A CCP entered
+as an ordinary counterparty with role `N` is calculated as bilateral and
+cannot be detected. See [Regulatory Basis](Regulatory-Basis) and the
 [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md).
 
 ---
@@ -351,7 +362,7 @@ See [Regulatory Basis](Regulatory-Basis) and the
 | Rule | Status | Cases |
 | --- | --- | --- |
 | Unmargined RC (CRE52.10; CRR Art. 275(1)) | Basel validated; CRR not validated | Published T08; illustrative `illustrative-ir-swap-unmargined` and the one-way cases |
-| Margined RC (CRE52.18; CRR Art. 275(2)) | Basel exercised in the v1.0.1 catalogue; CRR not validated | Published EAD T14; the available published RC references in CRE99.82 and .102–.104 are not direct RC checks in that catalogue |
+| Margined RC (CRE52.18; CRR Art. 275(2)) | Basel exercised in the v1.0.2 catalogue; CRR not validated | Published EAD T14; the available published RC references in CRE99.82 and .102–.104 are not direct RC checks in that catalogue |
 | Cap (CRE52.2; CRR Art. 274(3)) | Not validated: none of the adopted published checks T01–T14 makes it bind | Illustrative T15–T18 and `TEST_Invariants` |
 
 These are the recorded test statuses, not a claim that published reference

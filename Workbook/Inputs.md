@@ -4,15 +4,15 @@
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Params](https://img.shields.io/badge/Params-20_parameters-217346?style=flat-square)
-![NettingSets](https://img.shields.io/badge/NettingSets-15_columns-0969da?style=flat-square)
-![Trades](https://img.shields.io/badge/Trades-26_columns-0969da?style=flat-square)
+![NettingSets](https://img.shields.io/badge/NettingSets-17_columns-0969da?style=flat-square)
+![Trades](https://img.shields.io/badge/Trades-28_columns-0969da?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** The [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix) of the methodology and the template govern; where this page differs, the repository wins.
 
 The three input sheets, **Params**, **NettingSets** and **Trades**, column by
-column as the template at `v1.0.1` lays them out, with what the engine
+column as the template at `v1.0.2` lays them out, with what the engine
 does with each value. Yellow cells are inputs; every input column has data
 validation with an input message, but the engine checks every value again,
 because data validation does not stop pasted values.
@@ -145,7 +145,7 @@ negative = posted. The template holds 17 netting sets.
 | C | `NettingSetID` | Unique text | — | A row with data but no ID is ignored with an error. A repeated ID: row ignored and the netting set `INVALID`. `TOTAL`, `TOTAL CRR`, `TOTAL BCBS` are reserved |
 | D | Counterparty | Text | — | Copied to Results |
 | E | Margined (Y/N) | `Y`, `N` | `N` | `Y` when a margin agreement exchanges variation margin |
-| F | Client clearing role (N / CM / CLIENT) | `N`, `CM`, `CLIENT` | `N` | `CM`: 5-day MPOR floor in both regimes. `CLIENT`: 5 days under CRR; under BCBS the bilateral 10-day floor applies (information line on Checks) |
+| F | Client clearing role (N / CM / CLIENT) | `N`, `CM`, `CLIENT`, `CCP`, `MULTI` (the header keeps its 1.0.1 text) | `N` | `CM`: 5-day MPOR floor in both regimes. `CLIENT`: 5 days under CRR; under BCBS the 10-day floor, a conservative interpretation. `CCP` (from 1.0.2): the bank's trade exposure, as clearing member, to a CCP; 10-day floor in both regimes; R and S required. `MULTI` (from 1.0.2): a multi-level client structure, declared so that the set is **rejected** (`INVALID: multi-level client structure, not supported`). Every `CM`, `CLIENT` and `CCP` set gets an INFO line on Checks with its role, floor and rule |
 | G | Remargin frequency N (BD) | Whole number 0 to 10,000 | 1 (daily) | MPOR adds N − 1. Below 1 is read as daily, with a warning |
 | H | >5,000 trades or illiquid collateral (Y/N) | `Y`, `N` | `N` | `Y`: 20-day MPOR floor. A margined set with more than 5,000 trades and `N` gives a warning only |
 | I | Margin disputes (Y/N) | `Y`, `N` | `N` | `Y` doubles the MPOR: 2 × (F + N − 1) in both regimes |
@@ -157,11 +157,30 @@ negative = posted. The template holds 17 netting sets.
 | O | Alpha override | > 0 | Params `Alpha` | Any value other than 1.4 makes the run `WHAT-IF` |
 | P | Regime override (blank = Params) | `CRR`, `BCBS` | Params `Regime` | Every trade of the set takes this regime |
 | Q | Margin agreements (blank / MIXED / SHARED) | blank, `MIXED`, `SHARED` | One agreement, or none, covering only this set | `MIXED` (several agreements, or margined and unmargined trades) and `SHARED` (one agreement over several sets) are declared so that the set is **rejected** (CRE52.74–.75; CRR Art. 274(4), 275(3)) |
+| R | QCCP (Y/N) (from 1.0.2) | `Y`, `N`; role `CCP` only | Required for `CCP`; must be blank for every other role | `Y` if the CCP qualifies under the set's regime: under CRR authorised or recognised under EMIR (CRR Art. 4(1)(88)); under BCBS a QCCP as defined in CRE50.3. Your attestation. It sets the risk-weight rule stated on Checks, not the EAD |
+| S | CCP retains VM, collateral not protected (Y/N) (from 1.0.2) | `Y`, `N`; role `CCP` only | Required for `CCP`; must be blank for every other role | `Y` if the CCP retains variation margin and the bank's collateral is not protected against the CCP's insolvency: each trade then takes its own horizon (CRE54.8(3); CRR Art. 304(3)(d)). Needs Margined = `Y` |
 
 Any invalid field makes the netting set `INVALID` with its EAD withheld
-(`EAD withheld: N invalid netting-set field(s).`). The MPOR (margined sets
-only) is the floor + (N − 1), doubled for disputes, or the override when it
-is not lower. The regulation behind each column is on
+(`EAD withheld: N invalid netting-set field(s).`). For role `CCP`, R or S
+blank or not `Y`/`N`, or S = `Y` on an unmargined set, is such a field; so is
+R or S filled for any other role (`QCCP applies only to Client clearing role
+CCP - leave it blank (found …).`). The MPOR (margined sets only) is the
+floor + (N − 1), doubled for disputes, or the override when it is not lower;
+the floor is 10 business days for `N` and `CCP`, 5 for `CM` and for `CLIENT`
+under CRR, 10 for `CLIENT` under BCBS, and 20 with the large or illiquid
+flag.
+
+**Trade exposures to a CCP (from 1.0.2, #112).** Enter the clearing member's
+trade exposure to a CCP as its own netting set with role `CCP`: its own
+trades, and client trades it must reimburse on the CCP's default. Client
+trades it need not reimburse have an exposure value of zero and are not
+entered. The EAD stays in the regime's total; Checks states the risk-weight
+rule (2% for a QCCP; for a non-qualifying CCP the standardised weight, to be
+determined outside K-SACCR) and does not apply it. A CCP entered with role
+`N` is calculated as a bilateral counterparty and cannot be detected.
+Default-fund contributions cannot be entered (#400).
+
+The regulation behind each column is on
 [Margining and MPOR](Margining-and-MPOR) and
 [Replacement Cost and Collateral](Replacement-Cost-and-Collateral).
 
@@ -191,7 +210,7 @@ data but no Trade ID is rejected and makes its netting set `INCOMPLETE`.
 | P | MtM CCY | A code of the FX table | Blank = notional currency |
 | Q | Start date (S) | Date | IR/CR: start of the referenced period; blank = already started. **Required** for IR and credit options (swaption exercise date, earliest if Bermudan; cap or floor: start of the first period) |
 | R | End date (E) | Date after S | IR/CR: end of the period; also sets the IR maturity bucket. Blank = M |
-| S | Maturity date (M) | Date | Latest date the contract may be active. Blank = E, then T |
+| S | Maturity date (M) | Date | Latest date the contract may be active (the contractual maturity, also for a settled-to-market trade). Blank = E, then T |
 | T | Option expiry (T) | Date | Options: latest exercise date |
 | U | Underlying price P | Number | Options; may be negative before the lambda shift |
 | V | Strike K | Number | Options; may be negative before the lambda shift |
@@ -200,7 +219,9 @@ data but no Trade ID is rejected and makes its netting set `INCOMPLETE`.
 | Y | Detachment D | > A, ≤ 1 | CDO tranches; nth-to-default as A = (n − 1)/k, D = n/k |
 | Z | Economic trade ID | Text without `\|` or `#` | Legs of one economic trade share it; blank = the row is a whole trade |
 | AA | MtM leg (Y/N) | `Y`, `N` | `Y` on the one leg carrying the economic trade's MtM; every other leg `N` with MtM 0. Blank on a whole trade |
-| AB | Comment | Text, up to 500 characters | Not read by the engine |
+| AB | Settlement type (N/STM) (from 1.0.2) | `N`, `STM` | Blank or `N`: ordinary treatment. `STM`: settled-to-market, see below |
+| AC | Next reset date (from 1.0.2) | Date | `STM` only, and then required: the first reset after the reporting date, not after M. Blank for an ordinary trade |
+| AD | Comment | Text, up to 500 characters | Not read by the engine. In AB up to 1.0.1; moved two columns right in 1.0.2 |
 
 **Sub-classes:** IR, FX, OT blank. CR: `AAA`…`CCC` (Basel ratings) or
 `CQS1`…`CQS6` (CRR credit quality steps), `IG_INDEX`, `SG_INDEX`; an unrated
@@ -216,7 +237,29 @@ an option has expired or expires after M, or an IR/credit trade has E not
 after S. Interest-rate maturity buckets by E: under **CRR** up to and
 including 1 year, over 1 to 5, over 5; under **BCBS** under 1 year, 1 to 5,
 over 5 — an end date exactly 1 year away is bucket 1 under CRR and bucket 2
-under BCBS (#191).
+under BCBS (#191). For a settled-to-market trade, M in the maturity factor is
+the time to the next reset date, floored at 10 business days; S, E and T keep
+their meaning.
+
+### Settled-to-market trades (from 1.0.2, #360)
+
+`STM` declares that the contract settles its outstanding exposure and resets
+its value to zero on set dates. **Daily variation margin alone is not
+`STM`**: a contract margined daily but not settled stays an ordinary trade in
+a margined netting set. The qualification is yours.
+
+| Rule | Consequence of breaking it |
+| --- | --- |
+| The next reset date is after the reporting date (the MtM is the value after that day's settlement) and not after the maturity as entered; a reset on the maturity date is accepted | Trade rejected (`next reset date must be after the reporting date …`, `next reset date is after the maturity date`); netting set `INCOMPLETE` |
+| `STM` has a reset date; blank or `N` has none; no other code | Trade rejected (`a settled-to-market trade (STM) needs its next reset date`, `a next reset date is given but the settlement type is not STM …`, `settlement type must be N, STM or blank (found …)`) |
+| Legs of one economic trade share the settlement type (blank and `N` alike) and the reset date | Every leg of the economic trade is rejected (`its legs have different settlement types …`, `its legs have different next reset dates`) |
+| An `STM` trade needs the unmargined treatment | In a margined netting set the set is `INVALID: STM requires unmargined treatment; mixed margined/unmargined netting sets are not supported` — a limitation of the engine, not a regulatory prohibition |
+
+M stays the contractual maturity, so a settled option can expire after its
+reset date. A trade whose 1.0.1 `Maturity date (M)` held the next reset date
+of a settled-to-market contract is now entered with its contractual maturity
+in M, `STM` and the reset date. With AB and AC blank every trade keeps its
+1.0.1 result.
 
 ### FX conventions
 

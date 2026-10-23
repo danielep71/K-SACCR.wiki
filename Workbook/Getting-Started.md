@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Excel](https://img.shields.io/badge/Excel-Windows_64--bit-217346?style=flat-square&logo=microsoft-excel&logoColor=white)
 ![Python](https://img.shields.io/badge/Checks-Python_3.10+-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)
 
 </p>
 
@@ -13,10 +13,11 @@
 
 This page takes you from a fresh clone to a compiled workbook that has run the
 demonstration portfolio and, if you want, the eight test suites. Version
-1.0.1 was released on 2026-10-18: you can either **download the released
+1.0.2 was released on 2026-10-23: you can either **download the released
 workbook** (see [below](#-released-workbook)) or **build** one from the
 macro-free template and the exported VBA source of one commit, as the steps
-after it describe.
+after it describe. Coming from 1.0.1? Its inputs move by header into the
+new layout: see [Moving inputs from 1.0.1](#-moving-inputs-from-101).
 
 > ⚠️ VBA runs with your Office permissions. Review the source, follow your
 > organisation's macro policy, never enable macros in an untrusted workbook,
@@ -27,20 +28,21 @@ after it describe.
 
 ## 📦 Released workbook
 
-The [1.0.1 release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.1)
-carries `K-SACCR_1.0.1.xlsm`, a **production** workbook (the template and the
-engine and sheet macros of `src/` at `v1.0.1`, without the test modules, with
-the demonstration portfolio), the user manual `K-SACCR_User_Manual_1.0.1.pdf`
+The [1.0.2 release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)
+carries `K-SACCR_1.0.2.xlsm`, a **production** workbook (the template and the
+engine and sheet macros of `src/` at `v1.0.2`, without the test modules, with
+the demonstration portfolio), the user manual `K-SACCR_User_Manual_1.0.2.pdf`
 and `SHA256SUMS.txt`.
 
-1. Download `K-SACCR_1.0.1.xlsm` and `SHA256SUMS.txt`.
+1. Download `K-SACCR_1.0.2.xlsm` and `SHA256SUMS.txt`.
 2. Check the workbook's SHA-256 in PowerShell, in the download folder, with
-   `Get-FileHash .\K-SACCR_1.0.1.xlsm -Algorithm SHA256`; it must equal the
-   line for `K-SACCR_1.0.1.xlsm` in `SHA256SUMS.txt` (letter case aside). If
+   `Get-FileHash .\K-SACCR_1.0.2.xlsm -Algorithm SHA256`; it must equal the
+   line for `K-SACCR_1.0.2.xlsm` in `SHA256SUMS.txt` (letter case aside),
+   `1ed00eba852d659b121419846e2c6f1e665ed15353f069bc7ffeea96b8ce4f3f`. If
    it differs, delete the file.
 3. Only after the hash check, and if your macro policy allows it, unblock the
    file (right-click → **Properties** → **Unblock**, or
-   `Unblock-File .\K-SACCR_1.0.1.xlsm`), open it and enable macros.
+   `Unblock-File .\K-SACCR_1.0.2.xlsm`), open it and enable macros.
 
 Then go to step 6, *Run the demonstration portfolio*. Details:
 [INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook).
@@ -117,15 +119,16 @@ Details: [INSTALLATION.md › Portfolio size](https://github.com/danielep71/VBA-
 ```sh
 git clone https://github.com/danielep71/VBA-SACCR-Toolkit.git
 cd VBA-SACCR-Toolkit
-git switch --detach v1.0.1
+git switch --detach v1.0.2
 python tools/check.py
 ```
 
 All gates must pass; reports go to the ignored `test-results/` folder. The
 gates are static: they never compile VBA or open Excel (see
-[Validation Approach](Validation-Approach)). `v1.0.1` is the released source;
-for current development, switch to the active release branch,
-`release/1.0.2`, instead.
+[Validation Approach](Validation-Approach)). `v1.0.2` is the released source;
+for current development, switch to the
+[active release branch](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/GOVERNANCE.md#branches)
+instead.
 
 Use a **clone**. Do not use **Code → Download ZIP** (the archive omits
 repository plumbing, so the checks do not behave as documented) and do not
@@ -251,7 +254,7 @@ records:
 | Netting sets with EAD withheld | 2 |
 | Total EAD CRR | 48,595,558 |
 | Total EAD BCBS | 40,784,020 |
-| Input fingerprint | `7B68D18F` |
+| Input fingerprint | `3B2754CA` (the 1.0.1 release workbook: `7B68D18F`) |
 | Run class | `REGULATORY` (parameter set `CRE52-CRR-2026-10-09`) |
 
 The five errors are deliberate: three trades are excluded and two netting sets
@@ -260,7 +263,9 @@ by regime (#276):
 `EAD withheld for 2 netting set(s) with rejected trades or invalid inputs: BCBS 2.`
 The two totals are never added together. Then read [Outputs and Statuses](Outputs-and-Statuses): the
 Results status cell C5 should start with `Inputs unchanged since the last run
-(inputs 7B68D18F)` (in 1.0.0: `Results current (inputs …)`).
+(inputs 3B2754CA)` (in 1.0.0: `Results current (inputs …)`). The fingerprint
+covers the input headers, so the new columns of 1.0.2 change it although the
+demonstration inputs and their EADs did not change.
 
 <details>
 <summary>Screenshot: Results after the demonstration run</summary>
@@ -282,10 +287,10 @@ Test_RunAll
 ```
 
 It runs the harness and the seven suites in turn and prints a summary; the
-owner's run of 2026-10-16 recorded in the README ended with:
+owner's run of 2026-10-22 recorded in the README ended with:
 
 ```text
-RESULT=PASS; suites=8; passed=8; failed=0; seconds=75,2
+RESULT=PASS; suites=8; passed=8; failed=0; seconds=79,1
 ```
 
 The suites rewrite inputs, outputs and Params and restore them afterwards.
@@ -319,6 +324,32 @@ the same text is listed on Checks and the run stops. The cure is the same:
 rebuild from the current template. A workbook holding retired module names
 (`M_Config`, `M_Engine`, `M_Util`, `M_Formulas` and older test modules) is
 refused by the synchronizer before anything changes.
+
+### 🔀 Moving inputs from 1.0.1
+
+Version 1.0.2 adds four input columns; every other input keeps its header and
+meaning.
+
+| Sheet | New columns (from 1.0.2) | For an existing row |
+| --- | --- | --- |
+| NettingSets | R `QCCP (Y/N)` and S `CCP retains VM, collateral not protected (Y/N)`, after Margin agreements | Leave both **blank** for every netting set that is not a trade exposure to a CCP |
+| Trades | AB `Settlement type (N/STM)` and AC `Next reset date`, after MtM leg; **Comment moves from AB to AD** | Leave both **blank** for an ordinary trade |
+
+Moved by header into a workbook built from the 1.0.2 template, a 1.0.1
+portfolio with the new columns blank gives the same EAD. A trade whose 1.0.1
+`Maturity date (M)` held the next reset date of a settled-to-market contract
+should now be entered with its contractual maturity in M, `STM` and the
+reset date (see [Inputs](Inputs)).
+
+A 1.0.1 workbook that only receives the 1.0.2 VBA stops at the NettingSets
+or Trades header check. Rebuild it from the 1.0.2 template. Alternatively
+add the two NettingSets columns after Margin agreements and insert two Trades
+columns before Comment, with the new headers; change `NettingSets!$C:$Q` to
+`NettingSets!$C:$S` and `Trades!$C:$AA` to `Trades!$C:$AC` in the status
+formulas of Results C5, Reconciliation C5 and TradeReconciliation C5; and add
+`CCP` and `MULTI` to the validation list of NettingSets column F. The data
+validation of the new columns and the light-red highlight on Results come
+only with the new template.
 
 To remove K-SACCR, delete the `.xlsm`, any `*.pre-vba-sync.*` backup beside it
 and any evidence files you exported, and turn **Trust access to the VBA

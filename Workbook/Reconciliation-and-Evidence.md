@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Reconciliation](https://img.shields.io/badge/Reconciliation-netting_set_%C2%B7_trade_leg-0969da?style=flat-square)
 ![Evidence](https://img.shields.io/badge/Evidence-CSV_%3B_UTF--8-1f3a5f?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)
 
 </p>
 
@@ -130,12 +130,12 @@ data from row 9:
 | --- | --- | --- | --- |
 | Notional (rep ccy) | Notional (rep ccy) | Yes | Absolute or relative |
 | MtM (rep ccy) | MtM (rep ccy) | Yes | Absolute or relative |
-| M (years) | M | No | Exact or relative |
+| M (years) | M (for a settled-to-market trade, from 1.0.2, the time to its next reset date) | No | Exact or relative |
 | Supervisory duration | Supervisory duration | No | Exact or relative |
 | Adjusted notional d | Adjusted notional d | Yes | Absolute or relative |
 | Supervisory delta | Supervisory delta | No | Exact or relative |
 | MF unmargined | MF unmargined | No | Exact or relative |
-| MF margined | MF margined | No | Exact or relative |
+| MF margined | MF margined (the trade's own in a `CCP` set whose CCP retains VM, from 1.0.2) | No | Exact or relative |
 | Effective notional unmargined | Effective notional unmargined | Yes | Absolute or relative |
 | Effective notional margined | Effective notional margined | Yes | Absolute or relative |
 | Stand-alone add-on | Stand-alone add-on | Yes | Absolute or relative |
@@ -167,8 +167,13 @@ plus the bank table and the three settings — is stored in
 sheet is a formula:
 
 ```text
-=ReconciliationStatusText(SACCR_ReconInputs, SACCR_RunInputs, BankNettingSets!$1:$1048576, NettingSets!$C:$Q, Trades!$C:$AA, Params!$1:$1048576)
+=ReconciliationStatusText(SACCR_ReconInputs, SACCR_RunInputs, BankNettingSets!$1:$1048576, NettingSets!$C:$S, Trades!$C:$AC, Params!$1:$1048576)
 ```
+
+TradeReconciliation C5 uses `TradeReconciliationStatusText` with
+`SACCR_TradeReconInputs` and `BankTrades!$1:$1048576`. Up to 1.0.1 both
+formulas watched `NettingSets!$C:$Q` and `Trades!$C:$AA`; the template of
+1.0.2 widens them to the new input columns.
 
 | C5 reads | Meaning |
 | --- | --- |

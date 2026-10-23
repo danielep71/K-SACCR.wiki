@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Statuses](https://img.shields.io/badge/Statuses-VALID_%C2%B7_INVALID_%C2%B7_INCOMPLETE_%C2%B7_NO_TRADES-1f3a5f?style=flat-square)
 ![Totals](https://img.shields.io/badge/Totals-one_per_regime-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)
 
 </p>
 
@@ -60,11 +60,18 @@ and [Potential Future Exposure](Potential-Future-Exposure).
 ### Netting-set statuses
 
 The checks run in this order, so a set with an invalid field and a rejected
-trade is `INVALID`.
+trade is `INVALID`. When a set with one of the two reasoned `INVALID`
+statuses has further input errors, the status adds `; N other input error(s)`.
+From 1.0.2, a conditional format highlights every `INVALID` and `INCOMPLETE`
+row in **light red**, so withheld EADs stand out; `VALID`, `NO TRADES` and the
+TOTAL rows are not highlighted. The format is part of the template: a workbook
+that only receives the synchronized VBA keeps its Results sheet without it.
 
 | Status (as written in AD) | Meaning | Figures |
 | --- | --- | --- |
-| `INVALID: N input error(s)` | A netting-set-level error: an invalid NettingSets field, the ID listed twice, one reference given two sub-classes by its trades, or IR trades in a CRR set while `IRBucketOffset` is FALSE | **None**: EAD withheld |
+| `INVALID: N input error(s)` | A netting-set-level error: an invalid NettingSets field (from 1.0.2 also a missing or misplaced QCCP or retained-VM value), the ID listed twice, one reference given two sub-classes by its trades, or IR trades in a CRR set while `IRBucketOffset` is FALSE | **None**: EAD withheld |
+| `INVALID: multi-level client structure, not supported` (from 1.0.2) | Client clearing role `MULTI` | **None**: EAD withheld |
+| `INVALID: STM requires unmargined treatment; mixed margined/unmargined netting sets are not supported` (from 1.0.2) | A settled-to-market trade in a margined netting set | **None**: EAD withheld |
 | `INCOMPLETE: N of M trade(s) rejected` | At least one of its trades was rejected | **None**: EAD withheld, never calculated from the remaining trades |
 | `NO TRADES` | No trades refer to it (information line on Checks) | None, and not counted as withheld |
 | `VALID` | Everything above passed | All columns |
@@ -83,6 +90,14 @@ multiplier and the other columns stay empty. Its status says what it covers:
 There is **no total across regimes**: a CRR and a BCBS EAD of the same
 portfolio are alternatives, not parts (#198). `TOTAL`, `TOTAL CRR` and
 `TOTAL BCBS` cannot be used as netting-set IDs. The TOTAL rows are bold.
+
+Trade exposures to a CCP (role `CCP`, from 1.0.2) stay in their regime's
+total. Checks names their share in an INFO line per regime that has `CCP`
+netting sets, with reference `TOTAL CRR` or `TOTAL BCBS`:
+
+```text
+Trade exposures to CCPs in this total: 1 of 2 CCP netting set(s) VALID, EAD …; risk weights not applied.
+```
 
 <details>
 <summary>Screenshots: Results after the demonstration run</summary>
@@ -124,7 +139,10 @@ One row per trade leg read, valid or not. Header in row 5.
 
 A column that does not apply is blank: T for a non-option, the supervisory
 duration outside interest rate and credit, the margined MF and effective
-notional in an unmargined set. An `EXCLUDED` trade has only its reasons in
+notional in an unmargined set. For a settled-to-market trade (from 1.0.2),
+**M** is the time to its next reset date, the remaining maturity the maturity
+factor uses. In a `CCP` netting set whose CCP retains VM, **MF margined** is
+each trade's own, so it can differ between the trades of the set. An `EXCLUDED` trade has only its reasons in
 **Messages**. Effective notional = delta × d × MF.
 
 <details>
@@ -177,13 +195,33 @@ Header in row 5: **Severity**, **Sheet**, **Row**, **Reference**, **Message**.
 | --- | --- | --- |
 | `ERROR` | An input rejected, a netting set withheld, or the run stopped | `Trade excluded: trade has matured (maturity <= reporting date)` · `EAD withheld: 1 trade(s) rejected - see the Trades messages.` · `Reporting currency missing.` |
 | `WARNING` | Input accepted with an assumption, or a what-if difference | `Parameter missing - default 10 used.` · `MPOR override 3 BD is below the regulatory floor - 10 BD applied.` · `What-if: Alpha is 1.2 (regulatory 1.4).` |
-| `INFO` | Information only | `Netting set has no trades - no EAD.` · `VM posted under a one-way margin agreement: …` · `No issues found.` |
+| `INFO` | Information only | `Netting set has no trades - no EAD.` · `VM posted under a one-way margin agreement: …` · `Client facing its clearing member under CRR: MPOR floor 5 BD (CRR Art. 279c(1)).` · `Trade exposures to CCPs in this total: …` · `No issues found.` |
 
 `ERROR` and `WARNING` lines are the `errors` and `warnings` counts of the run
 message and the result line; `INFO` lines are counted only in the evidence
 CSV. A trade is listed once with **all** its reasons, separated by `;`. After
 **Validate inputs**, Checks is the only output. Common messages and what to do
 are on [Troubleshooting](Troubleshooting).
+
+**Role lines (from 1.0.2).** Every `CM`, `CLIENT` and `CCP` netting set gets
+an INFO line naming its role, the MPOR floor and the rule applied, so the role
+and method are in the run's evidence without a new Results column:
+
+| Role | INFO line (margined set) |
+| --- | --- |
+| `CM` | `Clearing member facing its client: MPOR floor 5 BD (CRE54.12; CRR Art. 279c(1)).` |
+| `CLIENT`, CRR | `Client facing its clearing member under CRR: MPOR floor 5 BD (CRR Art. 279c(1)).` |
+| `CLIENT`, BCBS | `Client facing its clearing member under BCBS: MPOR floor 10 BD (a conservative interpretation: …).` |
+| `CCP` | `Trade exposure to a QCCP: MPOR floor 10 BD (CRE54.8(2); CRR Art. 304(3)(b)); risk weight 2% (CRE54.7; CRR Art. 306(1)(a)), not applied.` |
+
+When the large or illiquid flag raises the floor, the line adds `raised to 20
+BD by the large or illiquid flag (CRE52.51; CRR Art. 285(3))`. For a `CCP`
+set whose CCP retains VM, it adds the per-trade horizon. A non-qualifying CCP
+reads `Trade exposure to a non-qualifying CCP` and `standardised risk weight
+of the CCP (CRE54.41; CRR Art. 306(1)(b)), to be determined outside K-SACCR`;
+with QCCP blank or invalid, `Trade exposure to a CCP of unknown QCCP status`
+and no risk-weight rule. An unmargined `CM`, `CLIENT` or `CCP` set gets a line
+saying that no MPOR floor applies. The risk weight is stated, never applied.
 
 <details>
 <summary>Screenshot: Checks after the demonstration run</summary>
@@ -216,11 +254,13 @@ statement that every input is valid, nor a regulatory approval.
 ### C4: run summary
 
 ```text
-Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 7B68D18F | <seconds> s | EAD withheld for 2 netting set(s): BCBS 2
+Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 3B2754CA | <seconds> s | EAD withheld for 2 netting set(s): BCBS 2
 ```
 
-The figures are those the repository records for the demonstration run; the
-time and duration change at every run. The withheld netting sets are split
+The figures are those the repository records for the demonstration run of a
+workbook built from the 1.0.2 template (the 1.0.1 release workbook showed
+`inputs 7B68D18F`: the headers of the new input columns are part of the
+fingerprint); the time and duration change at every run. The withheld netting sets are split
 by regime, for example `BCBS 1, CRR 1` (#276). Other forms:
 `Last validation … | outputs cleared: press Run SA-CCR to calculate`,
 `Last run … FAILED - see Checks sheet (N errors)`,
@@ -240,10 +280,11 @@ How it works: a completed run stores the **input fingerprint** (eight
 hexadecimal characters) in the hidden workbook name **`SACCR_RunInputs`**,
 which is emptied at the start of every run and validation, and by
 **Clear outputs**. The formula
-`=ResultsStatusText(SACCR_RunInputs, NettingSets!$C:$Q, Trades!$C:$AA, Params!$1:$1048576)`
-watches the input sheets and the whole of Params, recomputes the fingerprint
-and compares. The fingerprint covers NettingSets, Trades (except the
-Comment), every Params parameter read through its name, the factor and FX
+`=ResultsStatusText(SACCR_RunInputs, NettingSets!$C:$S, Trades!$C:$AC, Params!$1:$1048576)`
+(`$C:$Q` and `$C:$AA` up to 1.0.1) watches the input sheets and the whole
+of Params, recomputes the fingerprint and compares. The fingerprint covers
+NettingSets, Trades (every column before the Comment, so from 1.0.2 also the
+settlement type and next reset date), every Params parameter read through its name, the factor and FX
 tables, the input headers, the **type** of each value (the number `47756`
 and the text `'47756` differ, as do two error values) and the date system.
 Descriptions, references, comments and formatting do not count, nor does a

@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Modules](https://img.shields.io/badge/Production_modules-7-217346?style=flat-square)
 ![References](https://img.shields.io/badge/References-defaults_only-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.1-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)
 
 </p>
 
@@ -50,11 +50,11 @@ BankNettingSets · BankTrades ────────────────�
 | 0 | Prepare | `M_Main.ExecuteOperation` | Refuse a second operation; capture calculation mode, events and screen updating; withdraw both reconciliations and the output fingerprint; withdraw the input fingerprint and **recalculate** the workbook (`ERR_RECALC_PENDING` if it does not finish) |
 | 1 | Clear | `CORE_Engine.ClearOutputSheets` | Empty the five output tables, also for validation |
 | 2 | Layout | `ValidateSchema` | Input sheets present; workbook names valid; NettingSets and Trades headers as expected; no parameter listed twice with different values |
-| 3 | Load | `LoadParams`, `LoadSFTable`, `LoadFXTable`, `LoadNettingSets` | Parameters with range checks and defaults; factor and FX tables; netting sets with MPOR and collateral checks. A failure here stops the run (`RESULT=STOPPED`) |
+| 3 | Load | `LoadParams`, `LoadSFTable`, `LoadFXTable`, `LoadNettingSets` | Parameters with range checks and defaults; factor and FX tables; netting sets with MPOR and collateral checks, the client-clearing role, and from 1.0.2 the QCCP and retained-VM columns of a `CCP` set and the INFO line of each `CM`, `CLIENT` and `CCP` set. A failure here stops the run (`RESULT=STOPPED`) |
 | 4 | Classify | `ClassifyRun` | `REGULATORY` or `WHAT-IF` against `CRE52-CRR-2026-10-09`, one `What-if:` warning per difference |
-| 5 | Trades | `ProcessTrades` | Per row: class and sub-class, amounts in reporting currency, S/E/M/T, delta (with the CRR lambda), hedging set and bucket, supervisory duration, adjusted notional, maturity factors (unmargined and margined), effective notional. An invalid trade is excluded **with all its reasons**; economic-trade groups are checked first and a malformed group rejects every leg |
+| 5 | Trades | `ProcessTrades` | Per row: class and sub-class, amounts in reporting currency, S/E/M/T, delta (with the CRR lambda), hedging set and bucket, supervisory duration, adjusted notional, maturity factors (unmargined and margined), effective notional. From 1.0.2 the settlement type and next reset date (`ReadTradeSettlement`): M of an `STM` trade is the time to its reset; and, in a `CCP` set whose CCP retains VM, each trade's own margined maturity factor (`UseTrade`). An invalid trade is excluded **with all its reasons**; economic-trade groups are checked first and a malformed group rejects every leg |
 | 6 | Aggregate | `ComputeHedgingSets` | Buckets into hedging sets: IR across the three maturity buckets, FX per pair, credit/equity/commodity by the single-factor formula; add-on per asset class, margined and unmargined |
-| 7 | Exposure | `ComputeNettingSets` | Per netting set, in order: `INVALID`, `INCOMPLETE`, `NO TRADES`, else RC, multiplier, PFE, EAD, and for a margined set the cap; TOTAL row per regime over `VALID` sets |
+| 7 | Exposure | `ComputeNettingSets` | Per netting set, in order: `INVALID`, `INCOMPLETE`, `NO TRADES`, else RC, multiplier, PFE, EAD, and for a margined set the cap; TOTAL row per regime over `VALID` sets, and from 1.0.2 an INFO line per regime with `CCP` sets giving their EAD in that total |
 | 8 | Write | `WriteBuckets`, `WriteHedgingSets`, `WriteChecks`, `WriteRunInfo` | Outputs, Checks (or `No issues found.`), run summary in Results C4 |
 | 9 | Fingerprint | `CORE_Engine` | A completed run stores the input fingerprint in `SACCR_RunInputs`; validation never keeps one |
 | 10 | Reconcile | `M_Main.ReconcileAfterRun` + `CORE_Reconcile` | Bank figures against Results and TradeCalc, when entered; fingerprints `SACCR_ReconInputs` / `SACCR_TradeReconInputs` |
@@ -120,7 +120,7 @@ For the demonstration portfolio with the bank figures of the reconciliation
 screenshot, the repository records:
 
 ```text
-RESULT=OK; operation=run; errors=5; warnings=0; trades_used=62; trades_read=65; economic_trades_used=62; economic_trades_read=65; incomplete=2; total_ead_crr=48595558.4974488; total_ead_bcbs=40784020.3398879; inputs=7B68D18F; run_class=REGULATORY; reconciliation=DONE; trade_reconciliation=NONE; cleanup=PASS
+RESULT=OK; operation=run; errors=5; warnings=0; trades_used=62; trades_read=65; economic_trades_used=62; economic_trades_read=65; incomplete=2; total_ead_crr=48595558.4974488; total_ead_bcbs=40784020.3398879; inputs=3B2754CA; run_class=REGULATORY; reconciliation=DONE; trade_reconciliation=NONE; cleanup=PASS
 ```
 
 | Key | Meaning |
@@ -138,7 +138,9 @@ RESULT=OK; operation=run; errors=5; warnings=0; trades_used=62; trades_read=65; 
 | `cleanup` | `PASS` when Excel's settings were restored; in silent mode a cleanup failure raises `ERR_CLEANUP_FAILED` with the line in its description |
 
 With the template's empty bank sheets, a fresh run reports
-`reconciliation=NONE`.
+`reconciliation=NONE`. The fingerprint is that of a workbook built from the
+1.0.2 template, whose input headers it covers; the 1.0.1 release workbook gave
+`7B68D18F` for the same inputs and totals.
 
 ---
 
