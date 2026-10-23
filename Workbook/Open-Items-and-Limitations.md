@@ -198,6 +198,8 @@ default-fund contributions to CCPs follow in #400.
 | **v1.9.0** | Regulatory CVA risk | [#114](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/114) |
 | **v1.10.0** | Risk-weighted assets and capital; default-fund contributions to CCPs | [#115](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/115) · [#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400) |
 
+v1.7.0 is not used: its scope, exposures to CCPs, was delivered in v1.0.2 ([#112](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/112)), and default-fund contributions moved to v1.10.0 ([#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400)).
+
 ---
 
 ## 🔗 Related
