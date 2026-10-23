@@ -312,7 +312,7 @@ that the software behaves as specified, but not that a figure is correct.
 | Class | Meaning | In v1.0.2 |
 | --- | --- | --- |
 | **published** | Printed in a registered source, with an exact locator, compared within half a unit of the last printed digit | The 14 CRE99 values T01–T14, all Basel |
-| **independent** | Computed by an external implementation written outside the project, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100) |
+| **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100) |
 | **illustrative** | Shows a format or a behaviour; not a validated SA-CCR figure | Every other value: T15–T28 and the uncatalogued cases, including every CRR value and the clearing, CCP and settled-to-market values of 1.0.2 |
 
 An illustrative value can come from a hand calculation, from a Python
