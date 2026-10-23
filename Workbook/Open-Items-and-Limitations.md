@@ -43,9 +43,9 @@
   [Getting Started › Moving inputs from 1.0.1](Getting-Started#-moving-inputs-from-101)).
 - Development continues on the
   [active release branch](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/GOVERNANCE.md#branches);
-  `release/1.0.1` and `release/1.0.0` are closed. Behaviour on the release
-  branch can change until the next release; use the `v1.0.2` tag or its
-  workbook for stable results.
+  `release/1.0.0`, `release/1.0.1` and `release/1.0.2` are closed. Behaviour on
+  the release branch can change until the next release; use the `v1.0.2` tag or
+  its workbook for stable results.
 - The engine implements EU CRR and Basel CRE52; only Basel rules covered by a
   published CRE99 output are **validated** (T01–T14). CRR rules, and the
   client-clearing, CCP and settled-to-market rules of both regimes, are

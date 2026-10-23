@@ -209,7 +209,7 @@ Official source: [CRE99, examples 1–5](https://www.bis.org/committees/bcbs/bas
 ## 📙 Illustrative cases
 
 These cases exercise behaviour and can detect regressions; none counts as independent regulatory numerical validation under the project evidence policy. The values of T15–T28
-come from the maintainer's hand calculations or from a Python implementation
+come from hand calculations or from a Python implementation
 that is not in the repository; those of the 1.0.2 cases from separate
 derivations in `tests/derivations/`. They stay illustrative unless an external
 implementation registered as a source reproduces them

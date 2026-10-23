@@ -89,7 +89,7 @@ COM component or `Scripting.Dictionary` is needed.
 
 ### ⚡ Portfolio size
 
-Measured by the owner on 2026-10-17 with the `TEST_Benchmark` module on the
+Measured on 2026-10-17 with the `TEST_Benchmark` module on the
 supported 64-bit host
 ([#291](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/291)):
 synthetic CRR portfolios in netting sets of 500 legs, every leg used and every
@@ -287,7 +287,7 @@ Test_RunAll
 ```
 
 It runs the harness and the seven suites in turn and prints a summary; the
-owner's run of 2026-10-22 recorded in the README ended with:
+run of 2026-10-22 recorded in the README ended with:
 
 ```text
 RESULT=PASS; suites=8; passed=8; failed=0; seconds=79,1

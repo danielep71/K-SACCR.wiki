@@ -36,13 +36,13 @@ The repository's reference classes for expected values are:
 | Class | Meaning | In v1.0.2 |
 | --- | --- | --- |
 | `published` | Printed in a registered source (CRE99 / BCBS 279 Annex 4a), checked against the text | T01–T14 |
-| `independent` | Computed by an external implementation that the project's maintainer did not write, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | **None**: no external implementation is registered as a source |
+| `independent` | Computed by an external implementation written outside the project, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | **None**: no external implementation is registered as a source |
 | `illustrative` | Shows a format or a behaviour; not a validated figure | Every other expected value, including the clearing, CCP and settled-to-market values of 1.0.2, derived by the scripts in `tests/derivations/` |
 
 From 1.0.2 **independent review is no longer required** anywhere: the project
-has one maintainer, who also writes the code under test, and no reviewer. A
-value the maintainer derives from a regulation stays `illustrative`, however
-it was derived; an `independent` value can come only from an external
+has no separate reviewer: the code under test and its expected values come
+from the same hand. A value derived within the project from a regulation stays
+`illustrative`, however it was derived; an `independent` value can come only from an external
 implementation registered as a source (#410). Acceptance criteria ask for
 `published` values where a registered source prints them, and otherwise for
 `illustrative` values from a derivation separate from the code under test.

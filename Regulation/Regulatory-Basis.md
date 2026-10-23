@@ -213,8 +213,8 @@ Release 1.0.2, like 1.0.0 and 1.0.1, validates rules only with values
 printed in a registered source, and the only such values are the Basel worked
 examples of CRE99, tests **T01–T14**. There are no `independent` values: from
 1.0.2 they can come only from an external implementation registered as a
-source, and no independent review is required (the project has one
-maintainer). Because the published examples are Basel examples, **implemented
+source, and no independent review is required (the project has no
+separate reviewer). Because the published examples are Basel examples, **implemented
 CRR rules are not numerically validated under this evidence policy** in
 v1.0.2. The client-clearing, CCP and settled-to-market rules are implemented
 and tested on illustrative values in both regimes, from the derivations in

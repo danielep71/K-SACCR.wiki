@@ -205,7 +205,7 @@ Test_RunAll
 It runs the eight suites in the order above and prints one line per suite,
 the failure lines of a suite that failed, and a final `RESULT=` line. An error
 raised by a suite counts as its failure and the next suite still runs. The
-owner's run on the development branch just before the certification of
+run on the development branch just before the certification of
 1.0.2:
 
 ```text

@@ -232,7 +232,7 @@ values of v1.0.2 (T01–T14). Every published value is cited from CRE99. BCBS 27
 is registered for background and for Example 4; its 37-page PDF (March 2014,
 revised April 2014), from the
 [BIS publication page](https://www.bis.org/publ/bcbs279.htm), is kept with the
-other copies. It was supplied by the owner; the source README records that
+other copies. It was added from a local copy; the source README records that
 a fresh BIS download for byte comparison was unavailable when it was added.
 See [Worked Examples](Worked-Examples).
 
@@ -312,7 +312,7 @@ that the software behaves as specified, but not that a figure is correct.
 | Class | Meaning | In v1.0.2 |
 | --- | --- | --- |
 | **published** | Printed in a registered source, with an exact locator, compared within half a unit of the last printed digit | The 14 CRE99 values T01–T14, all Basel |
-| **independent** | Computed by an external implementation the project's maintainer did not write, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100) |
+| **independent** | Computed by an external implementation written outside the project, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100) |
 | **illustrative** | Shows a format or a behaviour; not a validated SA-CCR figure | Every other value: T15–T28 and the uncatalogued cases, including every CRR value and the clearing, CCP and settled-to-market values of 1.0.2 |
 
 An illustrative value can come from a hand calculation, from a Python
@@ -320,7 +320,7 @@ implementation that is not in the repository, from a separate derivation in
 [`tests/derivations/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/derivations)
 that shares no code with the engine (the clearing, CCP and settled-to-market
 cases), or from the engine's own contract (such as a status). From 1.0.2 no
-independent review is required: a value the maintainer derives stays
+independent review is required: a value derived within the project stays
 illustrative, and only an external implementation registered as a source can
 make it `independent` (#410). A source check, such as the 18% factor
 for climatic conditions checked against CRR Art. 280e(5), is not a numerical

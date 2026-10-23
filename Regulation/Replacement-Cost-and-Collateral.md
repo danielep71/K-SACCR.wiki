@@ -321,8 +321,8 @@ the valuation date, with the fixture's 365-calendar-day convention.
 | T18 | `illustrative-posted-vm-cap.crr` | `cap_applied` | `Y` | illustrative |
 
 The scenario is an engineering case, not an authoritative figure: it comes
-from the rejected EBA question 2022_6354, and its expected values are the
-maintainer's hand calculation (T16) and a Python implementation not in the
+from the rejected EBA question 2022_6354, and its expected values are a
+hand calculation (T16) and a Python implementation not in the
 repository (T17, T18). The fixture has category `regime`, but both regimes give
 the same EAD. CRE99 Example 5 under CRR (T15, illustrative) shows the opposite
 case: the cap does not bind and the EAD equals the Basel 1,879 thousand.

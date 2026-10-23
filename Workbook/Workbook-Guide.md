@@ -221,7 +221,7 @@ wiki explains the differences: [Basel vs CRR](Basel-vs-CRR).
 
 </details>
 
-> ℹ️ The screenshots were taken by the owner in Excel for Windows on
+> ℹ️ The screenshots were taken in Excel for Windows on
 > 2026-10-16 with the demonstration portfolio, except Basel_vs_CRR, retaken on
 > 2026-10-17 and on 2026-10-20 after the revision of its rows. They do not show
 > the input columns and the Results highlight added in 1.0.2. Their numbers follow that

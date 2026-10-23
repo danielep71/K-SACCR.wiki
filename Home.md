@@ -28,7 +28,7 @@ and reconciled, including client-clearing netting sets and a clearing member's
 trade exposures to a CCP. It is a workbook with reviewable VBA source: no add-in, no DLL,
 no installer, and no real portfolio data in the repository. A synthetic
 portfolio of **500,000 trade legs** in 1,000 netting sets calculates in
-**under two minutes** on the owner's 64-bit Excel host
+**under two minutes** on the supported 64-bit Excel host
 ([portfolio size](Getting-Started#-portfolio-size)).
 
 **Status: version 1.0.2 released on 2026-10-23** (tag `v1.0.2`), after 1.0.1
