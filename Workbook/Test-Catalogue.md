@@ -10,7 +10,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md), the expected files in [`tests/expected/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/expected) and [`.github/excel-evidence-policy.json`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/.github/excel-evidence-policy.json) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [tests/README.md](https://github.com/danielep71/K-SACCR/blob/main/tests/README.md), the expected files in [`tests/expected/`](https://github.com/danielep71/K-SACCR/tree/main/tests/expected) and [`.github/excel-evidence-policy.json`](https://github.com/danielep71/K-SACCR/blob/main/.github/excel-evidence-policy.json) govern; where this page differs, the repository wins.
 
 The tests of K-SACCR at `v1.0.2`: the **28 catalogue IDs** T01–T28
 ported from the prototype workbook's TestCatalogue sheet (#59), the
@@ -80,7 +80,7 @@ A value matches when `|actual − expected| ≤ max(absolute, relative × |expec
 - `illustrative` values of T15–T28 came from a Python implementation that is
   not in the repository or from hand calculations; they stay illustrative
   unless an external implementation registered as a source reproduces them
-  ([#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)).
+  ([#100](https://github.com/danielep71/K-SACCR/issues/100)).
 
 **Four more expected files** carry no catalogue ID:
 `illustrative-ir-sum-of-absolutes.bcbs` (the CRE52.57(5) sum of absolutes),
@@ -89,7 +89,7 @@ A value matches when `|actual − expected| ≤ max(absolute, relative × |expec
 
 **Thirteen expected files added in 1.0.2**, all `illustrative`, with values
 from the separate Python derivations in
-[`tests/derivations/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/derivations),
+[`tests/derivations/`](https://github.com/danielep71/K-SACCR/tree/main/tests/derivations),
 which share no code with the engine:
 
 | Fixture | Regimes | Shows | Derivation |
@@ -186,7 +186,7 @@ A **failure-injection** mode proves a case-runner suite catches a wrong value:
 the harness. Injected runs are never evidence logs.
 
 `TEST_Benchmark.RunBenchmark`
-([#292](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/292)) is **not a
+([#292](https://github.com/danielep71/K-SACCR/issues/292)) is **not a
 suite**: it times the engine on large synthetic portfolios, needs
 `TEST_CaseRunner`, and neither `Test_RunAll` nor the Excel evidence includes
 it. Its results are under
@@ -247,7 +247,7 @@ It differs from the versioned cases above in units and one tolerance:
 | | TestCatalogue sheet | `tests/expected/` (run by `TEST_Cases`) |
 | --- | --- | --- |
 | CRE99 amounts | USD **thousands**, as the demo portfolio enters them | USD unscaled (× 1,000) |
-| T02 | −0.2694, tolerance 0.00005 (since [#267](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/267)) | −0.2694, tolerance 0.00005 |
+| T02 | −0.2694, tolerance 0.00005 (since [#267](https://github.com/danielep71/K-SACCR/issues/267)) | −0.2694, tolerance 0.00005 |
 | T07 | 5,406, tolerance 2: the demo's 9-month leg is 274 days, 0.7507 years, as no date gives 0.75 years at 365 days, so the demo shows 5,404.62, 1.38 below; an input difference, not engine rounding (its Note says so from 1.0.2) | 5,406,000, tolerance 500 with exactly 0.75 years (`DaysPerYear` 360) |
 | Authority | A workbook view; values shown are from the last run | The versioned reference, validated by `tools/check.py` and run in Excel |
 
@@ -262,7 +262,7 @@ rest).
 
 <br>
 
-![TestCatalogue sheet: 28 reference tests with area, source, source status, regime, the output cell read, expected value, tolerance, engine value, difference and PASS; summary 28 passed, 0 failed](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_TestCatalogue.png)
+![TestCatalogue sheet: 28 reference tests with area, source, source status, regime, the output cell read, expected value, tolerance, engine value, difference and PASS; summary 28 passed, 0 failed](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_TestCatalogue.png)
 
 </details>
 
@@ -272,7 +272,7 @@ rest).
 
 Add a synthetic fixture under `tests/fixtures/` and its expected file(s)
 under `tests/expected/` in the format of
-[TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md),
+[TEST_CASES.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md),
 with regime, units, locator, reference class and tolerance; then run
 `python tools/generate_case_tests.py`, import the regenerated
 `TEST_Cases.bas`, and update the evidence policy and README counts in the

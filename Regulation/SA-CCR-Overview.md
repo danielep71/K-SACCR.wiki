@@ -5,11 +5,11 @@
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Regimes](https://img.shields.io/badge/Regimes-CRR_%C2%B7_Basel_CRE52-1f3a5f?style=flat-square)](Basel-vs-CRR)
 [![Scope](https://img.shields.io/badge/Scope-Full_SA--CCR-0969da?style=flat-square)](Regulatory-Basis)
-[![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)
+[![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) governs; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) governs; where this page differs, the repository wins.
 
 This page explains what the standardised approach for counterparty credit risk
 (SA-CCR) measures, how its parts fit together and how K-SACCR applies the EU
@@ -18,7 +18,7 @@ regulatory sources and their versions are on
 [Regulatory Sources](Regulatory-Sources).
 
 **Status at `v1.0.2`:** version 1.0.2 was released on 2026-10-23; see the
-[GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2).
+[GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2).
 
 ---
 
@@ -51,7 +51,7 @@ legs, including linear futures and listed options, settled-to-market trades
 and, from 1.0.2, a clearing member's trade exposures to a CCP, but does not
 implement the complete CCP capital framework (risk weights, default-fund
 contributions) or claim a dedicated long-settlement workflow. See the
-[methodology support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
+[methodology support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix)
 before representing a transaction in the workbook.
 
 SA-CCR is the standardised exposure method; **IMM** is the internal exposure
@@ -83,15 +83,15 @@ The leverage ratio and the output floor involve distinct calculation contexts
 and adjustments (dashed in the picture); the risk-based EAD cannot simply be
 reused unchanged in every framework.
 
-![Where SA-CCR is used in the EU CRR: counterparty credit risk, exposures to CCPs, large exposures and CVA risk take the risk-based exposure value; the leverage ratio and the output floor recalculate SA-CCR with their own adjustments; with the K-SACCR milestone or scope of each](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_uses_in_CRR.png)
+![Where SA-CCR is used in the EU CRR: counterparty credit risk, exposures to CCPs, large exposures and CVA risk take the risk-based exposure value; the leverage ratio and the output floor recalculate SA-CCR with their own adjustments; with the part K-SACCR covers in each](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_uses_in_CRR.png)
 
 | Use | CRR | SA-CCR application / reform | How the SA-CCR value enters | K-SACCR |
 | --- | --- | --- | --- | --- |
-| Counterparty credit risk | Art. 107 | CRR2, 28 June 2021 | Exposure value times the counterparty's risk weight under the standardised approach | RWA planned in v1.10.0 |
-| Exposures to CCPs | Art. 301–311 | CRR2, 28 June 2021 | Trade exposures to a CCP are measured with the Chapter 6 methods | A clearing member's trade exposures calculated from v1.0.2 (role `CCP`), risk weight stated, not applied; default-fund contributions planned in v1.10.0 (#400) |
+| Counterparty credit risk | Art. 107 | CRR2, 28 June 2021 | Exposure value times the counterparty's risk weight under the standardised approach | Exposure value; RWA in [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines) |
+| Exposures to CCPs | Art. 301–311 | CRR2, 28 June 2021 | Trade exposures to a CCP are measured with the Chapter 6 methods | A clearing member's trade exposures calculated from v1.0.2 (role `CCP`), risk weight stated, not applied; default-fund contributions outside K-SACCR, in [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines) |
 | Large exposures | Art. 390 | CRR2, 28 June 2021 | Derivatives enter at a standardised Chapter 6 exposure value; the internal model method is not used | Out of scope |
 | Leverage ratio | Art. 429c | CRR2, 28 June 2021 | SA-CCR with specific collateral rules for RC and a PFE multiplier of 1; qualifying QCCP client clearing has exceptions under Art. 429c(4a) and (5) | Out of scope |
-| CVA risk | Art. 382–386 | CRR2; CRR3, 1 January 2025 | The CRR2 standardised method and the CRR3 basic approach (BA-CVA) take the netting set's exposure value; the standardised approach (SA-CVA) does not | Planned in v1.9.0 |
+| CVA risk | Art. 382–386 | CRR2; CRR3, 1 January 2025 | The CRR2 standardised method and the CRR3 basic approach (BA-CVA) take the netting set's exposure value; the standardised approach (SA-CVA) does not | Exposure value; CVA risk outside K-SACCR |
 | Output floor | Art. 92(3), 465 | CRR3, 1 January 2025 | Risk-weighted assets may not fall below 72.5% of the standardised amount, phased in from 50% in 2025; until 31 December 2029, institutions must use α = 1 in the SA-CCR floor calculation for Annex II contracts whose exposure values are calculated using IMM in the un-floored risk exposure amount (Art. 465(4)) | Out of scope |
 
 The dates above identify SA-CCR application or the relevant reform, not the
@@ -110,7 +110,7 @@ For the output floor, Article 465(4) **requires**, rather than merely permits,
 figure suggesting an optional election must be read subject to this requirement.
 This transition does not change α for the ordinary risk-based SA-CCR or the
 leverage ratio. The sources are recorded in
-[docs/assets/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/README.md#saccr-uses-in-crr).
+[docs/assets/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/README.md#saccr-uses-in-crr).
 
 ---
 
@@ -142,7 +142,7 @@ period of risk instead of the trades' remaining maturity; that is on
 Every input of the formula, down to the trade (select it to open the
 full-size version):
 
-[![What the exposure value is made of: EAD = alpha x (RC + PFE); RC = max(V - C, TH + MTA - NICA when margined, 0), never negative; PFE from the multiplier and the aggregate add-on, built from supervisory factors, correlations and effective notionals D = delta x d x MF with their trade-level inputs](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_EAD_tree.png)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_EAD_tree.svg)
+[![What the exposure value is made of: EAD = alpha x (RC + PFE); RC = max(V - C, TH + MTA - NICA when margined, 0), never negative; PFE from the multiplier and the aggregate add-on, built from supervisory factors, correlations and effective notionals D = delta x d x MF with their trade-level inputs](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_EAD_tree.png)](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/SACCR_EAD_tree.svg)
 
 ---
 
@@ -198,7 +198,7 @@ The same path as a picture: each trade is assigned top-down to its netting
 set, asset class and hedging set, then the figures are aggregated bottom-up to
 the exposure value (select it to open the full-size version):
 
-[![How SA-CCR aggregates a netting set: each trade is assigned to its netting set, asset class and hedging set; its effective notional is netted within the hedging set, multiplied by the supervisory factor and aggregated into asset-class add-ons, the aggregate add-on, the PFE and EAD = 1.4 x (RC + PFE)](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_aggregation.png)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_aggregation.svg)
+[![How SA-CCR aggregates a netting set: each trade is assigned to its netting set, asset class and hedging set; its effective notional is netted within the hedging set, multiplied by the supervisory factor and aggregated into asset-class add-ons, the aggregate add-on, the PFE and EAD = 1.4 x (RC + PFE)](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_aggregation.png)](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/SACCR_aggregation.svg)
 
 | Block | What it does | Where defined |
 | --- | --- | --- |
@@ -232,13 +232,13 @@ formula and parameter, but not on all of them.
 
 - **CRR is the baseline.** The Params sheet sets the regime, `CRR` by default,
   and each netting set can override it with `BCBS`
-  ([#8](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/8)).
+  ([#8](https://github.com/danielep71/K-SACCR/issues/8)).
 - **One implementation where the texts agree.** The engine has one code path
   per rule, tagged with both rule identifiers, such as `CRE52.10` and
   `CRR.275.1`.
 - **Every difference is recorded first.** A difference changes a result only
   after it has been compared in both texts and recorded in the methodology's
-  [regime differences](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#regime-differences);
+  [regime differences](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#regime-differences);
   eight are recorded, listed on [Basel vs CRR](Basel-vs-CRR).
 - **Every result names its regime.** Results has a total per regime,
   `TOTAL CRR` and `TOTAL BCBS`, and never adds a CRR and a Basel EAD together:
@@ -262,7 +262,7 @@ K-SACCR implements them: netting-set exposure, trade-level inputs, asset-class
 parameters and aggregation, with the points where CRR and Basel differ. Select
 it to open the full-size version.
 
-[![SA-CCR EAD calculation reference card](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_EAD_reference.svg)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_EAD_reference.svg)
+[![SA-CCR EAD calculation reference card](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_EAD_reference.svg)](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/SACCR_EAD_reference.svg)
 
 The card summarises the methodology and is not a source. The illustrations
 use shortened labels: the adjusted-notional definitions above govern the
@@ -270,9 +270,9 @@ meaning of "notional", and the methodology records the workbook's conservative
 MPOR treatment for CRR dispute/remargining combinations. It gives S, E, M and
 T in years of 365 days, the default of the `DaysPerYear` parameter; its values
 were checked against the methodology's parameter table on 2026-10-15
-([docs/assets/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/README.md#ead-reference-card)).
+([docs/assets/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/README.md#ead-reference-card)).
 The workbook shows the same card as a picture at the foot of its README sheet
-([#283](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/283)).
+([#283](https://github.com/danielep71/K-SACCR/issues/283)).
 
 ---
 
@@ -300,7 +300,7 @@ of option combinations and risk-driver mapping are not implemented; the user
 must supply supported legs. The optional special exposure reductions for
 sold options and sold credit protection under CRR Art. 274(5) and (7) are not
 applied, so the exposure is not lower than with them. See the
-[methodology support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
+[methodology support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix)
 for the full list of supported, user-prepared and excluded treatments.
 
 ---
@@ -308,14 +308,14 @@ for the full list of supported, user-prepared and excluded treatments.
 ## ✅ What has been validated
 
 Under the evidence policy of v1.0.0, kept in v1.0.1 and v1.0.2
-([#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)), only the
+([#44](https://github.com/danielep71/K-SACCR/issues/44)), only the
 values printed in the Basel worked examples of CRE99, tests T01–T14, count as
 validation. They are Basel examples, so **CRR rules are implemented but not
 numerically validated** in v1.0.2. The client-clearing, CCP and
 settled-to-market rules added in 1.0.2 are implemented and tested on
 illustrative values in both regimes. Every other case is illustrative: it
 shows a behaviour and validates nothing. A cross-check against a second source is
-planned in [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100).
+planned in [#100](https://github.com/danielep71/K-SACCR/issues/100).
 See [Worked Examples](Worked-Examples) and
 [Validation Approach](Validation-Approach).
 
@@ -344,4 +344,4 @@ See [Worked Examples](Worked-Examples) and
 - [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) · [Margining and MPOR](Margining-and-MPOR) · [Potential Future Exposure](Potential-Future-Exposure)
 - [Worked Examples](Worked-Examples) · [How It Works](How-It-Works) · [Home](Home)
 - Official texts: [Basel CRE52](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/52/inforce/2023-01-01/published/2020-06-05) · [Consolidated CRR, 26 June 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02013R0575-20260626)
-- Repository: [methodology](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) · [EAD reference card](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_EAD_reference.svg)
+- Repository: [methodology](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) · [EAD reference card](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/SACCR_EAD_reference.svg)

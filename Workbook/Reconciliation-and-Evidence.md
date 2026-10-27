@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** The [README › Run](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md#3-run) and [INSTALLATION.md › ExportEvidence_Silent](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#automation-entry-points) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The [README › Run](https://github.com/danielep71/K-SACCR/blob/main/README.md#3-run) and [INSTALLATION.md › ExportEvidence_Silent](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#automation-entry-points) govern; where this page differs, the repository wins.
 
 K-SACCR can compare a bank's own SA-CCR figures with its results — per
 netting set and per trade leg — and write the whole run, including both
@@ -112,9 +112,9 @@ The bank figures below were entered for the screenshot: the bank's EAD for
 `BCBS-EX1` copied from Results, 5,400 for `BCBS-EX3`, and an ID the
 calculator does not have.
 
-![BankNettingSets sheet: amount scale, absolute and relative tolerance, and the bank's EAD for BCBS-EX1 and BCBS-EX3 and a row for an unknown netting set](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_BankNettingSets.png)
+![BankNettingSets sheet: amount scale, absolute and relative tolerance, and the bank's EAD for BCBS-EX1 and BCBS-EX3 and a row for an unknown netting set](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_BankNettingSets.png)
 
-![Reconciliation sheet: the bank's EAD for BCBS-EX1 is a MATCH, for BCBS-EX3 a DIFFERENCE of 4.62 (0.0855%), an unknown bank netting set is MISSING IN CALCULATOR, and every other netting set is NOT IN BANK FILE, each with its note](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Reconciliation.png)
+![Reconciliation sheet: the bank's EAD for BCBS-EX1 is a MATCH, for BCBS-EX3 a DIFFERENCE of 4.62 (0.0855%), an unknown bank netting set is MISSING IN CALCULATOR, and every other netting set is NOT IN BANK FILE, each with its note](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Reconciliation.png)
 
 </details>
 
@@ -239,7 +239,7 @@ same run).
 
 <br>
 
-![Evidence CSV opened in a text editor: RUN lines with the format, run summary, result and reconciliation status, input and output fingerprints, reporting date, currency, default regime, totals and status per regime, Checks counts, reconciliation summary and tolerances, then the PARAMS lines and the start of the SF_TABLE section](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Evidence_CSV.png)
+![Evidence CSV opened in a text editor: RUN lines with the format, run summary, result and reconciliation status, input and output fingerprints, reporting date, currency, default regime, totals and status per regime, Checks counts, reconciliation summary and tolerances, then the PARAMS lines and the start of the SF_TABLE section](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Evidence_CSV.png)
 
 </details>
 

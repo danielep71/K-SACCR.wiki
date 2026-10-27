@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [tests/expected/](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/expected) and [tests/fixtures/](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/fixtures), with [docs/methodology/TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md) and the catalogue in [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md#ported-prototype-catalogue), govern; these files define the implementation and test specification. Applicable law and official regulatory texts prevail over repository documentation.
+> 📌 **Guide, not policy.** [tests/expected/](https://github.com/danielep71/K-SACCR/tree/main/tests/expected) and [tests/fixtures/](https://github.com/danielep71/K-SACCR/tree/main/tests/fixtures), with [docs/methodology/TEST_CASES.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md) and the catalogue in [tests/README.md](https://github.com/danielep71/K-SACCR/blob/main/tests/README.md#ported-prototype-catalogue), govern; these files define the implementation and test specification. Applicable law and official regulatory texts prevail over repository documentation.
 
 The worked examples are the numerical test cases of K-SACCR: five Basel
 examples printed in CRE99, whose values are the only `published` evidence of
@@ -18,7 +18,7 @@ behaviour. Each case is a JSON fixture with one expected file per regime; the
 generated module `TEST_Cases` runs them in Excel through the input sheets.
 
 **Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)).
 The values below are the expected values stored in the repository; the
 "template run" column is a saved demonstration-portfolio result, not a new Excel execution. The examples and catalogue mapping below describe v1.0.2; links to `main` may evolve. The fixed-version fixture and expected-file links below allow reproduction of that baseline. The CRE99 and T15–T28 values are those of 1.0.1; 1.0.2 adds the illustrative [clearing, CCP and settled-to-market cases](#-clearing-ccp-and-settled-to-market-cases-from-102).
 
@@ -39,7 +39,7 @@ A value matches when |actual − expected| ≤ max(absolute, relative × |expect
 both bounds stated on every output. A `published` value is printed in a
 registered source with an exact locator; an `illustrative` value shows a
 behaviour and can check regressions or input guards, but does not establish independent numerical validation of regulatory compliance
-([reference classes](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md#reference-classes)).
+([reference classes](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md#reference-classes)).
 
 ---
 
@@ -70,7 +70,7 @@ All five are Basel (`BCBS`) cases. The values were checked against CRE99 on
 T08–T10 are also printed in BCBS 279 Annex 4a, page 29. T02 is printed as
 −0.2694; the prototype catalogue had rounded it to −0.27. The template's
 TestCatalogue sheet now uses −0.2694 within 0.00005, as the expected file does
-([#267](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/267)).
+([#267](https://github.com/danielep71/K-SACCR/issues/267)).
 
 ### 1️⃣ Example 1: interest rate, unmargined
 
@@ -193,11 +193,11 @@ fixture's USD notional again.
 
 | Example | Fixed v1.0.2 inputs | Fixed v1.0.2 Basel expected outputs |
 | --- | --- | --- |
-| 1 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-1.bcbs.json) |
-| 2 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-2.bcbs.json) |
-| 3 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-3.bcbs.json) |
-| 4 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-4.bcbs.json) |
-| 5 | [Fixture](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/v1.0.2/tests/expected/cre99-example-5.bcbs.json) |
+| 1 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/expected/cre99-example-1.bcbs.json) |
+| 2 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/expected/cre99-example-2.bcbs.json) |
+| 3 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/expected/cre99-example-3.bcbs.json) |
+| 4 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/expected/cre99-example-4.bcbs.json) |
+| 5 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.0.2/tests/expected/cre99-example-5.bcbs.json) |
 
 The 1.0.2 fixtures add the CCP and settlement fields of the new format, left
 blank (`null`, `ordinary`); the inputs and expected values are those of 1.0.1.
@@ -213,7 +213,7 @@ come from hand calculations or from a Python implementation
 that is not in the repository; those of the 1.0.2 cases from separate
 derivations in `tests/derivations/`. They stay illustrative unless an external
 implementation registered as a source reproduces them
-([#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)); no
+([#100](https://github.com/danielep71/K-SACCR/issues/100)); no
 independent review is required. Every CRR value in the suite is illustrative.
 
 | Test | Case | Quantity | Expected | What it shows |
@@ -326,7 +326,7 @@ set is `INCOMPLETE: 2 of 2 trade(s) rejected`.
 Thirteen expected files added in 1.0.2, valued on 2026-09-30 in EUR, each
 under CRR and BCBS unless stated. Their values come from separate Python
 implementations in
-[`tests/derivations/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/derivations)
+[`tests/derivations/`](https://github.com/danielep71/K-SACCR/tree/main/tests/derivations)
 that share no code with the engine; they are `illustrative`.
 
 | Case | Netting set | Expected (CRR / BCBS) | What it shows |
@@ -360,7 +360,7 @@ of its currency to 1, runs the engine, compares the output cells within the
 stated tolerance and attempts to restore the workbook. Check the final suite result and `restore=PASS`; a failure to restore is a test failure requiring attention, not a successful run. See [Test Catalogue](Test-Catalogue) and
 [Validation Approach](Validation-Approach).
 
-![TestCatalogue sheet with the 28 catalogue checks after a run](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_TestCatalogue.png)
+![TestCatalogue sheet with the 28 catalogue checks after a run](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_TestCatalogue.png)
 
 The TestCatalogue sheet runs the 28 catalogue checks on the template's
 demonstration portfolio: monetary values are in thousands, while ratios, factors and day counts keep their own units. The image is a static illustration, not evidence of the latest run. The JSON fixtures above are the governing test data.

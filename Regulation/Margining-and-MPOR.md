@@ -4,12 +4,12 @@
 
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Rules](https://img.shields.io/badge/Rules-CRE52.48--.53_%C2%B7_CRE54_%C2%B7_CRR_279c_%C2%B7_285_%C2%B7_304-1f3a5f?style=flat-square)](Regulatory-Sources)
-[![MPOR](https://img.shields.io/badge/MPOR-F_%2B_N_%E2%88%92_1-6f42c1?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope)
+[![MPOR](https://img.shields.io/badge/MPOR-F_%2B_N_%E2%88%92_1-6f42c1?style=flat-square)](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#assumptions-and-scope)
 [![Evidence](https://img.shields.io/badge/Evidence-T11_published_%C2%B7_floors_illustrative-0969da?style=flat-square)](Worked-Examples)
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) (the decisions on client clearing and MPOR combinations, and the traceability rows for CRE52.50–.53 and CRR Art. 279c, 285) is the project's governing implementation specification. Applicable law and official regulatory texts prevail over the repository and this guide. The engine's conservative choices and coverage limits are distinguished below.
+> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) (the decisions on client clearing and MPOR combinations, and the traceability rows for CRE52.50–.53 and CRR Art. 279c, 285) is the project's governing implementation specification. Applicable law and official regulatory texts prevail over the repository and this guide. The engine's conservative choices and coverage limits are distinguished below.
 
 The maturity factor scales each trade's contribution to the PFE to the time
 over which its exposure can grow: the remaining maturity, up to one year, for
@@ -19,7 +19,7 @@ remargining, disputes and large or illiquid netting sets change the MPOR, and
 where the engine's choice is a recorded decision.
 
 **Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)).
 New in 1.0.2: the 10-day floor of trade exposures to a CCP and the per-trade
 horizon where the CCP retains VM, the role `MULTI`, settled-to-market trades,
 and an INFO line on Checks for every client-clearing and CCP netting set.
@@ -65,7 +65,7 @@ date. The reset date must be after the reporting date and not after the
 maturity as entered. The qualification is the user's; an `STM` trade in a
 margined netting set makes it `INVALID`. Up to 1.0.1 such a trade was entered
 with M equal to the next reset date, and an option expiring after it was
-rejected. See [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#settled-to-market-input-contract)
+rejected. See [clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#settled-to-market-input-contract)
 for the input contract and its limitations, and [Inputs](Inputs) for the
 columns.
 
@@ -165,7 +165,7 @@ Checks (from 1.0.2) naming its role, the floor and the rule applied, and the
 `Clearing member facing its client: MPOR floor 5 BD (CRE54.12; CRR Art.
 279c(1)).` An unmargined one gets a line saying that no MPOR floor applies.
 
-**Client clearing** ([#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39)).
+**Client clearing** ([#39](https://github.com/danielep71/K-SACCR/issues/39)).
 CRR Art. 279c(1), last subparagraph, replaces the 10-day minimum with five
 business days for transactions between a client and a clearing member,
 for an institution acting on either side. Basel CRE54.12 expressly allows
@@ -182,7 +182,7 @@ claiming that no alternative reading exists. It produces an `INFO` line on
 Checks and is a documented [regime difference](Basel-vs-CRR).
 
 Eligibility, segregation and portability remain the user's responsibility.
-See [clearing coverage and decisions](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions)
+See [clearing coverage and decisions](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions)
 for the rationale and implementation boundaries. A multi-level client
 structure is declared with role `MULTI` (from 1.0.2) and rejected:
 `INVALID: multi-level client structure, not supported`; entered as `CM` or
@@ -194,7 +194,7 @@ every centrally cleared trade.
 
 ### 🏦 Trade exposures to a CCP
 
-From 1.0.2 ([#112](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/112)),
+From 1.0.2 ([#112](https://github.com/danielep71/K-SACCR/issues/112)),
 role `CCP` is the bank's trade exposure, as clearing member, to a CCP: its own
 trades and the client trades it must reimburse on the CCP's default. Its
 exposure value is SA-CCR, as for any netting set (CRR Art. 306(3); CRE54.8).
@@ -226,7 +226,7 @@ The EAD stays in the regime's total on Results; Checks gives each regime with
 `CCP` netting sets an INFO line with their number, how many are `VALID`, and
 their EAD. Default-fund contributions, their own funds requirements and the
 cap of CRR Art. 303(2) / CRE54.40 are not calculated
-([#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400)).
+([#400](https://github.com/danielep71/K-SACCR/issues/400)).
 
 ### 🔁 Remargining period N
 
@@ -272,7 +272,7 @@ with daily remargining they coincide. This is the project's conservative
 implementation choice, not a claim of a definitive regulatory interpretation
 of every combination. A higher required MPOR estimate must still be supplied.
 The decision (#39) is recorded in the methodology's
-[MPOR combinations](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope).
+[MPOR combinations](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#assumptions-and-scope).
 The input-validation case `netting-set-mpor-disputes-weekly` (CRR, N = 5)
 expects 28 days.
 
@@ -305,7 +305,7 @@ both regimes, `CCP` included. CRR Art. 285(3) and (5) expressly support adding t
 adjustment; Basel CRE52.51 sets 20 days without expressly adding N − 1.
 The additional Basel adjustment and the inability to apply eligible
 trade-count relief are conservative implementation limitations, documented
-in [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md).
+in [clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md).
 The case `netting-set-mpor-large-weekly-bcbs` (N = 5) expects 24 days.
 
 **The flag is the user's.** The workbook sees only today's trades, not the

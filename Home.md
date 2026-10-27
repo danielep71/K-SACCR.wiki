@@ -6,19 +6,19 @@
 
 [![Regimes](https://img.shields.io/badge/Regimes-EU_CRR_%C2%B7_Basel_CRE52-1f3a5f?style=flat-square)](Basel-vs-CRR)
 [![Excel](https://img.shields.io/badge/Excel-Windows_64--bit-217346?style=flat-square&logo=microsoft-excel&logoColor=white)](Getting-Started)
-[![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)
+[![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)
 [![Regression](https://img.shields.io/badge/Regression-288_cases_%C2%B7_1283_checks-2ea44f?style=flat-square)](Test-Catalogue)
 [![Evidence](https://img.shields.io/badge/Published_checks-CRE99_T01--T14-0969da?style=flat-square)](Validation-Approach)
 [![Scale](https://img.shields.io/badge/Scale-500%2C000_legs_in_under_2_min-1f6feb?style=flat-square)](Getting-Started#-portfolio-size)
-[![License](https://img.shields.io/badge/License-MPL_2.0-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/License-MPL_2.0-2ea44f?style=flat-square)](https://github.com/danielep71/K-SACCR/blob/main/LICENSE)
 
 </div>
 
 > 📌 **Guide, not policy.** The versioned documents in the
-> [repository](https://github.com/danielep71/VBA-SACCR-Toolkit) govern: the
-> [README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md),
-> the [methodology](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md)
-> and [INSTALLATION.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md).
+> [repository](https://github.com/danielep71/K-SACCR) govern: the
+> [README](https://github.com/danielep71/K-SACCR/blob/main/README.md),
+> the [methodology](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md)
+> and [INSTALLATION.md](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md).
 > Where a wiki page differs from them, the repository wins.
 
 K-SACCR calculates the SA-CCR exposure at default of derivative netting sets
@@ -33,7 +33,7 @@ portfolio of **500,000 trade legs** in 1,000 netting sets calculates in
 
 **Status: version 1.0.2 released on 2026-10-23** (tag `v1.0.2`), after 1.0.1
 on 2026-10-18 and 1.0.0 on 2026-10-17. The
-[GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)
+[GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)
 carries the production workbook `K-SACCR_1.0.2.xlsm`, the user manual
 `K-SACCR_User_Manual_1.0.2.pdf` and `SHA256SUMS.txt`; see
 [Getting Started](Getting-Started) to download it or build from source.
@@ -87,11 +87,11 @@ How to build, run and check the workbook.
 
 | Document | Purpose |
 | --- | --- |
-| [README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md) | Overview, quick start, screenshots, test suites |
-| [INSTALLATION.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md) | Building a workbook, the suites, automation entry points |
-| [Methodology](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) | Source register, scope, support matrix, regime differences, traceability |
-| [Clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md) | Client clearing, CCPs and settled-to-market trades: arrangements, input contracts, rules, tests |
-| [EXCEL_EVIDENCE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/EXCEL_EVIDENCE.md) | The Excel evidence record and its validator |
-| [CHANGELOG.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/CHANGELOG.md) | What each release delivers |
-| [Release 1.0.2](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2) | The production workbook, the user manual PDF and `SHA256SUMS.txt` |
-| [Issues](https://github.com/danielep71/VBA-SACCR-Toolkit/issues) | Open work by milestone |
+| [README](https://github.com/danielep71/K-SACCR/blob/main/README.md) | Overview, quick start, screenshots, test suites |
+| [INSTALLATION.md](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md) | Building a workbook, the suites, automation entry points |
+| [Methodology](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) | Source register, scope, support matrix, regime differences, traceability |
+| [Clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md) | Client clearing, CCPs and settled-to-market trades: arrangements, input contracts, rules, tests |
+| [EXCEL_EVIDENCE.md](https://github.com/danielep71/K-SACCR/blob/main/docs/EXCEL_EVIDENCE.md) | The Excel evidence record and its validator |
+| [CHANGELOG.md](https://github.com/danielep71/K-SACCR/blob/main/CHANGELOG.md) | What each release delivers |
+| [Release 1.0.2](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2) | The production workbook, the user manual PDF and `SHA256SUMS.txt` |
+| [Issues](https://github.com/danielep71/K-SACCR/issues) | Open work by milestone |

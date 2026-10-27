@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/EXCEL_EVIDENCE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/EXCEL_EVIDENCE.md), [TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md) and the [methodology › Assumptions and scope](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [docs/EXCEL_EVIDENCE.md](https://github.com/danielep71/K-SACCR/blob/main/docs/EXCEL_EVIDENCE.md), [TEST_CASES.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md) and the [methodology › Assumptions and scope](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#assumptions-and-scope) govern; where this page differs, the repository wins.
 
 A green check mark can mean many different things. This page separates them:
 which evidence exists, what each kind supports and does not, the policy
@@ -53,7 +53,7 @@ behaves as specified, not that a figure is correct.
 
 ## 📜 Accepted policy (v1.0.0, kept in v1.0.1 and v1.0.2)
 
-The policy ([#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)):
+The policy ([#44](https://github.com/danielep71/K-SACCR/issues/44)):
 
 - v1.0.2, like v1.0.0 and v1.0.1, validates rules **only** with the
   `published` values of CRE99, checked against the registered text:
@@ -68,7 +68,7 @@ The policy ([#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44)):
   values, but not numerically validated** in v1.0.2, and the release says so;
   CRR provisions were checked against the registered sources.
 - A later release cross-checks results against a second source:
-  [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)
+  [#100](https://github.com/danielep71/K-SACCR/issues/100)
   (milestone v1.3.0).
 
 The completeness policy in TEST_CASES.md adds: a rule is validated for a
@@ -168,7 +168,7 @@ exactly the source of one commit.
 ## 📍 Where the evidence stands (release 1.0.2)
 
 Release 1.0.2 was certified in Excel at
-[`cfb88e5`](https://github.com/danielep71/VBA-SACCR-Toolkit/commit/cfb88e52d3958d7b0e210e14e8aa46d54492efba),
+[`cfb88e5`](https://github.com/danielep71/K-SACCR/commit/cfb88e52d3958d7b0e210e14e8aa46d54492efba),
 the commit tagged `v1.0.2`, on Excel for Microsoft 365, Version 2608 (Build
 16.0.20326.20072), 64-bit, Windows 11 Enterprise 25H2 x64: compile **PASS**;
 all eight suites **PASS**, each run on its own (288 cases, 1,283 checks); the
@@ -182,11 +182,11 @@ tag message and the release notes record the certification; see
 [Open Items and Limitations](Open-Items-and-Limitations).
 
 Release 1.0.1 was certified at
-[`31222d1`](https://github.com/danielep71/VBA-SACCR-Toolkit/commit/31222d1054cd90e57985efa88c4056f50f59f202)
+[`31222d1`](https://github.com/danielep71/K-SACCR/commit/31222d1054cd90e57985efa88c4056f50f59f202)
 (230 cases, 1,033 checks) with no deviation
-([#308](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/308)).
+([#308](https://github.com/danielep71/K-SACCR/issues/308)).
 
-Release 1.0.0 (`87194e8`, [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46))
+Release 1.0.0 (`87194e8`, [#46](https://github.com/danielep71/K-SACCR/issues/46))
 declared one deviation: its evidence validator rejected the record only
 because the policy at that tag misnamed `TEST_InputValidation`'s first case;
 1.0.1 ships the corrected policy.

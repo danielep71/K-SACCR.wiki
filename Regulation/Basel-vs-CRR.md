@@ -4,12 +4,12 @@
 
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Regimes](https://img.shields.io/badge/Regimes-CRR_%C2%B7_Basel_CRE52-1f3a5f?style=flat-square)](Regulatory-Basis)
-[![Differences](https://img.shields.io/badge/Recorded_differences-8-d97706?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#regime-differences)
+[![Differences](https://img.shields.io/badge/Recorded_differences-8-d97706?style=flat-square)](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#regime-differences)
 [![Cap](https://img.shields.io/badge/Cap-not_a_difference-2ea44f?style=flat-square)](Replacement-Cost-and-Collateral)
 
 </p>
 
-> 📌 **Guide, not policy.** The [regime differences](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#regime-differences) of docs/methodology/README.md govern; the repository defines the implementation specification. Applicable law and official regulatory texts prevail over both the repository and this guide.
+> 📌 **Guide, not policy.** The [regime differences](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#regime-differences) of docs/methodology/README.md govern; the repository defines the implementation specification. Applicable law and official regulatory texts prevail over both the repository and this guide.
 
 K-SACCR calculates every netting set under one of two regimes: `CRR`, the EU
 baseline and default, or `BCBS`, Basel CRE52. Where the texts agree the engine
@@ -18,9 +18,9 @@ locators in both texts before any code depends on it, and a test case shows it.
 This page distinguishes recorded implementation differences, regulatory input requirements, adopted interpretations and unsupported treatments. A shared VBA formula does not establish that the two regimes prescribe identical inputs or eligibility conditions.
 
 **Version scope:** the eight numbered rows and their test catalogue describe `v1.0.2`; the badge counts that recorded inventory, not every possible legal difference. Release 1.0.2 adds no recorded difference: its trade exposures to a CCP and settled-to-market trades follow the same rules in both regimes, and only the QCCP definition follows each regime's text (below). Additional input requirements and limitations are discussed below. Version 1.0.2 was
-released on 2026-10-23 ([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)). The CRR
+released on 2026-10-23 ([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)). The CRR
 side of each row is implemented but, like every CRR rule in v1.0.2, not
-validated against published or independent numerical expected values under the project evidence policy (see [Regulatory Basis](Regulatory-Basis)). This does not mean there are no CRR tests or source checks. The [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md) records every clearing arrangement and its treatment in both regimes.
+validated against published or independent numerical expected values under the project evidence policy (see [Regulatory Basis](Regulatory-Basis)). This does not mean there are no CRR tests or source checks. The [clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md) records every clearing arrangement and its treatment in both regimes.
 
 ---
 
@@ -66,7 +66,7 @@ Results under `BCBS` are not CRR figures, nor any jurisdiction's regulatory figu
 | 8 | Basel: `Margined = N` with negative VM is accepted, with an `INFO` line. CRR: rejected. Classification follows the actual agreement, not the current sign of VM; a one-way agreement must be represented with its real terms, not an invented receive-side threshold | `TEST_InputValidation` `netting-set-unmargined-vm-posted-crr`, `-bcbs` (Basel RC 1,030) |
 
 Every regime difference has a case that shows it, as the
-[completeness policy](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md#completeness-policy)
+[completeness policy](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md#completeness-policy)
 requires; for rows 3 and 4 only the CRR side has a catalogue case. A rejection test confirms an input guard, not a fully supported calculation for the rejected product. All these cases are
 illustrative.
 
@@ -106,7 +106,7 @@ The hypothetical unmargined calculation recomputes RC, the multiplier and the ad
 So `illustrative-posted-vm-cap` gives 40,774,849.35 EUR under both regimes (T16,
 T17), although the fixture has category `regime`. The prototype workbook used
 VM + NICA for the Basel cap and gave a different Basel figure; v1.0.0 corrected
-it ([#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39)). Details
+it ([#39](https://github.com/danielep71/K-SACCR/issues/39)). Details
 and the worked numbers are on
 [Replacement Cost and Collateral](Replacement-Cost-and-Collateral).
 
@@ -170,7 +170,7 @@ contract, aggregation boundaries and the limits on supported credit baskets.
 
 - **Basel client clearing:** the 10-day `CLIENT` floor is the project's
   conservative interpretation of CRE54.2, .8 and .12–.17, documented in
-  [Clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions).
+  [Clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions).
   It must not be described as an unconditional Basel prohibition of five days
   for all client arrangements. A floor is not necessarily the final MPOR.
 - **Basel λ:** CRE52.40 FAQ2 requires the same parameter for IR options in the
@@ -228,10 +228,10 @@ The workbook carries the comparison on its Basel_vs_CRR sheet: for each area,
 the Basel and EU rule, whether they are the same, the effect on numbers, the
 workbook treatment, the tests and the status of the source check.
 
-![Basel_vs_CRR sheet of the workbook](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Basel_vs_CRR.png)
+![Basel_vs_CRR sheet of the workbook](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Basel_vs_CRR.png)
 
 It has 28 numbered rows. In 1.0.2
-([#389](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/389)) eight
+([#389](https://github.com/danielep71/K-SACCR/issues/389)) eight
 rows were completed or qualified (among them the Basel lambda, listed credit
 indices and multi-name positions, the Basel client's 10 days, the CRR basis
 conditions, the sold-option and sold-protection reductions and the cap
@@ -243,7 +243,7 @@ retaken after that revision.
 Column G (same or different) is green when it starts with "Same" and red bold
 otherwise; column K (source check) is black for `VERIFIED` and red bold
 otherwise (conditional formatting,
-[#296](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/296)). The sheet
+[#296](https://github.com/danielep71/K-SACCR/issues/296)). The sheet
 is a summary in the workbook; the methodology's regime-differences table is
 implementation record. A `VERIFIED` source-check cell is not a numerical-validation certificate, and the screenshot is a static illustration rather than evidence that a downloaded workbook contains the latest wording.
 

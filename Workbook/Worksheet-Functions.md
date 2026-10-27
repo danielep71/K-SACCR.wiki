@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/PUBLIC_API.txt](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/PUBLIC_API.txt) and the headers of [`SACCR_Formulas.bas`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/src/modules/SACCR_Formulas.bas) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [docs/PUBLIC_API.txt](https://github.com/danielep71/K-SACCR/blob/main/docs/PUBLIC_API.txt) and the headers of [`SACCR_Formulas.bas`](https://github.com/danielep71/K-SACCR/blob/main/src/modules/SACCR_Formulas.bas) govern; where this page differs, the repository wins.
 
 The module `SACCR_Formulas` is the **only supported API** of K-SACCR: ten
 `SACCR_*` functions that compute the SA-CCR building blocks. The engine calls
@@ -261,14 +261,14 @@ duration start is floored at zero, a non-positive add-on or a positive V − C
 gives a multiplier of 1. Agreement between Excel and VBA is a regression
 check of the implementation, **not** an independent regulatory validation.
 Randomised inputs are planned in
-[#165](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/165) (v1.3.0).
+[#165](https://github.com/danielep71/K-SACCR/issues/165) (v1.3.0).
 
 <details>
 <summary>Screenshot: FormulaTest</summary>
 
 <br>
 
-![FormulaTest sheet: unit tests of the SACCR_ worksheet functions, each with its inputs, the value recomputed with Excel's own functions, the function's value, the relative difference, PASS and the CRE52 or CRR rule](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_FormulaTest.png)
+![FormulaTest sheet: unit tests of the SACCR_ worksheet functions, each with its inputs, the value recomputed with Excel's own functions, the function's value, the relative difference, PASS and the CRE52 or CRR rule](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_FormulaTest.png)
 
 </details>
 

@@ -4,12 +4,12 @@
 
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Regimes](https://img.shields.io/badge/Regimes-CRR_default_%C2%B7_Basel_per_netting_set-1f3a5f?style=flat-square)](Basel-vs-CRR)
-[![Parameters](https://img.shields.io/badge/Parameter_set-CRE52--CRR--2026--10--09-6f42c1?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#parameters)
+[![Parameters](https://img.shields.io/badge/Parameter_set-CRE52--CRR--2026--10--09-6f42c1?style=flat-square)](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#parameters)
 [![Validated](https://img.shields.io/badge/Validated-CRE99_T01--T14_only-0969da?style=flat-square)](Validation-Approach)
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) (regulatory basis, assumptions and scope, support matrix, parameters, traceability) is the project's governing implementation specification. Applicable law and the official regulatory texts prevail over both the repository and this guide. Implementation gaps and conservative choices are identified below.
+> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) (regulatory basis, assumptions and scope, support matrix, parameters, traceability) is the project's governing implementation specification. Applicable law and the official regulatory texts prevail over both the repository and this guide. Implementation gaps and conservative choices are identified below.
 
 This page summarises the project's regulatory basis and implementation policy: which regimes K-SACCR
 calculates, what the first release covers and leaves out, how a run is
@@ -17,21 +17,21 @@ classified against the regulatory parameter set, what counts as validation, and
 what remains the user's responsibility.
 
 **Status at `v1.0.2`:** version 1.0.2 was released on 2026-10-23
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)).
 It implements the clearing work specified in the
-[clearing coverage and accepted decisions](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions):
+[clearing coverage and accepted decisions](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions):
 a clearing member's trade exposures to a CCP, settled-to-market trades, the
 rejection of declared multi-level client structures, and an INFO line on
 Checks for every client-clearing and CCP netting set. Implemented does not
 mean validated: these rules are tested on illustrative values only.
-Statements on later milestones were checked against the README roadmap at
-`v1.0.2`; linked milestones may change.
+Statements on later milestones were checked against the README roadmap on
+`main`; linked milestones may change.
 
 ---
 
 ## ⚖️ Regimes
 
-See [#8](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/8).
+See [#8](https://github.com/danielep71/K-SACCR/issues/8).
 
 | Regime | Identifier | Role |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ See [#8](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/8).
   with no total across regimes.
 - Where the texts agree, the engine has one implementation tagged with both
   rule IDs. Where they differ, the difference is recorded in the methodology's
-  [regime differences](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#regime-differences)
+  [regime differences](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#regime-differences)
   before any code depends on it; see [Basel vs CRR](Basel-vs-CRR).
 
 A Basel example that gives the same number under CRR is not thereby a published
@@ -58,23 +58,23 @@ CRR result: CRE99 Example 5 under CRR (T15) is illustrative.
 ## 🧾 Positions behind the basis
 
 The settled positions, from the methodology's
-[assumptions and scope](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#assumptions-and-scope):
+[assumptions and scope](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#assumptions-and-scope):
 
 | Topic | Position | Issue |
 | --- | --- | --- |
-| Sources | `CRR` uses the consolidated CRR of 26.06.2026 (version 021.001), Delegated Regulation (EU) 2021/931 as amended by (EU) 2025/855, and the interpretative EBA Q&A 2023_6962. `BCBS` uses CRE52 effective 1 January 2023, last updated 5 June 2020; CRE54 supplies the client-clearing and CCP rules, and CRE50 the definition of a QCCP. Articles 4(1)(88)–(91) and 300–311 of the consolidated CRR (`CRR-CCP`) cover exposures to CCPs. See [Regulatory Sources](Regulatory-Sources) for the registered extracts and their limits | [#33](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/33) |
+| Sources | `CRR` uses the consolidated CRR of 26.06.2026 (version 021.001), Delegated Regulation (EU) 2021/931 as amended by (EU) 2025/855, and the interpretative EBA Q&A 2023_6962. `BCBS` uses CRE52 effective 1 January 2023, last updated 5 June 2020; CRE54 supplies the client-clearing and CCP rules, and CRE50 the definition of a QCCP. Articles 4(1)(88)–(91) and 300–311 of the consolidated CRR (`CRR-CCP`) cover exposures to CCPs. See [Regulatory Sources](Regulatory-Sources) for the registered extracts and their limits | [#33](https://github.com/danielep71/K-SACCR/issues/33) |
 | Scope | Supported parts of full SA-CCR only. Declared unsupported structures are rejected where an input and check exist; unsupported characteristics not represented by the input model cannot reliably be detected | #33 |
 | Margined netting sets | In scope, with VM, NICA, threshold, MTA and MPOR as inputs | #33 |
 | Day count | Default: S, E, M and T in years of 365 calendar days (`DaysPerYear`); floors and MPOR converted using 250 business days a year (`BusinessDaysPerYear`); no holiday calendars. These are implementation conventions, not universal regulatory mandates for every contract | #33 |
 | Currency | Amounts are converted into the reporting currency with the FX table on Params, whose rates the user supplies | #33 |
-| Test cases | VBA generated from the JSON test files by a checked tool; cases run through the input sheets | [#44](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/44) |
+| Test cases | VBA generated from the JSON test files by a checked tool; cases run through the input sheets | [#44](https://github.com/danielep71/K-SACCR/issues/44) |
 | Evidence | v1.0.2 validates rules only with the `published` values of CRE99; no `independent` values, which can come only from an external implementation registered as a source; no independent review is required | #44, #410 |
 | Interest-rate aggregation | Basel: formula with offsets or sum of absolute bucket values (`IRBucketOffset`); CRR: formula with offsets only | #33 |
 | Specific treatments | Climatic conditions 18%; no unrated credit sub-class; one other-risks hedging set per identical primary risk driver; inflation as interest rate (`EUR-INFL`); optional reductions for sold options and sold protection not applied | #33 |
-| Cap and one-way agreements | Cap with C = NICA in both regimes; VM held on an unmargined set rejected; VM posted on an unmargined set kept in C under Basel, rejected under CRR | [#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39) |
-| Client clearing | Role `N`, `CM` or `CLIENT`; 5-day floor for `CM` in both regimes and for `CLIENT` under CRR. A BCBS client retains 10 days as a documented conservative interpretation. From 1.0.2, role `MULTI` declares a multi-level client structure, which is rejected, and every `CM` and `CLIENT` set gets an INFO line with its role, floor and rule | #39, [#359](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/359) |
-| CCP trade exposures (from 1.0.2) | Role `CCP`, the clearing member's trade exposure to a CCP, with QCCP status (column R) and retained VM without protected collateral (column S), both required; 10-day MPOR floor in both regimes; with retained VM a per-trade horizon. The EAD stays in the regime's total, with a CCP subtotal on Checks; the risk-weight rule is stated, not applied. Default-fund contributions are not supported | [#112](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/112), [#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400) |
-| Settled-to-market trades (from 1.0.2) | Settlement type `STM` and the next reset date: M is the time to the reset, floored at 10 business days, while S, E and T keep their meaning; rejected in a margined netting set | [#360](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/360) |
+| Cap and one-way agreements | Cap with C = NICA in both regimes; VM held on an unmargined set rejected; VM posted on an unmargined set kept in C under Basel, rejected under CRR | [#39](https://github.com/danielep71/K-SACCR/issues/39) |
+| Client clearing | Role `N`, `CM` or `CLIENT`; 5-day floor for `CM` in both regimes and for `CLIENT` under CRR. A BCBS client retains 10 days as a documented conservative interpretation. From 1.0.2, role `MULTI` declares a multi-level client structure, which is rejected, and every `CM` and `CLIENT` set gets an INFO line with its role, floor and rule | #39, [#359](https://github.com/danielep71/K-SACCR/issues/359) |
+| CCP trade exposures (from 1.0.2) | Role `CCP`, the clearing member's trade exposure to a CCP, with QCCP status (column R) and retained VM without protected collateral (column S), both required; 10-day MPOR floor in both regimes; with retained VM a per-trade horizon. The EAD stays in the regime's total, with a CCP subtotal on Checks; the risk-weight rule is stated, not applied. Default-fund contributions are not supported | [#112](https://github.com/danielep71/K-SACCR/issues/112), [#400](https://github.com/danielep71/K-SACCR/issues/400) |
+| Settled-to-market trades (from 1.0.2) | Settlement type `STM` and the next reset date: M is the time to the reset, floored at 10 business days, while S, E and T keep their meaning; rejected in a margined netting set | [#360](https://github.com/danielep71/K-SACCR/issues/360) |
 | MPOR combinations | The engine uses `2 × (F + N − 1)` after qualifying disputes; large or illiquid sets take `20 + N − 1`, also for `CCP` sets, where the trade-count floor does not apply (a conservative limitation). Under CRR the dispute treatment is conservative when `N > 1`: Art. 285(4) doubles F and Art. 285(5) adds N − 1, giving `2F + N − 1`. See the qualification below | #39 |
 | Margin-agreement structures | Several agreements in one netting set (`MIXED`) or one agreement over several (`SHARED`) are declared and rejected; so is a settled-to-market trade in a margined netting set | #33, #39, #360 |
 
@@ -83,7 +83,7 @@ The settled positions, from the methodology's
 ## 🗂️ First-release scope
 
 What v1.0.2 calculates, in summary. The full
-[support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
+[support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix)
 says how each item is entered.
 
 | Area | Supported |
@@ -91,7 +91,7 @@ says how each item is entered.
 | Method | Supported parts of full SA-CCR under CRR (default) and Basel CRE52, per netting set; exclusions below apply |
 | Asset classes | Interest rate (inflation as `EUR-INFL` and similar), FX, credit, equity, commodity (climatic conditions under CRR); other risks under CRR only |
 | Instruments | Linear trades; European, American, Bermudan and Asian options; CDO tranches and nth-to-default; basis and volatility transactions |
-| Complex trades | Transactions with several risk drivers and option combinations, entered as legs of one economic trade ([#38](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/38)) |
+| Complex trades | Transactions with several risk drivers and option combinations, entered as legs of one economic trade ([#38](https://github.com/danielep71/K-SACCR/issues/38)) |
 | Netting sets | Unmargined and margined; VM, NICA, threshold, MTA; MPOR floors, remargining, disputes, large or illiquid sets, client clearing role; the cap |
 | Clearing (from 1.0.2) | A clearing member's trade exposures to a CCP (role `CCP`), with QCCP status and retained VM; the risk-weight rule stated, not applied |
 | Settlement (from 1.0.2) | Settled-to-market trades in unmargined netting sets, with their next reset date |
@@ -106,20 +106,20 @@ infer an unsupported legal or product characteristic that the user enters as
 an ordinary supported case. In particular, a CCP entered with role `N`, a
 multi-level client structure entered as `CM` or `CLIENT`, or a digital payoff
 entered as ordinary option legs may escape that distinction. The
-[milestones](https://github.com/danielep71/VBA-SACCR-Toolkit/milestones) hold the
+[milestones](https://github.com/danielep71/K-SACCR/milestones) hold the
 current schedule.
 
 | Item | Treatment in v1.0.2 | Planned in |
 | --- | --- | --- |
-| Digital options | No digital instrument; option legs are an ordinary combination (neither the CRR payoff-sized collar nor the Basel cap of the effective notional is applied) | [#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120), v1.4.0 |
-| Simplified SA-CCR (CRR Art. 281) | Cannot be entered | [#107](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/107), v1.5.0 |
-| Original exposure method (CRR Art. 282) | Cannot be entered | [#111](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/111), v1.6.0 |
-| Default-fund contributions to a CCP, their own funds requirements and the cap of CRR Art. 303(2) / CRE54.40 | Cannot be entered. Trade exposures to a CCP are calculated from 1.0.2 (role `CCP`); a CCP entered as an ordinary counterparty with role `N` is calculated as bilateral and cannot be detected | [#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400), v1.10.0 |
+| Digital options | No digital instrument; option legs are an ordinary combination (neither the CRR payoff-sized collar nor the Basel cap of the effective notional is applied) | [#120](https://github.com/danielep71/K-SACCR/issues/120), v1.4.0 |
+| Simplified SA-CCR (CRR Art. 281) | Cannot be entered | [#107](https://github.com/danielep71/K-SACCR/issues/107), v1.5.0 |
+| Original exposure method (CRR Art. 282) | Cannot be entered | [#111](https://github.com/danielep71/K-SACCR/issues/111), v1.6.0 |
+| Default-fund contributions to a CCP, their own funds requirements and the cap of CRR Art. 303(2) / CRE54.40 | Cannot be entered. Trade exposures to a CCP are calculated from 1.0.2 (role `CCP`); a CCP entered as an ordinary counterparty with role `N` is calculated as bilateral and cannot be detected | Outside K-SACCR: [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines) |
 | Multi-level client structures (CRE54.14(3); CRR Art. 305(4)) | Declared with role `MULTI` and rejected; entered as `CM` or `CLIENT`, not detected | Not scheduled |
 | Client trades a clearing member need not reimburse on the CCP's default | Exposure value zero; not entered | — |
-| Securities financing transactions | Cannot be entered | [#113](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/113), v1.8.0 |
-| CVA | Cannot be entered | [#114](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/114), v1.9.0 |
-| Risk-weighted assets | Cannot be entered; for a `CCP` netting set the risk-weight rule is stated on Checks, not applied | [#115](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/115), v1.10.0 |
+| Securities financing transactions | Cannot be entered | Outside K-SACCR: [K-SFTs](https://github.com/danielep71/K-SFTs) |
+| CVA | Cannot be entered | Outside K-SACCR: an engine of its own |
+| Risk-weighted assets | Cannot be entered; for a `CCP` netting set the risk-weight rule is stated on Checks, not applied | Outside K-SACCR: [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines) |
 | Several margin agreements in one netting set; one agreement over several netting sets | Declared `MIXED` or `SHARED`; netting set rejected | Not scheduled |
 | Settled-to-market trades in a margined netting set (CRE52.74; CRR Art. 274(4)) | Netting set rejected: an all-`STM` set is misclassified and a mixed set needs the CRE52.74 treatment, not implemented; a limitation of the engine, not a regulatory prohibition | Not scheduled |
 | Optional reductions for sold options and sold credit protection (CRR Art. 274(5), (7); CRE52.1 FAQ1–2) | Not applied: ordinary treatment is retained, rather than using the optional relief, which gives an EAD not lower than with it (equal where it would not bind). Eligibility for each relief depends on its specific netting, margin and payment conditions | Not scheduled |
@@ -134,7 +134,7 @@ Changing a factor-table row makes a run `WHAT-IF`; it does not establish that
 the full required multi-name treatment has been implemented. The corresponding
 mapping shortcut in the repository methodology needs the same correction.
 
-For clearing, read the [coverage inventory](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md)
+For clearing, read the [coverage inventory](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md)
 alongside this release summary. Its accepted decisions retain the conservative
 BCBS client floor of 10 business days: CRE54.12 expressly grants five days to
 the clearing member, while CRE54.2 and its footnote also address both parties
@@ -165,7 +165,7 @@ implementation policies, not additional numerical validation.
 Every run is compared with the built-in regulatory parameter set
 **`CRE52-CRR-2026-10-09`** (`CORE_Config.REF_SET_ID`), whose values were checked
 against the CRR, `CRR-RTS` Article 5 and the CRE52.72 table on 2026-10-09
-([#41](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/41)).
+([#41](https://github.com/danielep71/K-SACCR/issues/41)).
 
 ### What is compared
 
@@ -221,9 +221,9 @@ and tested on illustrative values in both regimes, from the derivations in
 `tests/derivations/`. Excluded rules remain not
 implemented; the statement does not claim complete CRR coverage. A cross-check
 against a second source is planned
-([#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100)).
+([#100](https://github.com/danielep71/K-SACCR/issues/100)).
 
-The [traceability table](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#traceability)
+The [traceability table](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#traceability)
 uses four statuses: **validated** (a published output of the rule passes in that
 regime), **exercised** (no published output names the rule, but a published
 value that passes depends on it), **not validated** (implemented; any cases are
@@ -263,10 +263,10 @@ stay with the user:
 | Derive the prescribed notional and dates for amortising, leveraged, multi-exchange or resetting trades | Apply the support matrix: time-weighted notional, leverage adjustment or remaining exchanges where required; declare a qualifying settlement-and-reset contract as `STM` with its next reset date, keeping its contractual M, E and T | CRE52.37; CRR Art. 279b, 279c(2) |
 | Enter a lambda for Basel options on negative or near-zero rates or prices | Lambda shift column (Basel); computed under CRR | CRE52.40 FAQ |
 | Supply FX rates; keep the reporting currency's rate at 1 | FX table on Params | Methodology: currency |
-| Keep real portfolio data out of the repository | Fixtures and examples | [tests/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/README.md) |
+| Keep real portfolio data out of the repository | Fixtures and examples | [tests/README.md](https://github.com/danielep71/K-SACCR/blob/main/tests/README.md) |
 
 Settlement must also be distinguished from collateral. From 1.0.2
-([#360](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/360)), a
+([#360](https://github.com/danielep71/K-SACCR/issues/360)), a
 qualifying settled-to-market contract is declared with Settlement type `STM`
 and its next reset date in an unmargined netting set: M in the maturity factor
 is the time to the reset (subject to the 10-business-day floor), while the
@@ -284,4 +284,4 @@ option expiring after it was rejected.
 - [SA-CCR Overview](SA-CCR-Overview) · [Regulatory Sources](Regulatory-Sources) · [Basel vs CRR](Basel-vs-CRR)
 - [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) · [Margining and MPOR](Margining-and-MPOR) · [Potential Future Exposure](Potential-Future-Exposure)
 - [Worked Examples](Worked-Examples) · [Validation Approach](Validation-Approach) · [Open Items and Limitations](Open-Items-and-Limitations) · [Inputs](Inputs)
-- Repository: [clearing coverage and decisions](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md) · [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix) · [parameters](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#parameters) · [traceability](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#traceability)
+- Repository: [clearing coverage and decisions](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md) · [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix) · [parameters](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#parameters) · [traceability](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#traceability)

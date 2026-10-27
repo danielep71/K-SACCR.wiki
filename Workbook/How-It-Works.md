@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** The [methodology](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) owns the calculation rules and [REPOSITORY_STRUCTURE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/REPOSITORY_STRUCTURE.md) the architecture; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The [methodology](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) owns the calculation rules and [REPOSITORY_STRUCTURE.md](https://github.com/danielep71/K-SACCR/blob/main/docs/REPOSITORY_STRUCTURE.md) the architecture; where this page differs, the repository wins.
 
 What happens between pressing **Run SA-CCR** and reading Results, which VBA
 module does what, and how a script can drive the workbook. The formulas
@@ -82,7 +82,7 @@ silent mode). Results never mix two runs.
 | `CORE_Util` | `src/core/` | Internal | Value conversions (text, numbers, ISO dates, Booleans), keyed lookups on a VBA `Collection`, sheet helpers that locate tables through workbook names |
 | `CORE_Export` | `src/core/` | Internal | CSV encoding of the evidence report and its UTF-8 bytes; reads no sheet |
 | `CORE_Reconcile` | `src/core/` | Internal | Comparison of bank figures with Results and TradeCalc; reads no sheet |
-| `SACCR_Formulas` | `src/modules/` | **Public API** | The ten `SACCR_*` worksheet functions, listed in [docs/PUBLIC_API.txt](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/PUBLIC_API.txt) |
+| `SACCR_Formulas` | `src/modules/` | **Public API** | The ten `SACCR_*` worksheet functions, listed in [docs/PUBLIC_API.txt](https://github.com/danielep71/K-SACCR/blob/main/docs/PUBLIC_API.txt) |
 | `M_Main` | `src/workbook/` | Workbook glue | Button macros, silent entry points, status-cell functions, reading and writing the reconciliation sheets and the evidence file |
 | `ThisWorkbook`, `sh*` | `src/workbook/` | Document modules | Only `Option Explicit` |
 | `TEST_*` (11 modules) | `tests/modules/` | Development only | Harness, case runner, generated cases, the suites, `TEST_Suite.Test_RunAll`, and the benchmark `TEST_Benchmark`, which is not a suite (#292) |
@@ -93,7 +93,7 @@ repository records some **known deviations** of the imported prototype engine:
 `CORE_Engine` and `CORE_Util` read and write worksheets from `src/core`,
 `M_Main` is a standard module kept with the workbook glue, and the engine
 calls the public formula module. Separating the engine from Excel I/O is
-planned in [#220](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/220)
+planned in [#220](https://github.com/danielep71/K-SACCR/issues/220)
 (v1.3.0).
 
 ---

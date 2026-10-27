@@ -3,13 +3,13 @@
 <p align="center">
 
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
-[![Sources](https://img.shields.io/badge/Sources-CRR_%C2%B7_CRR--RTS_%C2%B7_CRE50_%C2%B7_CRE52_%C2%B7_CRE54_%C2%B7_CRE99-1f3a5f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#source-register)
-[![Hashes](https://img.shields.io/badge/Copies-SHA--256_registered-2ea44f?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/README.md)
+[![Sources](https://img.shields.io/badge/Sources-CRR_%C2%B7_CRR--RTS_%C2%B7_CRE50_%C2%B7_CRE52_%C2%B7_CRE54_%C2%B7_CRE99-1f3a5f?style=flat-square)](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#source-register)
+[![Hashes](https://img.shields.io/badge/Copies-SHA--256_registered-2ea44f?style=flat-square)](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/sources/README.md)
 [![Evidence](https://img.shields.io/badge/Evidence-Published_%C2%B7_Illustrative-0969da?style=flat-square)](Validation-Approach)
 
 </p>
 
-> 📌 **Guide, not policy.** The [source register](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#source-register) and [docs/methodology/sources/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/README.md) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The [source register](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#source-register) and [docs/methodology/sources/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/sources/README.md) govern; where this page differs, the repository wins.
 
 K-SACCR cites its rules from a fixed set of regulatory texts, each in a
 recorded version, and keeps a copy of each checked version in the repository,
@@ -116,7 +116,7 @@ extract of the official consolidated PDF: page 1, pages 379–417 (Articles
 This entry uses the same consolidated CRR version as `CRR`, with a separate
 extract: page 1, page 22 (including Article 4(1)(88)–(91)) and pages 441–449
 (Articles 300–311). It was added on 2026-10-18 for
-[CLEARING_COVERAGE.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md).
+[CLEARING_COVERAGE.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md).
 
 The coverage analysis distinguishes clearing members, clients, CCP-facing
 netting sets and multi-level arrangements; QCCP status; trade exposures;
@@ -126,7 +126,7 @@ calculated with its rules (role `CCP`): the 10-day MPOR floor (Art. 304(3)(b)),
 the per-trade horizon where the CCP retains VM (Art. 304(3)(d)) and the QCCP
 status of Art. 4(1)(88). Risk weights (Art. 306(1)) are stated on Checks, not
 applied, and default-fund capital (Art. 307–310) and the cap of Art. 303(2)
-are not calculated ([#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400)).
+are not calculated ([#400](https://github.com/danielep71/K-SACCR/issues/400)).
 
 ### 🇪🇺 CRR-RTS, Delegated Regulation (EU) 2021/931
 
@@ -150,7 +150,7 @@ agreement, the replacement cost of the cap follows Article 275(1), and NICA in
 that formula "does not include the variation margin posted or received". The
 repository holds a Markdown transcription of the question, background and
 final answer, with altered layout,
-[EBA_QA_2023_6962.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/EBA_QA_2023_6962.md).
+[EBA_QA_2023_6962.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/sources/EBA_QA_2023_6962.md).
 The final answer is the EBA interpretation; the submitter's question and
 background are not EBA conclusions. An EBA Q&A is non-binding and does not
 replace the CRR. The earlier EBA question
@@ -216,13 +216,13 @@ to the clearing member, while CRE54.14–.17 address the client's treatment.
 K-SACCR retains ten days for the client and five for the clearing member;
 it does not present the ten-day choice as an unqualified rule for every
 cleared product. The rationale and accepted decisions are in the
-[clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions).
+[clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions).
 
 K-SACCR does not determine whether the client eligibility conditions are met
 or calculate the associated risk weights. The user must establish the
 arrangement. See [Margining and MPOR](Margining-and-MPOR),
-[#358](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/358) and
-[#359](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/359).
+[#358](https://github.com/danielep71/K-SACCR/issues/358) and
+[#359](https://github.com/danielep71/K-SACCR/issues/359).
 
 ### 🌐 CRE99 and BCBS 279
 
@@ -241,7 +241,7 @@ See [Worked Examples](Worked-Examples).
 ## 🔐 Copies and hashes
 
 The repository keeps a copy of every checked version in
-[docs/methodology/sources/](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/docs/methodology/sources),
+[docs/methodology/sources/](https://github.com/danielep71/K-SACCR/tree/main/docs/methodology/sources),
 so a citation can be checked without searching for the right version. These are
 documentation copies: the authentic EU texts are those in the Official Journal
 of the European Union, and the authoritative Basel text is the one on bis.org.
@@ -265,7 +265,7 @@ purposes.
 Both CRR extracts were cut from the full consolidated PDF, whose own SHA-256 is
 `6796302ed4213bcba4d4b9b17dc48aefcaf7ef586b875c30c8c71a7689288ecf` (895 pages).
 The addresses each file was retrieved from are in the
-[sources README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/README.md).
+[sources README](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/sources/README.md).
 
 ### ✅ Verifying a copy
 
@@ -304,7 +304,7 @@ correctness or that a newer official version has not been published.
 ## 🏷️ Evidence labels
 
 Every expected value in `tests/expected/` carries exactly one reference class
-([TEST_CASES.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/TEST_CASES.md#reference-classes)).
+([TEST_CASES.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md#reference-classes)).
 Only the first two qualify as numerical-validation references under the
 project's policy. Regression, boundary and rejection tests are evidence too,
 that the software behaves as specified, but not that a figure is correct.
@@ -312,12 +312,12 @@ that the software behaves as specified, but not that a figure is correct.
 | Class | Meaning | In v1.0.2 |
 | --- | --- | --- |
 | **published** | Printed in a registered source, with an exact locator, compared within half a unit of the last printed digit | The 14 CRE99 values T01–T14, all Basel |
-| **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100) |
+| **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/K-SACCR/issues/100) |
 | **illustrative** | Shows a format or a behaviour; not a validated SA-CCR figure | Every other value: T15–T28 and the uncatalogued cases, including every CRR value and the clearing, CCP and settled-to-market values of 1.0.2 |
 
 An illustrative value can come from a hand calculation, from a Python
 implementation that is not in the repository, from a separate derivation in
-[`tests/derivations/`](https://github.com/danielep71/VBA-SACCR-Toolkit/tree/main/tests/derivations)
+[`tests/derivations/`](https://github.com/danielep71/K-SACCR/tree/main/tests/derivations)
 that shares no code with the engine (the clearing, CCP and settled-to-market
 cases), or from the engine's own contract (such as a status). From 1.0.2 no
 independent review is required: a value derived within the project stays
@@ -340,7 +340,7 @@ Basel framework either.
 
 | Item | Status | Consequence |
 | --- | --- | --- |
-| `CRR-RTS` Articles 1–4 (primary risk driver and risk-category mapping) and 6 (long or short position) | Not checked | The engine does not apply them: the user maps each leg of a transaction to its risk category and direction ([#38](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/38)) |
+| `CRR-RTS` Articles 1–4 (primary risk driver and risk-category mapping) and 6 (long or short position) | Not checked | The engine does not apply them: the user maps each leg of a transaction to its risk category and direction ([#38](https://github.com/danielep71/K-SACCR/issues/38)) |
 | Collateral eligibility and haircuts (CRR Art. 276 and the CRR collateral rules, such as Art. 223; the Basel credit risk mitigation framework) | Cited, not checked: the Basel_vs_CRR sheet marks this row `CITED` | Collateral is an input after haircuts; eligibility is the user's |
 | CRE52 provisions beyond the original locator list | Check the traceability table and clearing coverage for their individual status | The clearing analysis also cites settlement/reset provisions, including CRE52.31–.32 and .37(5). A rule ID `CRE52` without a paragraph indicates an unresolved locator, not that all other paragraphs are unchecked |
 | BCBS 279 | Registered and copied; only Example 4 is checked | Every published value is cited from CRE99 |
@@ -376,4 +376,4 @@ changes to the Basel FAQs rather than relying on a retrieval date alone.
 
 - [SA-CCR Overview](SA-CCR-Overview) · [Regulatory Basis](Regulatory-Basis) · [Basel vs CRR](Basel-vs-CRR)
 - [Worked Examples](Worked-Examples) · [Validation Approach](Validation-Approach) · [Test Catalogue](Test-Catalogue)
-- Repository: [clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md) · [source register](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#source-register) · [sources README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/README.md) · [traceability](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#traceability)
+- Repository: [clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md) · [source register](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#source-register) · [sources README](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/sources/README.md) · [traceability](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#traceability)

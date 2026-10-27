@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** The [CHANGELOG](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/CHANGELOG.md), the [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix) and the linked issues govern; issue state can change after this snapshot, and where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The [CHANGELOG](https://github.com/danielep71/K-SACCR/blob/main/CHANGELOG.md), the [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix) and the linked issues govern; issue state can change after this snapshot, and where this page differs, the repository wins.
 
 ---
 
@@ -17,32 +17,32 @@
 
 - **Version 1.0.2 is released.** The annotated tag `v1.0.2` is on commit
   `cfb88e5`, and the
-  [GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)
+  [GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)
   carries the production workbook `K-SACCR_1.0.2.xlsm` (SHA-256
   `1ed00eba852d659b121419846e2c6f1e665ed15353f069bc7ffeea96b8ce4f3f`), the
   user manual `K-SACCR_User_Manual_1.0.2.pdf` and `SHA256SUMS.txt`. Check the
   hash before unblocking the workbook
-  ([INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook)).
+  ([INSTALLATION.md › Released workbook](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#released-workbook)).
 - **What 1.0.2 adds** (clearing coverage and CCP trade exposures): a clearing
   member's trade exposures to a CCP, role `CCP` with the NettingSets columns
   R *QCCP (Y/N)* and S *CCP retains VM, collateral not protected (Y/N)*
-  ([#112](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/112), part
+  ([#112](https://github.com/danielep71/K-SACCR/issues/112), part
   (a)); settled-to-market trades, with the Trades columns AB *Settlement type
   (N/STM)* and AC *Next reset date*, Comment moving to AD
-  ([#360](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/360)); role
+  ([#360](https://github.com/danielep71/K-SACCR/issues/360)); role
   `MULTI`, which rejects a multi-level client structure, and an INFO line on
   Checks for every `CM`, `CLIENT` and `CCP` netting set
-  ([#359](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/359)); a
+  ([#359](https://github.com/danielep71/K-SACCR/issues/359)); a
   light-red highlight of `INVALID` and `INCOMPLETE` rows on Results; and the
   clearing coverage specification
-  ([#358](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/358)) with
+  ([#358](https://github.com/danielep71/K-SACCR/issues/358)) with
   its closing evidence
-  ([#361](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/361)). A
+  ([#361](https://github.com/danielep71/K-SACCR/issues/361)). A
   portfolio entered as in 1.0.1, with the new columns blank, gives the same
   EAD; the new columns change the layout of both input tables (see
   [Getting Started › Moving inputs from 1.0.1](Getting-Started#-moving-inputs-from-101)).
 - Development continues on the
-  [active release branch](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/GOVERNANCE.md#branches);
+  [active release branch](https://github.com/danielep71/K-SACCR/blob/main/docs/GOVERNANCE.md#branches);
   `release/1.0.0`, `release/1.0.1` and `release/1.0.2` are closed. Behaviour on
   the release branch can change until the next release; use the `v1.0.2` tag or
   its workbook for stable results.
@@ -65,7 +65,7 @@
 | Development workbook source round trip | **PASS**: the certified development workbook holds exactly the source of the tag, 35 components, 0 differences, `binding=VERIFIED` |
 | Deviation | A first attempt failed `TEST_MainState` on a recalculation interrupted in the Excel session; it is kept in the evidence. A second attempt on a fresh workbook from the template passed every suite; no code changed between the attempts |
 
-## 🧾 Release 1.0.1 certification — [#308](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/308)
+## 🧾 Release 1.0.1 certification — [#308](https://github.com/danielep71/K-SACCR/issues/308)
 
 | Item | Result at `31222d1` |
 | --- | --- |
@@ -76,15 +76,15 @@
 | Development workbook source round trip | **PASS**: the certified development workbook holds exactly the source of the tag, 35 components, 0 differences, bound to the workbook |
 | Published workbook | Downloaded from the release, hash checked, unblocked and used as a user would: Validate, Run, Clear, save and reopen, an evidence export, and a refused export after an edited output |
 
-## 🧾 Release 1.0.0 certification — [#46](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/46)
+## 🧾 Release 1.0.0 certification — [#46](https://github.com/danielep71/K-SACCR/issues/46)
 
 | Item | Result at `87194e8` |
 | --- | --- |
 | Compile | **PASS** |
 | Full regression | All eight suites **PASS**, each run on its own: 228 cases, 1,001 checks |
 | Release workbook source round trip | **PASS**: `K-SACCR_1.0.0.xlsm` holds exactly the source of the tag, 24 components (7 standard + 17 document), 0 differences |
-| Evidence validator | **Declared deviation**: against the evidence policy at the tag, the validator rejects the record (`EVIDENCE_INVALID`) only because that policy names `TEST_InputValidation`'s first case without the `input-` prefix the suite prints. The same record validates **PASS** against the policy as corrected in [#305](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/305), which ships in 1.0.1 |
-| Supported-size measurements | **Done** ([#291](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/291)): 1,000 to 500,000 legs measured on the Windows 64-bit host, with an inflated UsedRange scenario; see [Getting Started › Portfolio size](Getting-Started#-portfolio-size) |
+| Evidence validator | **Declared deviation**: against the evidence policy at the tag, the validator rejects the record (`EVIDENCE_INVALID`) only because that policy names `TEST_InputValidation`'s first case without the `input-` prefix the suite prints. The same record validates **PASS** against the policy as corrected in [#305](https://github.com/danielep71/K-SACCR/issues/305), which ships in 1.0.1 |
+| Supported-size measurements | **Done** ([#291](https://github.com/danielep71/K-SACCR/issues/291)): 1,000 to 500,000 legs measured on the Windows 64-bit host, with an inflated UsedRange scenario; see [Getting Started › Portfolio size](Getting-Started#-portfolio-size) |
 
 The tag messages and the release notes record these certifications. A fix to a
 released version is published as a new patch release; a published release is
@@ -117,14 +117,15 @@ support matrix:
 
 | Item | Treatment | Planned |
 | --- | --- | --- |
-| Digital options | No digital instrument; option legs of one economic trade are an ordinary combination — neither the CRR payoff-sized collar nor the BCBS cap of the effective notional is applied | [#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120) (v1.4.0) |
+| Digital options | No digital instrument; option legs of one economic trade are an ordinary combination — neither the CRR payoff-sized collar nor the BCBS cap of the effective notional is applied | [#120](https://github.com/danielep71/K-SACCR/issues/120) (v1.4.0) |
 | Optional reductions for sold options and sold credit protection (CRR Art. 274(5), (7); CRE52.1 FAQ1–2) | Not applied, which gives an exposure **not lower** than with them (equal where they would not bind) | — |
 | Several margin agreements in one netting set; one agreement over several netting sets | Declared as `MIXED` / `SHARED` and **rejected** | — |
 | Settled-to-market trades in a margined netting set | The netting set is **rejected** (`INVALID: STM requires unmargined treatment; …`): an all-`STM` set is misclassified, a mixed set needs the CRE52.74 treatment, not implemented | — |
 | Multi-level client structures | Declared with role `MULTI` and **rejected**; entered as `CM` or `CLIENT`, they cannot be detected | — |
 | Risk weights of CCP trade exposures | **Stated** on Checks (2% for a QCCP; the standardised weight, to be determined outside K-SACCR, for a non-qualifying CCP), not applied | — |
-| Default-fund contributions to a CCP, their own funds requirements and the cap of CRR Art. 303(2) / CRE54.40 | Cannot be entered | [#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400) (v1.10.0) |
-| Simplified SA-CCR, original exposure method, SFTs, CVA, RWA | Cannot be entered | #107, #111, #113–#115 (v1.5.0–v1.10.0) |
+| Default-fund contributions to a CCP, their own funds requirements and the cap of CRR Art. 303(2) / CRE54.40 | Cannot be entered | Outside K-SACCR: [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines) |
+| Simplified SA-CCR, original exposure method | Cannot be entered | [#107](https://github.com/danielep71/K-SACCR/issues/107) (v1.5.0), [#111](https://github.com/danielep71/K-SACCR/issues/111) (v1.6.0) |
+| SFTs, CVA, RWA | Cannot be entered | Outside K-SACCR: SFTs in [K-SFTs](https://github.com/danielep71/K-SFTs), RWA in [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines), CVA risk in an engine of its own |
 | The 1904 date system | The run stops | — |
 
 ### Inputs that remain the user's responsibility
@@ -181,24 +182,23 @@ support matrix:
 ## 🗓️ Later milestones
 
 Milestone assignment is planning, not delivery. The
-[milestones](https://github.com/danielep71/VBA-SACCR-Toolkit/milestones)
-hold the current scope; the table follows the README roadmap at `v1.0.2`.
-The v1.0.2 milestone was delivered with this release, with part (a) of #112;
-default-fund contributions to CCPs follow in #400.
+[milestones](https://github.com/danielep71/K-SACCR/milestones)
+hold the current scope; the table follows the README roadmap on `main`.
+The v1.0.2 milestone was delivered with this release, with part (a) of #112.
+K-SACCR's milestones stay with the derivatives exposure value and the
+workbook that produces it. Securities financing transactions are developed
+in [K-SFTs](https://github.com/danielep71/K-SFTs); risk-weighted assets, capital and default-fund contributions to
+CCPs in [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines); CVA risk in an engine of its own.
 
 | Milestone | Scope | Issues |
 | --- | --- | --- |
-| **v1.1.0** | CSV import and staging for Trades and NettingSets; workbook protection | [#206](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/206) CSV contracts and templates · [#207](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/207) deterministic CSV parsing · [#208](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/208) staging worksheets · [#209](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/209) validation linked to Checks · [#210](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/210) corrections and repeatable Validate/Commit · [#211](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/211) atomic commit with rollback · [#420](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/420) protection of cells and structure · [#421](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/421) protection lifecycle for macros · [#422](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/422) protected workflows and maintenance unlock · [#212](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/212) regressions, evidence and docs |
-| **v1.2.0** | Excel Ribbon interface | [#213](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/213) RibbonX tab contract · [#214](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/214) RibbonX XML in the build · [#215](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/215) callbacks · [#216](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/216) command availability · [#217](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/217) remove the sheet buttons after parity · [#218](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/218) certification · [#330](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/330) Home landing page · [#329](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/329) worksheet navigation sidebar · [#357](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/357) Restore Parameter Defaults command |
-| **v1.3.0** | Diagnostics and independent validation | [#220](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/220) engine separated from Excel I/O · [#81](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/81) stable Checks codes · [#100](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/100), [#352](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/352) independent second-source cross-check · [#165](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/165) randomised FormulaTest inputs · [#259](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/259) formatted run report (XLSX or PDF) next to the CSV evidence |
-| **v1.4.0** | Advanced products and FX provenance | [#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120) digital options · [#157](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/157) FX quote import with provenance · [#328](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/328) TARGET holiday calendar |
-| **v1.5.0** | Simplified SA-CCR | [#107](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/107) |
-| **v1.6.0** | Original exposure method | [#111](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/111) |
-| **v1.8.0** | Securities financing transactions | [#113](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/113) |
-| **v1.9.0** | Regulatory CVA risk | [#114](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/114) |
-| **v1.10.0** | Risk-weighted assets and capital; default-fund contributions to CCPs | [#115](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/115) · [#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400) |
-
-v1.7.0 is not used: its scope, exposures to CCPs, was delivered in v1.0.2 ([#112](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/112)), and default-fund contributions moved to v1.10.0 ([#400](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/400)).
+| **v1.1.0** | CSV import and staging for Trades and NettingSets; workbook protection | [#206](https://github.com/danielep71/K-SACCR/issues/206) CSV contracts and templates · [#207](https://github.com/danielep71/K-SACCR/issues/207) deterministic CSV parsing · [#208](https://github.com/danielep71/K-SACCR/issues/208) staging worksheets · [#209](https://github.com/danielep71/K-SACCR/issues/209) validation linked to Checks · [#210](https://github.com/danielep71/K-SACCR/issues/210) corrections and repeatable Validate/Commit · [#211](https://github.com/danielep71/K-SACCR/issues/211) atomic commit with rollback · [#420](https://github.com/danielep71/K-SACCR/issues/420) protection of cells and structure · [#421](https://github.com/danielep71/K-SACCR/issues/421) protection lifecycle for macros · [#422](https://github.com/danielep71/K-SACCR/issues/422) protected workflows and maintenance unlock · [#212](https://github.com/danielep71/K-SACCR/issues/212) regressions, evidence and docs |
+| **v1.2.0** | Excel Ribbon interface | [#213](https://github.com/danielep71/K-SACCR/issues/213) RibbonX tab contract · [#214](https://github.com/danielep71/K-SACCR/issues/214) RibbonX XML in the build · [#215](https://github.com/danielep71/K-SACCR/issues/215) callbacks · [#216](https://github.com/danielep71/K-SACCR/issues/216) command availability · [#217](https://github.com/danielep71/K-SACCR/issues/217) remove the sheet buttons after parity · [#218](https://github.com/danielep71/K-SACCR/issues/218) certification · [#330](https://github.com/danielep71/K-SACCR/issues/330) Home landing page · [#329](https://github.com/danielep71/K-SACCR/issues/329) worksheet navigation sidebar · [#357](https://github.com/danielep71/K-SACCR/issues/357) Restore Parameter Defaults command |
+| **v1.3.0** | Diagnostics and independent validation | [#220](https://github.com/danielep71/K-SACCR/issues/220) engine separated from Excel I/O · [#81](https://github.com/danielep71/K-SACCR/issues/81) stable Checks codes · [#100](https://github.com/danielep71/K-SACCR/issues/100), [#352](https://github.com/danielep71/K-SACCR/issues/352) independent second-source cross-check · [#165](https://github.com/danielep71/K-SACCR/issues/165) randomised FormulaTest inputs · [#259](https://github.com/danielep71/K-SACCR/issues/259) formatted run report (XLSX or PDF) next to the CSV evidence |
+| **v1.4.0** | Advanced products and FX provenance | [#120](https://github.com/danielep71/K-SACCR/issues/120) digital options · [#157](https://github.com/danielep71/K-SACCR/issues/157) FX quote import with provenance · [#328](https://github.com/danielep71/K-SACCR/issues/328) TARGET holiday calendar |
+| **v1.5.0** | Simplified SA-CCR | [#107](https://github.com/danielep71/K-SACCR/issues/107) |
+| **v1.6.0** | Original exposure method | [#111](https://github.com/danielep71/K-SACCR/issues/111) |
+| **v1.7.0** | Standalone Python engine: the full SA-CCR without Excel, with its own reference tests, and a reconciliation of its intermediates and EAD with the workbook's | [#450](https://github.com/danielep71/K-SACCR/issues/450) to [#459](https://github.com/danielep71/K-SACCR/issues/459) |
 
 ---
 

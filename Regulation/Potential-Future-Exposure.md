@@ -4,12 +4,12 @@
 
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Rules](https://img.shields.io/badge/Rules-CRE52.20--.72_%C2%B7_CRR_278--280f_%C2%B7_CRR--RTS_5-1f3a5f?style=flat-square)](Regulatory-Sources)
-[![Asset classes](https://img.shields.io/badge/Asset_classes-IR_%C2%B7_FX_%C2%B7_CR_%C2%B7_EQ_%C2%B7_CO_%C2%B7_OT_(CRR)-6f42c1?style=flat-square)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#parameters)
+[![Asset classes](https://img.shields.io/badge/Asset_classes-IR_%C2%B7_FX_%C2%B7_CR_%C2%B7_EQ_%C2%B7_CO_%C2%B7_OT_(CRR)-6f42c1?style=flat-square)](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#parameters)
 [![Evidence](https://img.shields.io/badge/Evidence-T01--T05%2C_T09%2C_T12--T13_published-0969da?style=flat-square)](Worked-Examples)
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) (supervisory parameters, support matrix and traceability) is the project's governing implementation specification. Applicable law and official regulatory texts prevail over the repository and this guide; input responsibilities and implementation limits are identified below.
+> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) (supervisory parameters, support matrix and traceability) is the project's governing implementation specification. Applicable law and official regulatory texts prevail over the repository and this guide; input responsibilities and implementation limits are identified below.
 
 The potential future exposure (PFE) is the add-on part of the EAD: a
 supervisory measure of potential exposure over the applicable horizon. It is not a forecast of a particular realised path or a separately calculated capital requirement. This
@@ -18,7 +18,7 @@ buckets, hedging sets and asset classes, with every supervisory parameter the
 engine uses.
 
 **Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)).
 The add-on rules and parameters are unchanged from 1.0.1; 1.0.2 changes the
 maturity factor of settled-to-market trades and of trades in a `CCP` netting
 set whose CCP retains VM ([Margining and MPOR](Margining-and-MPOR)).
@@ -71,7 +71,7 @@ on the left is explained on
 [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) (select it
 to open the full-size version):
 
-[![Replacement cost and potential future exposure: on an illustrative value path, RC = V - C at default when it exceeds TH + MTA - NICA, and the PFE is the rise over the MPOR; the add-on is aggregated from trade to hedging set, asset class and netting set; the multiplier falls from 1 towards its 5% floor as collateral exceeds the value of the trades](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_RC_PFE.png)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_RC_PFE.svg)
+[![Replacement cost and potential future exposure: on an illustrative value path, RC = V - C at default when it exceeds TH + MTA - NICA, and the PFE is the rise over the MPOR; the add-on is aggregated from trade to hedging set, asset class and netting set; the multiplier falls from 1 towards its 5% floor as collateral exceeds the value of the trades](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_RC_PFE.png)](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/SACCR_RC_PFE.svg)
 
 ---
 
@@ -110,7 +110,7 @@ the reporting date (S = 0 once the trade has started). For an option on an
 interest-rate or credit instrument, S and E are those of the underlying: a
 swaption's S is its exercise date (the earliest for a Bermudan), and such an
 option without a start date is rejected rather than read as S = 0
-([#40](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/40)). R = 5% and
+([#40](https://github.com/danielep71/K-SACCR/issues/40)). R = 5% and
 the 10-business-day floor (`SDFloorBD`) are the CRR and Basel values. Published
 check: Example 1's 10-year swap, d = **78,694** thousand USD (T01).
 
@@ -142,7 +142,7 @@ it does not derive quantity × price or read an amortisation schedule.
 For FX, the engine checks the entered notional currency but cannot verify
 that the user selected the required leg or the larger converted leg. For
 other risks it does not automatically apply an IR-style duration adjustment.
-See the [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix)
+See the [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix)
 for the one-row input conventions.
 
 ### 📐 Supervisory delta δ
@@ -233,11 +233,11 @@ commodity trade selects its row by asset class and sub-class (for example
 - **One sub-class per reference.** A credit or equity entity, or a commodity,
   given two different sub-classes by two trades of the same netting set makes
   that netting set `INVALID`, so the result cannot depend on row order
-  ([#37](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/37)).
+  ([#37](https://github.com/danielep71/K-SACCR/issues/37)).
 - **Basis and volatility** multiply the factor by `BasisFactor` 0.5 and
   `VolatilityFactor` 5 (CRE52.46–.47; CRR Art. 280).
 
-![Supervisory-factor table on the Params sheet](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Params_Supervisory.png)
+![Supervisory-factor table on the Params sheet](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Params_Supervisory.png)
 
 ---
 
@@ -272,7 +272,7 @@ Trades are bucketed by the end date E of the period they reference:
 | 3 (`>5Y`) | E > 5 years | E > 5 years |
 
 An end date of exactly one year is in bucket 1 under CRR and bucket 2 under
-Basel ([#191](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/191)).
+Basel ([#191](https://github.com/danielep71/K-SACCR/issues/191)).
 With D1, D2, D3 the sums of the effective notionals in each bucket:
 
 $$
@@ -366,7 +366,7 @@ category it depends on (CRR Art. 277(3), mandatory; CRE52.28 where the
 supervisor requires it), and an option combination is split into its options
 (CRR Art. 274(6); CRE52.42(4), CRE52.43). K-SACCR takes such a transaction as
 **legs**: rows sharing an `Economic trade ID`
-([#38](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/38)).
+([#38](https://github.com/danielep71/K-SACCR/issues/38)).
 
 | Rule | If broken |
 | --- | --- |
@@ -381,7 +381,7 @@ forward leg of 10,000 (MtM 30, the MtM leg) and an FX forward leg of 10,000
 (MtM 0) give RC 30, an equity add-on of 32% × 10,000 = **3,200**, an FX add-on
 of 4% × 10,000 = **400** and EAD = 1.4 × (30 + 3,600) = **5,082**. Digital
 options are not supported: option legs are calculated as an ordinary
-combination ([#120](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/120)).
+combination ([#120](https://github.com/danielep71/K-SACCR/issues/120)).
 
 The general PFE formulas above assume the supported margin-agreement
 structure. Multiple agreements in one netting set or a shared agreement

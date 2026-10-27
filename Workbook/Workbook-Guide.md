@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** The template [`src/workbook/SACCR_Template.xlsx`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/src/workbook/SACCR_Template.xlsx) and the [README](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/README.md#how-a-run-works) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The template [`src/workbook/SACCR_Template.xlsx`](https://github.com/danielep71/K-SACCR/blob/main/src/workbook/SACCR_Template.xlsx) and the [README](https://github.com/danielep71/K-SACCR/blob/main/README.md#how-a-run-works) govern; where this page differs, the repository wins.
 
 A map of the workbook built from the template at `v1.0.2`: what each of
 the 16 sheets is for, where its table starts, which buttons it carries, and
@@ -127,7 +127,7 @@ the sheet: the link in D23 jumps to it (README!C114) instead of opening GitHub
 
 <br>
 
-![README sheet in the workbook: the seven How to use steps and the sign and input conventions for direction, sub-class, risk factor, notional, dates, nature and options](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_README_sheet.png)
+![README sheet in the workbook: the seven How to use steps and the sign and input conventions for direction, sub-class, risk factor, notional, dates, nature and options](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_README_sheet.png)
 
 </details>
 
@@ -140,11 +140,11 @@ The three input sheets; every column is described on [Inputs](Inputs).
 
 <br>
 
-![Params sheet: reporting date and currency, alpha, multiplier floor, MPOR floors, IR correlations, default regime and CRR lambda thresholds, each with its CRE52 or CRR reference](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Params.png)
+![Params sheet: reporting date and currency, alpha, multiplier floor, MPOR floors, IR correlations, default regime and CRR lambda thresholds, each with its CRE52 or CRR reference](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Params.png)
 
-![NettingSets sheet: the five CRE99 examples and further illustrative netting sets, with margining, clearing role, MPOR, collateral and regime override columns](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_NettingSets.png)
+![NettingSets sheet: the five CRE99 examples and further illustrative netting sets, with margining, clearing role, MPOR, collateral and regime override columns](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_NettingSets.png)
 
-![Trades sheet: one row per trade leg with netting set, asset class, sub-class, risk factor, instrument, direction, option type, nature, notional, MtM and dates](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Trades.png)
+![Trades sheet: one row per trade leg with netting set, asset class, sub-class, risk factor, instrument, direction, option type, nature, notional, MtM and dates](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Trades.png)
 
 </details>
 
@@ -161,9 +161,9 @@ Checks for everything rejected or assumed. See
 
 <br>
 
-![Results sheet, right part: aggregate add-on, multiplier, PFE, alpha, margined EAD, unmargined cap, EAD, cap applied and status per netting set; two netting sets are INCOMPLETE because trades were rejected](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Results_EAD.png)
+![Results sheet, right part: aggregate add-on, multiplier, PFE, alpha, margined EAD, unmargined cap, EAD, cap applied and status per netting set; two netting sets are INCOMPLETE because trades were rejected](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_EAD.png)
 
-![Checks sheet after the demonstration run: five ERROR lines, three trades excluded with their Trades row and reason, and two netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Checks.png)
+![Checks sheet after the demonstration run: five ERROR lines, three trades excluded with their Trades row and reason, and two netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png)
 
 </details>
 
@@ -193,9 +193,9 @@ rule written with Excel's own functions, with a tolerance in E4. See
 
 <br>
 
-![TestCatalogue sheet: 28 reference tests with area, source, source status, regime, the output cell read, expected value, tolerance, engine value, difference and PASS; summary 28 passed, 0 failed](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_TestCatalogue.png)
+![TestCatalogue sheet: 28 reference tests with area, source, source status, regime, the output cell read, expected value, tolerance, engine value, difference and PASS; summary 28 passed, 0 failed](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_TestCatalogue.png)
 
-![FormulaTest sheet: unit tests of the SACCR_ worksheet functions, each with its inputs, the value recomputed with Excel's own functions, the function's value, the relative difference, PASS and the CRE52 or CRR rule](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_FormulaTest.png)
+![FormulaTest sheet: unit tests of the SACCR_ worksheet functions, each with its inputs, the value recomputed with Excel's own functions, the function's value, the relative difference, PASS and the CRE52 or CRR rule](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_FormulaTest.png)
 
 </details>
 
@@ -217,7 +217,7 @@ wiki explains the differences: [Basel vs CRR](Basel-vs-CRR).
 
 <br>
 
-![Basel_vs_CRR sheet, first 11 comparison rows: for each area the Basel CRE52 rule, the EU CRR rule, whether they differ, the effect on the numbers, the workbook treatment, the tests that cover it and the source check](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Basel_vs_CRR.png)
+![Basel_vs_CRR sheet, first 11 comparison rows: for each area the Basel CRE52 rule, the EU CRR rule, whether they differ, the effect on the numbers, the workbook treatment, the tests that cover it and the source check](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Basel_vs_CRR.png)
 
 </details>
 

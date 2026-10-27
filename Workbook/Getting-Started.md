@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [INSTALLATION.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md) governs; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [INSTALLATION.md](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md) governs; where this page differs, the repository wins.
 
 This page takes you from a fresh clone to a compiled workbook that has run the
 demonstration portfolio and, if you want, the eight test suites. Version
@@ -28,7 +28,7 @@ new layout: see [Moving inputs from 1.0.1](#-moving-inputs-from-101).
 
 ## 📦 Released workbook
 
-The [1.0.2 release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)
+The [1.0.2 release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)
 carries `K-SACCR_1.0.2.xlsm`, a **production** workbook (the template and the
 engine and sheet macros of `src/` at `v1.0.2`, without the test modules, with
 the demonstration portfolio), the user manual `K-SACCR_User_Manual_1.0.2.pdf`
@@ -45,7 +45,7 @@ and `SHA256SUMS.txt`.
    `Unblock-File .\K-SACCR_1.0.2.xlsm`), open it and enable macros.
 
 Then go to step 6, *Run the demonstration portfolio*. Details:
-[INSTALLATION.md › Released workbook](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#released-workbook).
+[INSTALLATION.md › Released workbook](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#released-workbook).
 To run the test suites, build a **development** workbook from source as below.
 
 ---
@@ -66,8 +66,8 @@ To run the test suites, build a **development** workbook from source as below.
 
 ## 🖥️ 1. Supported host
 
-Decided in issue [#4](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/4)
-and recorded in [INSTALLATION.md › Supported hosts](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#supported-hosts):
+Decided in issue [#4](https://github.com/danielep71/K-SACCR/issues/4)
+and recorded in [INSTALLATION.md › Supported hosts](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#supported-hosts):
 
 | Host | Support level |
 | --- | --- |
@@ -91,7 +91,7 @@ COM component or `Scripting.Dictionary` is needed.
 
 Measured on 2026-10-17 with the `TEST_Benchmark` module on the
 supported 64-bit host
-([#291](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/291)):
+([#291](https://github.com/danielep71/K-SACCR/issues/291)):
 synthetic CRR portfolios in netting sets of 500 legs, every leg used and every
 netting set `VALID`.
 
@@ -110,15 +110,15 @@ netting set `VALID`.
   took 1.79 s with the used range inflated to row 105,005, against 0.33 s):
   delete stray rows, not just their contents, and save.
 
-Details: [INSTALLATION.md › Portfolio size](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#portfolio-size).
+Details: [INSTALLATION.md › Portfolio size](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#portfolio-size).
 
 ---
 
 ## 📥 2. Clone and check
 
 ```sh
-git clone https://github.com/danielep71/VBA-SACCR-Toolkit.git
-cd VBA-SACCR-Toolkit
+git clone https://github.com/danielep71/K-SACCR.git
+cd K-SACCR
 git switch --detach v1.0.2
 python tools/check.py
 ```
@@ -127,7 +127,7 @@ All gates must pass; reports go to the ignored `test-results/` folder. The
 gates are static: they never compile VBA or open Excel (see
 [Validation Approach](Validation-Approach)). `v1.0.2` is the released source;
 for current development, switch to the
-[active release branch](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/GOVERNANCE.md#branches)
+[active release branch](https://github.com/danielep71/K-SACCR/blob/main/docs/GOVERNANCE.md#branches)
 instead.
 
 Use a **clone**. Do not use **Code → Download ZIP** (the archive omits
@@ -202,7 +202,7 @@ The same script can be run directly from the repository root, for example
 `.\tools\Sync-SACCR-VBA.ps1 -WorkbookPath "C:\path\to\K-SACCR.xlsm" -Mode Development -IncludeSheets`.
 Full options, including `tools/Sync-SACCR-VBA-Downloads.cmd` for modules
 received outside the repository, are in
-[tools/README.md › Local VBA synchronization](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tools/README.md#local-vba-synchronization).
+[tools/README.md › Local VBA synchronization](https://github.com/danielep71/K-SACCR/blob/main/tools/README.md#local-vba-synchronization).
 
 ## ✋ 4b. Import by hand
 
@@ -272,7 +272,7 @@ demonstration inputs and their EADs did not change.
 
 <br>
 
-![Results sheet after a run of the demonstration portfolio: one row per netting set with regime, margining, trade count, MPOR, V, C, RC, add-ons by asset class, aggregate add-on and multiplier, and TOTAL CRR and TOTAL BCBS rows](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Results_AddOns.png)
+![Results sheet after a run of the demonstration portfolio: one row per netting set with regime, margining, trade count, MPOR, V, C, RC, add-ons by asset class, aggregate add-on and multiplier, and TOTAL CRR and TOTAL BCBS rows](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_AddOns.png)
 
 </details>
 

@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md) (support matrix, regime differences and the note on the cap) is the project's governing implementation specification. Applicable law and the official regulatory texts prevail over the repository and this guide; implementation and validation boundaries are stated below.
+> 📌 **Guide, not policy.** [docs/methodology/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) (support matrix, regime differences and the note on the cap) is the project's governing implementation specification. Applicable law and the official regulatory texts prevail over the repository and this guide; implementation and validation boundaries are stated below.
 
 The replacement cost (RC) measures exposure arising from replacing transactions
 following a counterparty default, as a component of regulatory EAD.
@@ -23,7 +23,7 @@ collateral and variation margin enter them in each regime, the cap on the EAD
 of a margined netting set, and a worked example in which the cap binds.
 
 **Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
-([GitHub Release](https://github.com/danielep71/VBA-SACCR-Toolkit/releases/tag/v1.0.2)).
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)).
 The RC and cap rules are unchanged from 1.0.1.
 
 ---
@@ -47,7 +47,7 @@ this does not mean applying collateral haircuts to trade MtM, TH or MTA.
 
 A blank VM, NICA, threshold or MTA is 0; a negative threshold or MTA, or a
 value that cannot be read, makes the netting set `INVALID`
-([#147](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/147)). A blank is a
+([#147](https://github.com/danielep71/K-SACCR/issues/147)). A blank is a
 zero input, not confirmation that the contractual amount is actually zero.
 
 **Preparing collateral inputs.** Eligibility, haircuts, currency-mismatch
@@ -122,7 +122,7 @@ during the margin period of risk (select it to open the full-size version).
 Its path is schematic: the regulatory PFE is calculated from the add-on and
 multiplier, not measured as the realised rise along this particular path:
 
-[![Replacement cost and potential future exposure: on an illustrative value path, RC = V - C at default when it exceeds TH + MTA - NICA, and the PFE is the rise over the MPOR; the add-on is aggregated from trade to hedging set, asset class and netting set; the multiplier falls from 1 towards its 5% floor as collateral exceeds the value of the trades](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_RC_PFE.png)](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/assets/SACCR_RC_PFE.svg)
+[![Replacement cost and potential future exposure: on an illustrative value path, RC = V - C at default when it exceeds TH + MTA - NICA, and the PFE is the rise over the MPOR; the add-on is aggregated from trade to hedging set, asset class and netting set; the multiplier falls from 1 towards its 5% floor as collateral exceeds the value of the trades](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_RC_PFE.png)](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/SACCR_RC_PFE.svg)
 
 CRE99 Example 5 illustrates the **zero floor**: V = 80, VM = 50, NICA = 150,
 TH = 0 and MTA = 5 (USD thousands, CRE99.80–.82), so V − C = −120 and
@@ -169,7 +169,7 @@ also fall within the margin-agreement definition (Art. 272(7), (7a)).
 
 The following table describes the engine's checks when the user has entered
 `Margined = N`; the engine does not independently verify the contract
-([#39](https://github.com/danielep71/VBA-SACCR-Toolkit/issues/39)):
+([#39](https://github.com/danielep71/K-SACCR/issues/39)):
 
 | Entered on an unmargined netting set | `BCBS` | `CRR` |
 | --- | --- | --- |
@@ -197,7 +197,7 @@ trade is declared with Settlement type `STM` and its next reset date in an
 unmargined netting set; daily variation margin alone is not `STM`, and an
 `STM` trade in a margined netting set makes it `INVALID`. See
 [Margining and MPOR](Margining-and-MPOR) and the
-[settlement and reset coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md#settlement-and-reset)
+[settlement and reset coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#settlement-and-reset)
 for the input contract and its limitations.
 
 ---
@@ -248,7 +248,7 @@ netting set without margin without variation margin:
 - **CRR.** Article 274(3) caps at the exposure of the netting set "not subject
   to any form of margin agreement"; its RC follows Article 275(1), whose NICA
   "does not include the variation margin posted or received"
-  ([EBA Q&A 2023_6962](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/sources/EBA_QA_2023_6962.md),
+  ([EBA Q&A 2023_6962](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/sources/EBA_QA_2023_6962.md),
   final, 15/03/2024; [official EBA answer](https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2023_6962)).
   This is the EBA's non-binding interpretation; the submitter's question and
   proposed interpretation are distinct from that final answer.
@@ -259,7 +259,7 @@ netting set without margin without variation margin:
 
 The prototype workbook used VM + NICA for the Basel cap; from v1.0.0 the
 engine uses NICA only (#39), which is one of the
-[differences from the prototype](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/CHANGELOG.md#differences-from-the-prototype-workbook).
+[differences from the prototype](https://github.com/danielep71/K-SACCR/blob/main/CHANGELOG.md#differences-from-the-prototype-workbook).
 
 ### What the cap is for
 
@@ -274,7 +274,7 @@ less, the margined maturity factor exceeds the unmargined one because of the
 ## 🧮 Worked example: posted VM and a binding cap
 
 The illustrative fixture
-[`illustrative-posted-vm-cap`](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/tests/fixtures/illustrative-posted-vm-cap.json)
+[`illustrative-posted-vm-cap`](https://github.com/danielep71/K-SACCR/blob/main/tests/fixtures/illustrative-posted-vm-cap.json)
 has one margined netting set (daily remargining, threshold and MTA 0, NICA 0)
 that has **posted** 1.3 billion of VM against one short 10-year EUR swap,
 notional 5,845 million, worth −1.1 billion, valued on 2026-09-30. Amounts in
@@ -353,7 +353,7 @@ Whether the CCP retains VM without protecting the collateral changes only
 the maturity factor ([Margining and MPOR](Margining-and-MPOR)). A CCP entered
 as an ordinary counterparty with role `N` is calculated as bilateral and
 cannot be detected. See [Regulatory Basis](Regulatory-Basis) and the
-[clearing coverage](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/CLEARING_COVERAGE.md).
+[clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md).
 
 ---
 

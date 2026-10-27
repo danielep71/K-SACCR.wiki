@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** The [support matrix › Results](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix) and [INSTALLATION.md › Automation entry points](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/INSTALLATION.md#automation-entry-points) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The [support matrix › Results](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix) and [INSTALLATION.md › Automation entry points](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#automation-entry-points) govern; where this page differs, the repository wins.
 
 What **Run SA-CCR** writes, and how to tell whether it still describes the
 inputs. The five output tables are **Results**, **HedgingSets**, **Buckets**,
@@ -104,9 +104,9 @@ Trade exposures to CCPs in this total: 1 of 2 CCP netting set(s) VALID, EAD …;
 
 <br>
 
-![Results sheet after a run, left part: one row per netting set with regime, margining, trade count, MPOR, V, C, RC, add-ons by asset class, aggregate add-on and multiplier, and TOTAL CRR and TOTAL BCBS rows](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Results_AddOns.png)
+![Results sheet after a run, left part: one row per netting set with regime, margining, trade count, MPOR, V, C, RC, add-ons by asset class, aggregate add-on and multiplier, and TOTAL CRR and TOTAL BCBS rows](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_AddOns.png)
 
-![Results sheet after a run, right part: aggregate add-on, multiplier, PFE, alpha, margined EAD, unmargined cap, EAD, cap applied and status per netting set; two netting sets are INCOMPLETE because trades were rejected](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Results_EAD.png)
+![Results sheet after a run, right part: aggregate add-on, multiplier, PFE, alpha, margined EAD, unmargined cap, EAD, cap applied and status per netting set; two netting sets are INCOMPLETE because trades were rejected](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_EAD.png)
 
 </details>
 
@@ -150,9 +150,9 @@ each trade's own, so it can differ between the trades of the set. An `EXCLUDED` 
 
 <br>
 
-![TradeCalc sheet, left part: per trade, netting set, asset class, status, hedging set, bucket, effective supervisory factor, notional and MtM in reporting currency, S, E, M, T, supervisory duration, adjusted notional and supervisory delta](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_TradeCalc_Inputs.png)
+![TradeCalc sheet, left part: per trade, netting set, asset class, status, hedging set, bucket, effective supervisory factor, notional and MtM in reporting currency, S, E, M, T, supervisory duration, adjusted notional and supervisory delta](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_TradeCalc_Inputs.png)
 
-![TradeCalc sheet, right part: per trade, adjusted notional, supervisory delta, unmargined and margined maturity factors, effective notionals, IR bucket, stand-alone add-on, lambda and regime](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_TradeCalc_AddOns.png)
+![TradeCalc sheet, right part: per trade, adjusted notional, supervisory delta, unmargined and margined maturity factors, effective notionals, IR bucket, stand-alone add-on, lambda and regime](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_TradeCalc_AddOns.png)
 
 </details>
 
@@ -179,9 +179,9 @@ driver.
 
 <br>
 
-![HedgingSets sheet: per netting set and hedging set, the IR maturity-bucket effective notionals D1 to D3, systematic and idiosyncratic components, hedging-set add-on, unmargined add-on, basis and supervisory factor](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_HedgingSets.png)
+![HedgingSets sheet: per netting set and hedging set, the IR maturity-bucket effective notionals D1 to D3, systematic and idiosyncratic components, hedging-set add-on, unmargined add-on, basis and supervisory factor](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_HedgingSets.png)
 
-![Buckets sheet: per netting set, hedging set and maturity bucket, entity or commodity type, the trade count, supervisory factor, correlation, effective notionals and entity add-ons, unmargined and margined](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Buckets.png)
+![Buckets sheet: per netting set, hedging set and maturity bucket, entity or commodity type, the trade count, supervisory factor, correlation, effective notionals and entity add-ons, unmargined and margined](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Buckets.png)
 
 </details>
 
@@ -228,7 +228,7 @@ saying that no MPOR floor applies. The risk weight is stated, never applied.
 
 <br>
 
-![Checks sheet after the demonstration run: five ERROR lines, three trades excluded with their Trades row and reason, and two netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Checks.png)
+![Checks sheet after the demonstration run: five ERROR lines, three trades excluded with their Trades row and reason, and two netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png)
 
 </details>
 

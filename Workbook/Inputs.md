@@ -9,7 +9,7 @@
 
 </p>
 
-> 📌 **Guide, not policy.** The [support matrix](https://github.com/danielep71/VBA-SACCR-Toolkit/blob/main/docs/methodology/README.md#support-matrix) of the methodology and the template govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix) of the methodology and the template govern; where this page differs, the repository wins.
 
 The three input sheets, **Params**, **NettingSets** and **Trades**, column by
 column as the template at `v1.0.2` lays them out, with what the engine
@@ -112,7 +112,7 @@ the run. A trade whose asset class and sub-class have no row is rejected
 
 <br>
 
-![Params sheet, supervisory-factor table: per SF_Key the asset class, category, supervisory factor, correlation, supervisory option volatility, commodity hedging set, the regimes it applies to and its CRE52 or CRR reference; the climatic commodity and other-risk rows apply under CRR only](https://raw.githubusercontent.com/danielep71/VBA-SACCR-Toolkit/main/docs/assets/SACCR_Params_Supervisory.png)
+![Params sheet, supervisory-factor table: per SF_Key the asset class, category, supervisory factor, correlation, supervisory option volatility, commodity hedging set, the regimes it applies to and its CRE52 or CRR reference; the climatic commodity and other-risk rows apply under CRR only](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Params_Supervisory.png)
 
 </details>
 
