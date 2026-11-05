@@ -3,9 +3,9 @@
 <p align="center">
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)
-![Tag](https://img.shields.io/badge/Tag-v1.0.2-2ea44f?style=flat-square)
-![Snapshot](https://img.shields.io/badge/Snapshot-2026--10--23-1f3a5f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)
+![Tag](https://img.shields.io/badge/Tag-v1.1.0-2ea44f?style=flat-square)
+![Snapshot](https://img.shields.io/badge/Snapshot-2026--11--05-1f3a5f?style=flat-square)
 
 </p>
 
@@ -13,45 +13,64 @@
 
 ---
 
-## 📍 Status at release 1.0.2 (`v1.0.2`, 2026-10-23)
+## 📍 Status at release 1.1.0 (`v1.1.0`, 2026-11-05)
 
-- **Version 1.0.2 is released.** The annotated tag `v1.0.2` is on commit
-  `cfb88e5`, and the
-  [GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)
-  carries the production workbook `K-SACCR_1.0.2.xlsm` (SHA-256
-  `1ed00eba852d659b121419846e2c6f1e665ed15353f069bc7ffeea96b8ce4f3f`), the
-  user manual `K-SACCR_User_Manual_1.0.2.pdf` and `SHA256SUMS.txt`. Check the
+- **Version 1.1.0 is released.** The annotated tag `v1.1.0` is on commit
+  `9cc3898`, and the
+  [GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)
+  carries the production workbook `K-SACCR_1.1.0.xlsm` (SHA-256
+  `a011fb5aea9b0938ad9ded8b89ff2318cc10f5ce0f7f96557e1cc12ebd5f908d`), the
+  user manual `K-SACCR_User_Manual_1.1.0.pdf` and `SHA256SUMS.txt`. Check the
   hash before unblocking the workbook
   ([INSTALLATION.md › Released workbook](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#released-workbook)).
-- **What 1.0.2 adds** (clearing coverage and CCP trade exposures): a clearing
-  member's trade exposures to a CCP, role `CCP` with the NettingSets columns
-  R *QCCP (Y/N)* and S *CCP retains VM, collateral not protected (Y/N)*
-  ([#112](https://github.com/danielep71/K-SACCR/issues/112), part
-  (a)); settled-to-market trades, with the Trades columns AB *Settlement type
-  (N/STM)* and AC *Next reset date*, Comment moving to AD
-  ([#360](https://github.com/danielep71/K-SACCR/issues/360)); role
-  `MULTI`, which rejects a multi-level client structure, and an INFO line on
-  Checks for every `CM`, `CLIENT` and `CCP` netting set
-  ([#359](https://github.com/danielep71/K-SACCR/issues/359)); a
-  light-red highlight of `INVALID` and `INCOMPLETE` rows on Results; and the
-  clearing coverage specification
-  ([#358](https://github.com/danielep71/K-SACCR/issues/358)) with
-  its closing evidence
-  ([#361](https://github.com/danielep71/K-SACCR/issues/361)). A
-  portfolio entered as in 1.0.1, with the new columns blank, gives the same
-  EAD; the new columns change the layout of both input tables (see
-  [Getting Started › Moving inputs from 1.0.1](Getting-Started#-moving-inputs-from-101)).
+- **What 1.1.0 adds** (CSV import, staging and workbook protection): version 1
+  of the Trades and NettingSets CSV contract with its blank templates
+  ([#206](https://github.com/danielep71/K-SACCR/issues/206)); the workbook's
+  CSV reader ([#207](https://github.com/danielep71/K-SACCR/issues/207)); the
+  staging sheets `Import_NettingSets` and `Import_Trades`
+  ([#208](https://github.com/danielep71/K-SACCR/issues/208)); **Validate
+  staging**, with its findings on Checks under the new Origin column `IMPORT`
+  ([#209](https://github.com/danielep71/K-SACCR/issues/209)), and the
+  staging status `OUT OF DATE`
+  ([#210](https://github.com/danielep71/K-SACCR/issues/210)); **Commit
+  import**, which replaces whole input sheets and puts them back on a failure
+  ([#211](https://github.com/danielep71/K-SACCR/issues/211)); the import
+  specification, one HTML page exported from the workbook
+  ([#473](https://github.com/danielep71/K-SACCR/issues/473)); and the
+  protection of every sheet and of the workbook structure, without a
+  password, with a maintenance unlock
+  ([#420](https://github.com/danielep71/K-SACCR/issues/420)–[#422](https://github.com/danielep71/K-SACCR/issues/422)).
+  The integration and release evidence are recorded in
+  [#212](https://github.com/danielep71/K-SACCR/issues/212). The SA-CCR
+  calculation and the input columns are unchanged: a portfolio entered as in
+  1.0.2 gives the same EAD (see
+  [Getting Started › Moving inputs from 1.0.2](Getting-Started#-moving-inputs-from-102)).
 - Development continues on the
   [active release branch](https://github.com/danielep71/K-SACCR/blob/main/docs/GOVERNANCE.md#branches);
-  `release/1.0.0`, `release/1.0.1` and `release/1.0.2` are closed. Behaviour on
-  the release branch can change until the next release; use the `v1.0.2` tag or
-  its workbook for stable results.
+  `release/1.0.0`, `release/1.0.1` and `release/1.0.2` are deleted, and their
+  tags and release assets keep the published history. Behaviour on the release
+  branch can change until the next release; use the `v1.1.0` tag or its
+  workbook for stable results.
 - The engine implements EU CRR and Basel CRE52; only Basel rules covered by a
   published CRE99 output are **validated** (T01–T14). CRR rules, and the
   client-clearing, CCP and settled-to-market rules of both regimes, are
   implemented and tested against illustrative values, not validated.
 
 ---
+
+## 🧾 Release 1.1.0 certification — [#212](https://github.com/danielep71/K-SACCR/issues/212)
+
+| Item | Result at `9cc3898` |
+| --- | --- |
+| Host | Excel Version 16.0.20430.20180 (build 20430), 64-bit, Windows 11 Enterprise (build 26200) x64 |
+| Method | One command, `tools/Certify-SACCR.ps1` ([#535](https://github.com/danielep71/K-SACCR/issues/535)) |
+| Compile | **PASS** |
+| Full regression | The harness and the nine suites **PASS**, each run on its own, then `Test_RunAll`: 10/10, 453 cases, 1,855 checks |
+| Evidence validator | **PASS** |
+| Workbook protection | The 14 manual protection checks on a production build, run by `tools/Check-SACCR-Protection.ps1`: 14/14 **PASS** |
+| Release workbook source round trip | **PASS**: `K-SACCR_1.1.0.xlsm` (production) holds exactly the source of the tag, 29 components, 0 differences, `binding=VERIFIED` |
+| Development workbook source round trip | **PASS**: the certified development workbook holds exactly the source of the tag, 42 components, 0 differences, `binding=VERIFIED` |
+| Deviation | The certification of an earlier candidate, `a8787c9`, failed: in `Test_RunAll`, `TEST_MainState` had two runs refused on one unfinished recalculation reading; that bundle is kept in the evidence. [#571](https://github.com/danielep71/K-SACCR/issues/571) retries the recalculation up to three times; the released candidate includes it and passed every gate |
 
 ## 🧾 Release 1.0.2 certification
 
@@ -105,12 +124,13 @@ support matrix:
   from the derivations in `tests/derivations/`. There are no `independent`
   expected values; they can come only from an external implementation
   registered as a source (#100).
-- No automated check compiles VBA or runs Excel; Excel evidence is manual and
-  covers one **64-bit Windows** host. 32-bit is best effort and untested;
-  Excel for Mac and for the web are not supported.
+- No automated check in CI compiles VBA or runs Excel. Excel evidence is
+  recorded on one **64-bit Windows** host, by one command run by a person at
+  that host (`tools/Certify-SACCR.ps1`) or by the manual procedure. 32-bit is
+  best effort and untested; Excel for Mac and for the web are not supported.
 - Portfolio size: 500,000 legs calculated in under two minutes on one host;
-  the Trades dropdowns and validation cover rows 5 to 5,000 only, and an
-  inflated used range slows every run
+  the dropdowns and validation cover Trades rows 5 to 5,000 and NettingSets
+  rows 7 to 206 only, and an inflated used range slows every run
   ([portfolio size](Getting-Started#-portfolio-size)).
 
 ### Not calculated
@@ -123,10 +143,38 @@ support matrix:
 | Settled-to-market trades in a margined netting set | The netting set is **rejected** (`INVALID: STM requires unmargined treatment; …`): an all-`STM` set is misclassified, a mixed set needs the CRE52.74 treatment, not implemented | — |
 | Multi-level client structures | Declared with role `MULTI` and **rejected**; entered as `CM` or `CLIENT`, they cannot be detected | — |
 | Risk weights of CCP trade exposures | **Stated** on Checks (2% for a QCCP; the standardised weight, to be determined outside K-SACCR, for a non-qualifying CCP), not applied | — |
-| Default-fund contributions to a CCP, their own funds requirements and the cap of CRR Art. 303(2) / CRE54.40 | Cannot be entered | Outside K-SACCR: [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines) |
+| Default-fund contributions to a CCP, their own funds requirements and the cap of CRR Art. 303(2) / CRE54.40 | Cannot be entered | Outside K-SACCR |
 | Simplified SA-CCR, original exposure method | Cannot be entered | [#107](https://github.com/danielep71/K-SACCR/issues/107) (v1.5.0), [#111](https://github.com/danielep71/K-SACCR/issues/111) (v1.6.0) |
-| SFTs, CVA, RWA | Cannot be entered | Outside K-SACCR: SFTs in [K-SFTs](https://github.com/danielep71/K-SFTs), RWA in [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines), CVA risk in an engine of its own |
+| SFTs, CVA, RWA | Cannot be entered | Outside K-SACCR |
 | The 1904 date system | The run stops | — |
+
+### CSV import and protection
+
+- **A commit replaces whole sheets.** **Commit import** replaces
+  NettingSets, Trades or both with the staged rows of a `VALID` validation:
+  there is no merge and no update by key, so a partial file removes every row
+  it does not hold. An input sheet whose staging sheet holds no rows is left
+  as it is. Rows with findings are never committed, a commit calculates
+  nothing, and **Undo** cannot take it back.
+- Only NettingSets and Trades are imported, from files of contract version
+  1. Params, the bank figures and the reconciliation settings are entered on
+  their sheets, and the workbook writes blank templates, not CSV files of the
+  inputs it holds. Other CSV dialects, such as Excel's own CSV save with
+  commas between fields, decimal commas or local dates, are rejected.
+- An import holds at most 10,000 netting sets and 100,000 legs, in files of
+  at most 128 MiB. Loading, validating and committing files at these limits
+  has not been timed.
+- Staged rows cannot be deleted on the protected staging sheets; a staging
+  sheet is emptied by importing a header-only file. **Validate staging**
+  leaves some rules to the calculation's own validation at the next run, so
+  a committed portfolio can still have `INVALID` netting sets and excluded
+  trades.
+- The protection has no password and prevents accidental edits only. On a
+  protected sheet, rows and columns cannot be deleted, and columns cannot be
+  inserted, resized or formatted; filtering works only on Trades and
+  Basel_vs_CRR, through their existing AutoFilter. A locked value, such as a
+  reference parameter on Params, is changed only by a deliberate maintenance
+  unlock.
 
 ### Inputs that remain the user's responsibility
 
@@ -169,11 +217,16 @@ support matrix:
 ### Workbook behaviour to keep in mind
 
 - `INVALID` and `INCOMPLETE` netting sets have **no EAD** (their rows are
-  highlighted in light red from 1.0.2); the totals cover each regime's
+  highlighted in light red); the totals cover each regime's
   `VALID` sets only and are never added across regimes. CCP trade exposures
   stay in their regime's total; Checks gives their share.
-- A workbook built from a 1.0.1 template stops at the header check with the
-  1.0.2 VBA: rebuild it from the new template.
+- A workbook built from a 1.0.2 or earlier template has no staging sheets,
+  no Origin column on Checks and no protection: rebuild it from the 1.1.0
+  template ([moving inputs from 1.0.2](Getting-Started#-moving-inputs-from-102)).
+- After **Validate staging**, Checks shows the staging findings, not the
+  run's checks, and the evidence export refuses until the next **Run
+  SA-CCR**. After **Commit import**, Results reads `OUT OF DATE` until the
+  next run.
 - The synchronizer changes code only; a template change needs a rebuild.
 - A comparison with a bank's figures is not independent validation.
 
@@ -184,15 +237,14 @@ support matrix:
 Milestone assignment is planning, not delivery. The
 [milestones](https://github.com/danielep71/K-SACCR/milestones)
 hold the current scope; the table follows the README roadmap on `main`.
-The v1.0.2 milestone was delivered with this release, with part (a) of #112.
-K-SACCR's milestones stay with the derivatives exposure value and the
-workbook that produces it. Securities financing transactions are developed
-in [K-SFTs](https://github.com/danielep71/K-SFTs); risk-weighted assets, capital and default-fund contributions to
-CCPs in [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines); CVA risk in an engine of its own.
+The v1.1.0 milestone was delivered with this release. K-SACCR's milestones
+stay with the derivatives exposure value and the workbook that produces it.
+Securities financing transactions, risk-weighted assets and capital,
+default-fund contributions to CCPs and CVA risk are outside K-SACCR and on no
+milestone of its roadmap.
 
 | Milestone | Scope | Issues |
 | --- | --- | --- |
-| **v1.1.0** | CSV import and staging for Trades and NettingSets; workbook protection | [#206](https://github.com/danielep71/K-SACCR/issues/206) CSV contracts and templates · [#207](https://github.com/danielep71/K-SACCR/issues/207) deterministic CSV parsing · [#208](https://github.com/danielep71/K-SACCR/issues/208) staging worksheets · [#209](https://github.com/danielep71/K-SACCR/issues/209) validation linked to Checks · [#210](https://github.com/danielep71/K-SACCR/issues/210) corrections and repeatable Validate/Commit · [#211](https://github.com/danielep71/K-SACCR/issues/211) atomic commit with rollback · [#420](https://github.com/danielep71/K-SACCR/issues/420) protection of cells and structure · [#421](https://github.com/danielep71/K-SACCR/issues/421) protection lifecycle for macros · [#422](https://github.com/danielep71/K-SACCR/issues/422) protected workflows and maintenance unlock · [#212](https://github.com/danielep71/K-SACCR/issues/212) regressions, evidence and docs |
 | **v1.2.0** | Excel Ribbon interface | [#213](https://github.com/danielep71/K-SACCR/issues/213) RibbonX tab contract · [#214](https://github.com/danielep71/K-SACCR/issues/214) RibbonX XML in the build · [#215](https://github.com/danielep71/K-SACCR/issues/215) callbacks · [#216](https://github.com/danielep71/K-SACCR/issues/216) command availability · [#217](https://github.com/danielep71/K-SACCR/issues/217) remove the sheet buttons after parity · [#218](https://github.com/danielep71/K-SACCR/issues/218) certification · [#330](https://github.com/danielep71/K-SACCR/issues/330) Home landing page · [#329](https://github.com/danielep71/K-SACCR/issues/329) worksheet navigation sidebar · [#357](https://github.com/danielep71/K-SACCR/issues/357) Restore Parameter Defaults command |
 | **v1.3.0** | Diagnostics and independent validation | [#220](https://github.com/danielep71/K-SACCR/issues/220) engine separated from Excel I/O · [#81](https://github.com/danielep71/K-SACCR/issues/81) stable Checks codes · [#100](https://github.com/danielep71/K-SACCR/issues/100), [#352](https://github.com/danielep71/K-SACCR/issues/352) independent second-source cross-check · [#165](https://github.com/danielep71/K-SACCR/issues/165) randomised FormulaTest inputs · [#259](https://github.com/danielep71/K-SACCR/issues/259) formatted run report (XLSX or PDF) next to the CSV evidence |
 | **v1.4.0** | Advanced products and FX provenance | [#120](https://github.com/danielep71/K-SACCR/issues/120) digital options · [#157](https://github.com/danielep71/K-SACCR/issues/157) FX quote import with provenance · [#328](https://github.com/danielep71/K-SACCR/issues/328) TARGET holiday calendar |

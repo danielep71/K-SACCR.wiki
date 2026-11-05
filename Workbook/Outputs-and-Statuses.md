@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Statuses](https://img.shields.io/badge/Statuses-VALID_%C2%B7_INVALID_%C2%B7_INCOMPLETE_%C2%B7_NO_TRADES-1f3a5f?style=flat-square)
 ![Totals](https://img.shields.io/badge/Totals-one_per_regime-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)
 
 </p>
 
@@ -15,7 +15,10 @@ What **Run SA-CCR** writes, and how to tell whether it still describes the
 inputs. The five output tables are **Results**, **HedgingSets**, **Buckets**,
 **TradeCalc** and **Checks**. Every operation (run, validate, clear) empties
 them first, so a stopped or validation-only run can never leave earlier
-results looking current.
+results looking current. **Validate staging** (from 1.1.0) rewrites Checks
+only. From 1.1.0 every output sheet is protected: none of its cells can be
+typed into, pasted into or cleared, while the macros still write them (see
+[Workbook Guide › Protection](Workbook-Guide#-protection)).
 
 ---
 
@@ -189,7 +192,10 @@ driver.
 
 ## 🚩 Checks
 
-Header in row 5: **Severity**, **Sheet**, **Row**, **Reference**, **Message**.
+Header in row 5: **Severity**, **Sheet**, **Row**, **Reference**, **Message**,
+and from 1.1.0 **Origin** (column H). Origin is `RUN` for the lines of
+**Run SA-CCR** and **Validate inputs**, and `IMPORT` for those of
+**Validate staging**, which replace them.
 
 | Severity | Meaning | Examples |
 | --- | --- | --- |
@@ -223,14 +229,65 @@ with QCCP blank or invalid, `Trade exposure to a CCP of unknown QCCP status`
 and no risk-weight rule. An unmargined `CM`, `CLIENT` or `CCP` set gets a line
 saying that no MPOR floor applies. The risk weight is stated, never applied.
 
+**IMPORT lines (from 1.1.0).** A staging validation writes an `INFO` summary
+first, with its time and the rows and errors of each staging sheet, for
+example:
+
+```text
+Staging validation <yyyy-mm-dd hh:mm:ss>: Import_NettingSets 3 rows, 0 errors; Import_Trades 5 rows, 0 errors, against the netting sets on Import_NettingSets. No issues found. Nothing was copied to NettingSets or Trades; Run SA-CCR writes the checks of a run here again.
+```
+
+Then one `ERROR` line per finding, in bold, with its sheet and row, a link in
+**Reference** that leads to its cell, and its code, column, text and CSV line
+in **Message**. Every finding is an error; at most 10,000 are listed and the
+summary gives the full count. The codes are stable and start with `CSV-`:
+
+| Group | Codes |
+| --- | --- |
+| Structural (Import CSV loads nothing) | `CSV-ENCODING`, `CSV-SYNTAX`, `CSV-EMPTY`, `CSV-DELIMITER`, `CSV-HEADER-DUPLICATE`, `CSV-HEADER-MISSING`, `CSV-HEADER-UNKNOWN`, `CSV-FIELD-COUNT`, `CSV-TOO-MANY-RECORDS`, `CSV-TOO-LARGE` |
+| Values of a record | `CSV-BLANK-RECORD`, `CSV-REQUIRED`, `CSV-TYPE`, `CSV-RANGE`, `CSV-ALLOWED`, `CSV-LENGTH`, `CSV-FORMULA`, `CSV-DUPLICATE-KEY`, `CSV-RESERVED-KEY`, `CSV-ROW-RULE` |
+| Between records | `CSV-NETTING-SET-UNKNOWN`, `CSV-ECON-MTM-LEG`, `CSV-ECON-MTM-VALUE`, `CSV-ECON-NETTING-SET`, `CSV-ECON-SETTLEMENT`, `CSV-ECON-ASSET-CLASS` |
+| Against Params (staging validation only) | `CSV-CONTEXT-PARAMS`, `CSV-CONTEXT-MATURED`, `CSV-CONTEXT-EXPIRED`, `CSV-CONTEXT-RESET`, `CSV-CONTEXT-CURRENCY`, `CSV-CONTEXT-PAIR`, `CSV-CONTEXT-FACTOR`, `CSV-CONTEXT-REGIME` |
+
+The meaning of each code is in the import specification page and in
+[CSV_CONTRACT.md](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/CSV_CONTRACT.md) (Findings).
+IMPORT lines leave Results and the run fingerprints as they are, but Checks
+no longer shows the checks of the last run: until the next **Run SA-CCR**,
+`ResultsStatus()` reads `EDITED` and **Export evidence** refuses.
+
 <details>
-<summary>Screenshot: Checks after the demonstration run</summary>
+<summary>Screenshot: Checks after the demonstration run (taken before 1.1.0, without the Origin column)</summary>
 
 <br>
 
 ![Checks sheet after the demonstration run: five ERROR lines, three trades excluded with their Trades row and reason, and two netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png)
 
 </details>
+
+---
+
+## 🧺 Staging statuses
+
+From 1.1.0 each staging sheet, `Import_NettingSets` and `Import_Trades`,
+shows its status in D7, under the source file (D4), the load time (D5) and
+the record count (D6). The cells are locked; the macros write them.
+
+| Status | Meaning |
+| --- | --- |
+| `EMPTY` | Nothing has been loaded (as the template ships) |
+| `LOADED` | A file was loaded and nothing on the sheet changed since; a header-only file reads `LOADED` with 0 records |
+| `EDITED` | A staged cell was changed after the last load, validation or commit |
+| `VALID` | The last **Validate staging** found nothing on this sheet |
+| `INVALID` | The last **Validate staging** found at least one finding on this sheet, listed on Checks |
+| `OUT OF DATE` | The sheet read `VALID`, but a staged row, `NettingSets`, `Trades` or Params changed since. Shown when the sheet is activated; it reads `VALID` again if the change is undone |
+| `COMMITTED` | **Commit import** wrote the sheet's rows to its input sheet; the rows stay as a record of what was loaded |
+
+The status is for the user. **Commit import** does not rely on it: it checks
+itself that a validation without findings still matches the staged rows, the
+input sheets and Params, so a `VALID` saved with the workbook is never enough
+to commit. A commit uses the validation up: committing again needs a new
+one. The staging sheets are not inputs of a run, so loading, editing or
+validating them leaves Results C5 as it is.
 
 ---
 
@@ -258,7 +315,8 @@ Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic 
 ```
 
 The figures are those the repository records for the demonstration run of a
-workbook built from the 1.0.2 template (the 1.0.1 release workbook showed
+workbook built from the 1.0.2 template, and still in 1.1.0, which changes no
+input (the 1.0.1 release workbook showed
 `inputs 7B68D18F`: the headers of the new input columns are part of the
 fingerprint); the time and duration change at every run. The withheld netting sets are split
 by regime, for example `BCBS 1, CRR 1` (#276). Other forms:
@@ -271,8 +329,8 @@ by regime, for example `BCBS 1, CRR 1` (#276). Other forms:
 | C5 reads | `ResultsStatus()` | Meaning |
 | --- | --- | --- |
 | `Inputs unchanged since the last run (inputs XXXXXXXX); outputs are checked when evidence is exported` (1.0.0: `Results current (inputs XXXXXXXX)`) | `CURRENT` | The inputs equal those of the last completed run, and the outputs are still those it wrote |
-| The same as `CURRENT` | `EDITED` (from 1.0.1) | The inputs are unchanged, but an output cell on Results, Checks or a reconciliation sheet was changed after the run |
-| `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.` (red) | `STALE` | An input changed after the run |
+| The same as `CURRENT` | `EDITED` (from 1.0.1) | The inputs are unchanged, but an output cell on Results, Checks or a reconciliation sheet was changed after the run, or (from 1.1.0) **Validate staging** rewrote Checks |
+| `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.` (red) | `STALE` | An input changed after the run, also through **Commit import** (from 1.1.0) |
 | `No results: press Run SA-CCR.` | `NONE` | No valid completed run |
 | `Status unavailable: <reason>` | (raises `ERR_PARAMS_LAYOUT`) | A Params workbook name is missing or broken |
 
@@ -296,7 +354,9 @@ recompute their fingerprint after every edit, for every row of a large
 portfolio. An output cell changed by hand after the run is reported by
 `ResultsStatus()` as `EDITED` (from 1.0.1), and the evidence export refuses it
 (see [Reconciliation and Evidence](Reconciliation-and-Evidence)). When an
-input changed as well, `ResultsStatus()` says `STALE`.
+input changed as well, `ResultsStatus()` says `STALE`. From 1.1.0 the output
+sheets are protected, so an output cell changes by hand only after a
+maintenance unlock; the protection does not replace this check.
 
 A completed run also stores the **output fingerprint** in the hidden name
 **`SACCR_RunOutputs`**: the run summary, the reconciliation summaries and

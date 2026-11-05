@@ -17,11 +17,12 @@ page follows it from the multiplier down to each trade, then back up through
 buckets, hedging sets and asset classes, with every supervisory parameter the
 engine uses.
 
-**Status at `v1.0.2`:** version 1.0.2, released on 2026-10-23
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)).
-The add-on rules and parameters are unchanged from 1.0.1; 1.0.2 changes the
+**Status at `v1.1.0`:** version 1.1.0, released on 2026-11-05
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)).
+The add-on rules and parameters are unchanged from 1.0.1; 1.0.2 changed the
 maturity factor of settled-to-market trades and of trades in a `CCP` netting
-set whose CCP retains VM ([Margining and MPOR](Margining-and-MPOR)).
+set whose CCP retains VM ([Margining and MPOR](Margining-and-MPOR)), and
+1.1.0 changes no calculation.
 Parameter values as checked on 2026-10-09 and built into the parameter set
 `CRE52-CRR-2026-10-09`.
 
@@ -404,7 +405,7 @@ leaving the declaration blank does not establish eligibility.
 | Climatic conditions, other risks | — | Not validated (T24–T27, illustrative) |
 | Equity add-on and option delta in client-clearing and settled-to-market cases (from 1.0.2) | Not validated (`illustrative-clearing-*-listed`, `illustrative-settled-to-market-*`) | Not validated (the same cases) |
 
-The statuses refer to the tests adopted in the v1.0.2 catalogue; they do
+The statuses refer to the tests adopted in the v1.1.0 catalogue; they do
 not certify every product, input convention or parameter combination.
 Published values are rounded: retain full precision in intermediate
 calculations. Numerical checks do not validate the user's risk mapping,

@@ -9,11 +9,11 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [docs/EXCEL_EVIDENCE.md](https://github.com/danielep71/K-SACCR/blob/main/docs/EXCEL_EVIDENCE.md), [TEST_CASES.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md) and the [methodology › Assumptions and scope](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#assumptions-and-scope) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** [docs/EXCEL_EVIDENCE.md](https://github.com/danielep71/K-SACCR/blob/main/docs/EXCEL_EVIDENCE.md), [WORKBOOK_PROTECTION.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md), [TEST_CASES.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md) and the [methodology › Assumptions and scope](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#assumptions-and-scope) govern; where this page differs, the repository wins.
 
 A green check mark can mean many different things. This page separates them:
 which evidence exists, what each kind supports and does not, the policy
-accepted for v1.0.0 and kept in v1.0.1 and v1.0.2, how a run in Excel is recorded and validated against an
+accepted for v1.0.0 and kept through v1.1.0, how a run in Excel is recorded and validated against an
 exact commit, and how to reconcile your own figures step by step.
 
 ---
@@ -22,18 +22,20 @@ exact commit, and how to reconcile your own figures step by step.
 
 | Evidence | What it supports | What it does **not** establish |
 | --- | --- | --- |
-| Static checks (`python tools/check.py`, CI job **Repository integrity**) | Source layout, VBA file integrity, jumps, conditional compilation, public API, test-case file format, the generated case module, the evidence policy, changelog, whitespace | That the VBA compiles, runs in Excel, or computes any SA-CCR number correctly |
+| Static checks (`python tools/check.py`, CI job **Repository integrity**) | Source layout, VBA file integrity, jumps, conditional compilation, public API, test-case file format, the generated case and CSV modules, the evidence policy, changelog, whitespace; from 1.1.0 the CSV contract (`check_csv_contract`) and the template's protection against its matrix (`check_workbook_protection`) | That the VBA compiles, runs in Excel, or computes any SA-CCR number correctly |
 | Compile and import in Excel | The recorded host accepts the code of that commit | Numerical correctness |
 | `published` cases (T01–T14, CRE99) | The specific Basel quantities, within the tolerance of the printed rounding | All Basel rules; any CRR rule |
 | `illustrative` cases (T15–T28, four more, and from 1.0.2 the clearing, CCP and settled-to-market cases from `tests/derivations/`) | Regression: the behaviour does not change unnoticed | Validation of any kind |
 | Invariants, aggregation and input-validation suites | Internal consistency, row-order independence, rejection of bad inputs | That the regulatory interpretation is right |
+| CSV reader and import suites (`TEST_CsvReader`, `TEST_Import`, 1.1.0) | The VBA reader finds what the Python reference implementation finds; staged rows load, validate and commit as specified; committed rows run as the same rows typed by hand | That a bank's files are complete or correct, or any SA-CCR number |
+| Workbook protection checks (14, `tools/Check-SACCR-Protection.ps1`, 1.1.0) | A production workbook built from the commit refuses edits to locked cells and still lets a user change the inputs and run every operation | Security: the protection has no password and is not a security boundary |
 | FormulaTest | Excel's own formulas and the VBA functions agree on the inputs shown | Independent review of the rule itself |
 | Reconciliation with a bank's figures | Where two implementations agree or differ, figure by figure | Independent validation of either (#100) |
 | `REGULATORY` run class | The calibration equals parameter set `CRE52-CRR-2026-10-09` | Valid inputs, regulatory approval or certification |
 
 The repository's reference classes for expected values are:
 
-| Class | Meaning | In v1.0.2 |
+| Class | Meaning | In v1.1.0 |
 | --- | --- | --- |
 | `published` | Printed in a registered source (CRE99 / BCBS 279 Annex 4a), checked against the text | T01–T14 |
 | `independent` | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | **None**: no external implementation is registered as a source |
@@ -51,11 +53,11 @@ behaves as specified, not that a figure is correct.
 
 ---
 
-## 📜 Accepted policy (v1.0.0, kept in v1.0.1 and v1.0.2)
+## 📜 Accepted policy (v1.0.0, kept through v1.1.0)
 
 The policy ([#44](https://github.com/danielep71/K-SACCR/issues/44)):
 
-- v1.0.2, like v1.0.0 and v1.0.1, validates rules **only** with the
+- v1.1.0, like every release since v1.0.0, validates rules **only** with the
   `published` values of CRE99, checked against the registered text:
   **T01–T14**.
 - There are no `independent` values; every other case stays `illustrative`
@@ -65,8 +67,11 @@ The policy ([#44](https://github.com/danielep71/K-SACCR/issues/44)):
 - Because the published examples are Basel examples, they substantiate the
   Basel cases and the calculation paths they exercise, not the whole
   framework. **CRR rules are implemented and tested against illustrative
-  values, but not numerically validated** in v1.0.2, and the release says so;
+  values, but not numerically validated** in v1.1.0, and the release says so;
   CRR provisions were checked against the registered sources.
+- v1.1.0 changes no SA-CCR calculation. Its CSV import and workbook protection are
+  tested by `TEST_CsvReader`, `TEST_Import`, `TEST_MainState` and the 14
+  protection checks; they add no validated SA-CCR figure.
 - A later release cross-checks results against a second source:
   [#100](https://github.com/danielep71/K-SACCR/issues/100)
   (milestone v1.3.0).
@@ -84,8 +89,9 @@ that shows it.
 Static checks never stand in for Excel. A run in Excel is recorded in an
 **evidence bundle** bound to one exact commit and checked offline by
 `tools/check_excel_evidence.py`. Execution is **manual**: an operator runs
-Excel interactively; there is no automated Excel job, and the procedure never
-changes macro security or Trust Center settings.
+Excel interactively, with one command (from 1.1.0) or step by step; there is
+no automated Excel job, and neither way changes macro security or Trust
+Center settings.
 
 ### What a bundle binds
 
@@ -97,7 +103,48 @@ changes macro security or Trust Center settings.
 | Environment | Excel version and build, Office bitness, Windows version, VBA runtime, the four references, macro policy and VBA-project access as found, `trust_changes: false` |
 | Logs | SHA-256 of each cited log: one log per suite, each run **on its own**; the optional `Test_RunAll` summary must agree with them |
 
+### One-command certification (from 1.1.0)
+
+On a clean checkout of the candidate, `tools/Certify-SACCR.ps1` (or
+`Certify-SACCR.cmd`, double-clicked) does the whole procedure
+([#535](https://github.com/danielep71/K-SACCR/issues/535)):
+
+1. takes the SHA from Git, refuses a working tree with changes, creates the
+   bundle folder `saccr-evidence-SHORTSHA` next to the checkout and starts
+   `session.log`;
+2. records the environment as found and stops if *Trust access to the VBA
+   project object model* is off; it never changes that or the macro setting;
+3. builds a development workbook from the template and the source, opens it
+   (the operator clicks **Enable Content** if asked) and compiles it;
+4. runs `TEST_Suite.Certify`: the harness and every suite of the policy once
+   each, on its own, then `Test_RunAll`, each into its own UTF-8 log whose
+   first line is `CANDIDATE=` and the SHA;
+5. closes the workbook without saving and runs
+   `tools/Check-SACCR-Protection.ps1` (below);
+6. writes `session.json` and runs `tools/write_excel_evidence.py`, which
+   writes `host.json` from the logs and validates the bundle.
+
+The exit code is 0 only when the bundle validates as `PASS` **and** the 14
+protection checks pass. Keep a non-passing bundle as it is. See
+[EXCEL_EVIDENCE.md › One-command certification](https://github.com/danielep71/K-SACCR/blob/main/docs/EXCEL_EVIDENCE.md#one-command-certification).
+
+### Workbook protection checks (from 1.1.0)
+
+[WORKBOOK_PROTECTION.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md#manual-checks)
+lists 14 checks that act as a user does, since the suites act through the
+macros, which protection does not restrict. `tools/Check-SACCR-Protection.ps1`
+runs them on a **production** workbook built from the same checkout: checks
+2, 3, 4, 6 and 14 with the macros disabled, checks 1 and 7 to 13 with the
+macros enabled, through the silent entry points of `M_Main`, saving and
+reopening where a check says so. It writes one line per check and a
+`RESULT=` line to `protection-checks.txt` in the bundle. Two things stay for
+a person: the confirmation dialog of **Commit import**, which the silent entry
+point does not show, and the sheet-tab menu, whose effect, a protected
+structure, the script tests. The script can also be run on its own.
+
 ### Procedure (summary)
+
+The manual procedure remains the fallback when the script cannot be used.
 
 1. Check out the exact commit; `git status` clean.
 2. Create the bundle folder **outside** the checkout; start `session.log`
@@ -112,7 +159,9 @@ changes macro security or Trust Center settings.
    (`harness.log`, `TEST_Formulas.log`, …) after a typed `CANDIDATE=` line.
    Keep a failing report as it is. Optionally run `Test_RunAll` last into
    `summary.log`. `TEST_Benchmark` is not a suite of the policy: its output
-   is not part of the record.
+   is not part of the record. For a release candidate, also run the 14
+   protection checks on a production workbook and note each outcome in
+   `session.log`.
 6. Note the harness `CLEANUP=` line and close the workbook.
 7. Hash the logs; write `host.json` from the record template.
 8. Validate:
@@ -139,8 +188,10 @@ python tools/check_excel_evidence.py --candidate-sha FULL_SHA \
 A record can carry several outcomes. Exit code 0 is a consistent pass, 1 a
 non-passing or invalid record, 2 a command or output error.
 
-> ⚠️ **The ~200-line Immediate-window limit.** The VBE Immediate window keeps
-> only about the last 200 lines, and the suites print nowhere else. A run that
+> ⚠️ **The ~200-line Immediate-window limit (manual procedure).** The VBE
+> Immediate window keeps only about the last 200 lines, and outside
+> `TEST_Suite.Certify` the suites print nowhere else. The one-command
+> certification writes every log to a file, so the limit does not apply there. A run that
 > prints more loses its first lines — the header and first `CASE` lines — and
 > its log fails validation (`EVIDENCE_INVALID`). `TEST_InputValidation`
 > prints 183 lines on a pass (139 in 1.0.1), so a failing run with more than
@@ -154,7 +205,9 @@ non-passing or invalid record, 2 a command or output error.
 ### Limits of the record
 
 Digests are identity controls, not proof of what a person did; the
-`CANDIDATE=` line is typed by the operator. A pass covers the recorded host
+`CANDIDATE=` line is typed by the operator, or written by `TEST_Suite.Certify`
+from the SHA Git reports: either way it stops a log being cited for another
+commit by mistake, not a deliberate forgery. A pass covers the recorded host
 only, and validates SA-CCR numbers only as far as the cases do. The
 `Test_RunAll` summary is an index checked against the suites' logs, never a
 replacement. Keep logs free of credentials and client data.
@@ -165,7 +218,25 @@ exactly the source of one commit.
 
 ---
 
-## 📍 Where the evidence stands (release 1.0.2)
+## 📍 Where the evidence stands (release 1.1.0)
+
+Release 1.1.0 was certified in Excel at
+[`9cc3898`](https://github.com/danielep71/K-SACCR/commit/9cc3898c0132920aac5177a34a8ea49d9ce8b976),
+the commit tagged `v1.1.0`, on Excel 16.0.20430.20180, 64-bit, Windows 11
+Enterprise (build 26200) x64, with `tools/Certify-SACCR.ps1`: compile
+**PASS**; the harness and the nine suites **PASS**, each run on its own and
+then in `Test_RunAll` (453 cases, 1,855 checks, 0 failures); the evidence
+validator **PASS**; the 14 protection checks **14/14 PASS**, run by
+`tools/Check-SACCR-Protection.ps1` on a production build; source round trips
+**PASS** with `binding=VERIFIED` for the release workbook (29 components) and
+the certified development workbook (42 components). One deviation is
+declared: the certification of an earlier candidate, `a8787c9`, failed when
+two runs of `TEST_MainState` in `Test_RunAll` were refused on a single
+unfinished recalculation reading; that bundle is kept in the evidence.
+[#571](https://github.com/danielep71/K-SACCR/issues/571) retries the
+recalculation up to three times, and the certified commit includes it. The
+tag message and the release notes record the certification; see
+[Open Items and Limitations](Open-Items-and-Limitations).
 
 Release 1.0.2 was certified in Excel at
 [`cfb88e5`](https://github.com/danielep71/K-SACCR/commit/cfb88e52d3958d7b0e210e14e8aa46d54492efba),
@@ -177,9 +248,7 @@ evidence validator **PASS**; source round trips **PASS** with
 development workbook (35 components). One deviation is declared: a first
 attempt failed `TEST_MainState` on a recalculation interrupted in the Excel
 session; it is kept in the evidence, and a second attempt on a fresh workbook
-from the template passed every suite, with no code changed in between. The
-tag message and the release notes record the certification; see
-[Open Items and Limitations](Open-Items-and-Limitations).
+from the template passed every suite, with no code changed in between.
 
 Release 1.0.1 was certified at
 [`31222d1`](https://github.com/danielep71/K-SACCR/commit/31222d1054cd90e57985efa88c4056f50f59f202)
@@ -218,7 +287,7 @@ Results. See [Reconciliation and Evidence](Reconciliation-and-Evidence).
 
 ## 🔗 Related
 
-- [Test Catalogue](Test-Catalogue) — T01–T28 and the eight suites
+- [Test Catalogue](Test-Catalogue) — T01–T28 and the ten suites
 - [Worked Examples](Worked-Examples) · [Regulatory Sources](Regulatory-Sources) — the published references
 - [Reconciliation and Evidence](Reconciliation-and-Evidence) — bank comparison and the CSV
 - [Open Items and Limitations](Open-Items-and-Limitations) · [Home](Home)

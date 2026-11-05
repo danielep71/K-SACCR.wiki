@@ -17,7 +17,8 @@ them for every regulatory formula, and you can type them in any cell to check
 an intermediate figure on your own inputs. They depend on the VBA runtime
 only (no `WorksheetFunction`), so results do not depend on the Excel version
 or locale. Their names, arguments, defaults and results are a contract:
-changing one is a public API change.
+changing one is a public API change. Release 1.1.0 leaves the module and
+`docs/PUBLIC_API.txt` unchanged.
 
 ---
 
@@ -212,7 +213,9 @@ FormulaTest unit-tests the ten functions on the workbook's yellow inputs.
 Each row computes the **same rule with Excel's own functions** (column L) and
 with the VBA function (column M), so changing an input tests the function on
 new values. Portfolio-level tests are on TestCatalogue (see
-[Test Catalogue](Test-Catalogue)).
+[Test Catalogue](Test-Catalogue)). From 1.1.0 the sheet is protected: only E4
+and the yellow inputs can be changed (see
+[WORKBOOK_PROTECTION.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md)).
 
 | Position | Content |
 | --- | --- |
@@ -275,7 +278,8 @@ Randomised inputs are planned in
 The domain and error contract itself is tested by the `TEST_Formulas` suite
 (9 cases, 82 checks on 64-bit; 80 on 32-bit, which skips two `LongLong`
 checks), which also writes the formulas on a temporary sheet to check that the
-same results reach worksheet cells.
+same results reach worksheet cells. From 1.1.0 that case unprotects the
+workbook structure for the temporary sheet and protects it again.
 
 ---
 

@@ -16,9 +16,11 @@ calculates, what the first release covers and leaves out, how a run is
 classified against the regulatory parameter set, what counts as validation, and
 what remains the user's responsibility.
 
-**Status at `v1.0.2`:** version 1.0.2 was released on 2026-10-23
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)).
-It implements the clearing work specified in the
+**Status at `v1.1.0`:** version 1.1.0 was released on 2026-11-05
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)).
+It adds CSV import through staging sheets and workbook protection, and leaves
+the SA-CCR calculation as in 1.0.2. Release 1.0.2 implemented the clearing
+work specified in the
 [clearing coverage and accepted decisions](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions):
 a clearing member's trade exposures to a CCP, settled-to-market trades, the
 rejection of declared multi-level client structures, and an INFO line on
@@ -68,12 +70,12 @@ The settled positions, from the methodology's
 | Day count | Default: S, E, M and T in years of 365 calendar days (`DaysPerYear`); floors and MPOR converted using 250 business days a year (`BusinessDaysPerYear`); no holiday calendars. These are implementation conventions, not universal regulatory mandates for every contract | #33 |
 | Currency | Amounts are converted into the reporting currency with the FX table on Params, whose rates the user supplies | #33 |
 | Test cases | VBA generated from the JSON test files by a checked tool; cases run through the input sheets | [#44](https://github.com/danielep71/K-SACCR/issues/44) |
-| Evidence | v1.0.2 validates rules only with the `published` values of CRE99; no `independent` values, which can come only from an external implementation registered as a source; no independent review is required | #44, #410 |
+| Evidence | v1.1.0, like 1.0.0 to 1.0.2, validates rules only with the `published` values of CRE99; no `independent` values, which can come only from an external implementation registered as a source; no independent review is required | #44, #410 |
 | Interest-rate aggregation | Basel: formula with offsets or sum of absolute bucket values (`IRBucketOffset`); CRR: formula with offsets only | #33 |
 | Specific treatments | Climatic conditions 18%; no unrated credit sub-class; one other-risks hedging set per identical primary risk driver; inflation as interest rate (`EUR-INFL`); optional reductions for sold options and sold protection not applied | #33 |
 | Cap and one-way agreements | Cap with C = NICA in both regimes; VM held on an unmargined set rejected; VM posted on an unmargined set kept in C under Basel, rejected under CRR | [#39](https://github.com/danielep71/K-SACCR/issues/39) |
 | Client clearing | Role `N`, `CM` or `CLIENT`; 5-day floor for `CM` in both regimes and for `CLIENT` under CRR. A BCBS client retains 10 days as a documented conservative interpretation. From 1.0.2, role `MULTI` declares a multi-level client structure, which is rejected, and every `CM` and `CLIENT` set gets an INFO line with its role, floor and rule | #39, [#359](https://github.com/danielep71/K-SACCR/issues/359) |
-| CCP trade exposures (from 1.0.2) | Role `CCP`, the clearing member's trade exposure to a CCP, with QCCP status (column R) and retained VM without protected collateral (column S), both required; 10-day MPOR floor in both regimes; with retained VM a per-trade horizon. The EAD stays in the regime's total, with a CCP subtotal on Checks; the risk-weight rule is stated, not applied. Default-fund contributions are not supported | [#112](https://github.com/danielep71/K-SACCR/issues/112), [#400](https://github.com/danielep71/K-SACCR/issues/400) |
+| CCP trade exposures (from 1.0.2) | Role `CCP`, the clearing member's trade exposure to a CCP, with QCCP status (column R) and retained VM without protected collateral (column S), both required; 10-day MPOR floor in both regimes; with retained VM a per-trade horizon. The EAD stays in the regime's total, with a CCP subtotal on Checks; the risk-weight rule is stated, not applied. Default-fund contributions are not supported and are outside K-SACCR | [#112](https://github.com/danielep71/K-SACCR/issues/112) |
 | Settled-to-market trades (from 1.0.2) | Settlement type `STM` and the next reset date: M is the time to the reset, floored at 10 business days, while S, E and T keep their meaning; rejected in a margined netting set | [#360](https://github.com/danielep71/K-SACCR/issues/360) |
 | MPOR combinations | The engine uses `2 × (F + N − 1)` after qualifying disputes; large or illiquid sets take `20 + N − 1`, also for `CCP` sets, where the trade-count floor does not apply (a conservative limitation). Under CRR the dispute treatment is conservative when `N > 1`: Art. 285(4) doubles F and Art. 285(5) adds N − 1, giving `2F + N − 1`. See the qualification below | #39 |
 | Margin-agreement structures | Several agreements in one netting set (`MIXED`) or one agreement over several (`SHARED`) are declared and rejected; so is a settled-to-market trade in a margined netting set | #33, #39, #360 |
@@ -82,7 +84,7 @@ The settled positions, from the methodology's
 
 ## 🗂️ First-release scope
 
-What v1.0.2 calculates, in summary. The full
+What v1.1.0 calculates, in summary. The full
 [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix)
 says how each item is entered.
 
@@ -109,17 +111,17 @@ entered as ordinary option legs may escape that distinction. The
 [milestones](https://github.com/danielep71/K-SACCR/milestones) hold the
 current schedule.
 
-| Item | Treatment in v1.0.2 | Planned in |
+| Item | Treatment in v1.1.0 | Planned in |
 | --- | --- | --- |
 | Digital options | No digital instrument; option legs are an ordinary combination (neither the CRR payoff-sized collar nor the Basel cap of the effective notional is applied) | [#120](https://github.com/danielep71/K-SACCR/issues/120), v1.4.0 |
 | Simplified SA-CCR (CRR Art. 281) | Cannot be entered | [#107](https://github.com/danielep71/K-SACCR/issues/107), v1.5.0 |
 | Original exposure method (CRR Art. 282) | Cannot be entered | [#111](https://github.com/danielep71/K-SACCR/issues/111), v1.6.0 |
-| Default-fund contributions to a CCP, their own funds requirements and the cap of CRR Art. 303(2) / CRE54.40 | Cannot be entered. Trade exposures to a CCP are calculated from 1.0.2 (role `CCP`); a CCP entered as an ordinary counterparty with role `N` is calculated as bilateral and cannot be detected | Outside K-SACCR: [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines) |
+| Default-fund contributions to a CCP, their own funds requirements and the cap of CRR Art. 303(2) / CRE54.40 | Cannot be entered. Trade exposures to a CCP are calculated from 1.0.2 (role `CCP`); a CCP entered as an ordinary counterparty with role `N` is calculated as bilateral and cannot be detected | Outside K-SACCR |
 | Multi-level client structures (CRE54.14(3); CRR Art. 305(4)) | Declared with role `MULTI` and rejected; entered as `CM` or `CLIENT`, not detected | Not scheduled |
 | Client trades a clearing member need not reimburse on the CCP's default | Exposure value zero; not entered | — |
-| Securities financing transactions | Cannot be entered | Outside K-SACCR: [K-SFTs](https://github.com/danielep71/K-SFTs) |
+| Securities financing transactions | Cannot be entered | Outside K-SACCR |
 | CVA | Cannot be entered | Outside K-SACCR: an engine of its own |
-| Risk-weighted assets | Cannot be entered; for a `CCP` netting set the risk-weight rule is stated on Checks, not applied | Outside K-SACCR: [K-Risk Engines](https://github.com/danielep71/K-Risk-Engines) |
+| Risk-weighted assets | Cannot be entered; for a `CCP` netting set the risk-weight rule is stated on Checks, not applied | Outside K-SACCR |
 | Several margin agreements in one netting set; one agreement over several netting sets | Declared `MIXED` or `SHARED`; netting set rejected | Not scheduled |
 | Settled-to-market trades in a margined netting set (CRE52.74; CRR Art. 274(4)) | Netting set rejected: an all-`STM` set is misclassified and a mixed set needs the CRE52.74 treatment, not implemented; a limitation of the engine, not a regulatory prohibition | Not scheduled |
 | Optional reductions for sold options and sold credit protection (CRR Art. 274(5), (7); CRE52.1 FAQ1–2) | Not applied: ordinary treatment is retained, rather than using the optional relief, which gives an EAD not lower than with it (equal where it would not bind). Eligibility for each relief depends on its specific netting, margin and payment conditions | Not scheduled |
@@ -145,8 +147,12 @@ not as an unqualified five-day prohibition for the client.
 From 1.0.2, role `CCP` calculates a clearing member's trade exposure to a CCP
 with SA-CCR, using the QCCP and retained-VM declarations; the protection of
 posted collateral stays the user's (bankruptcy-remote collateral is left out
-of NICA). Multi-level structures are rejected when declared, and default-fund
-requirements are not supported (#400). Risk weights, RWA and default-fund
+of NICA). Multi-level structures are rejected when declared: K-SACCR does not
+model the conditions of CRR Art. 305(4) at every level. This is an
+implementation boundary, not a treatment the article prescribes. Default-fund
+contributions, the own funds requirements for exposures to CCPs and the cap
+of Art. 303(2) and CRE54.40 are outside K-SACCR
+([decision 15](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions)). Risk weights, RWA and default-fund
 capital are distinct from SA-CCR EAD: Checks states the CCP risk-weight rule
 but applies none.
 
@@ -182,6 +188,12 @@ against the CRR, `CRR-RTS` Article 5 and the CRE52.72 table on 2026-10-09
 | Every row of the supervisory-factor table | The 26 Basel and CRR rows, with factor, correlation, volatility, commodity hedging set and regimes; a row missing, changed or added counts |
 | Each netting set's alpha override | 1.4 |
 
+From 1.1.0 the workbook protection locks the Params values and factor-table
+rows compared here; the alpha override on NettingSets stays an input.
+Changing a locked value needs a deliberate maintenance unlock of Params
+([workbook protection](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md)),
+and a run on the changed value is `WHAT-IF`.
+
 When everything equals the set, the run is **`REGULATORY`**: the run summary on
 Results C4 and the message box name the set, and the silent result line gives
 `run_class=REGULATORY`. Any difference makes it **`WHAT-IF`**, and each
@@ -209,14 +221,14 @@ lists each difference, so the result can be read as a sensitivity.
 
 ## ✅ Validation boundary
 
-Release 1.0.2, like 1.0.0 and 1.0.1, validates rules only with values
+Release 1.1.0, like 1.0.0 to 1.0.2, validates rules only with values
 printed in a registered source, and the only such values are the Basel worked
 examples of CRE99, tests **T01–T14**. There are no `independent` values: from
 1.0.2 they can come only from an external implementation registered as a
 source, and no independent review is required (the project has no
 separate reviewer). Because the published examples are Basel examples, **implemented
 CRR rules are not numerically validated under this evidence policy** in
-v1.0.2. The client-clearing, CCP and settled-to-market rules are implemented
+v1.1.0. The client-clearing, CCP and settled-to-market rules are implemented
 and tested on illustrative values in both regimes, from the derivations in
 `tests/derivations/`. Excluded rules remain not
 implemented; the statement does not claim complete CRR coverage. A cross-check

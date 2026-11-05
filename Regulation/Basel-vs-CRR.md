@@ -17,9 +17,9 @@ has one implementation; where they differ, the difference is recorded with
 locators in both texts before any code depends on it, and a test case shows it.
 This page distinguishes recorded implementation differences, regulatory input requirements, adopted interpretations and unsupported treatments. A shared VBA formula does not establish that the two regimes prescribe identical inputs or eligibility conditions.
 
-**Version scope:** the eight numbered rows and their test catalogue describe `v1.0.2`; the badge counts that recorded inventory, not every possible legal difference. Release 1.0.2 adds no recorded difference: its trade exposures to a CCP and settled-to-market trades follow the same rules in both regimes, and only the QCCP definition follows each regime's text (below). Additional input requirements and limitations are discussed below. Version 1.0.2 was
-released on 2026-10-23 ([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.0.2)). The CRR
-side of each row is implemented but, like every CRR rule in v1.0.2, not
+**Version scope:** the eight numbered rows and their test catalogue describe `v1.1.0`; the badge counts that recorded inventory, not every possible legal difference. Release 1.0.2 added no recorded difference: its trade exposures to a CCP and settled-to-market trades follow the same rules in both regimes, and only the QCCP definition follows each regime's text (below). Release 1.1.0 changes no calculation and adds no difference. Additional input requirements and limitations are discussed below. Version 1.1.0 was
+released on 2026-11-05 ([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)). The CRR
+side of each row is implemented but, like every CRR rule in v1.1.0, not
 validated against published or independent numerical expected values under the project evidence policy (see [Regulatory Basis](Regulatory-Basis)). This does not mean there are no CRR tests or source checks. The [clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md) records every clearing arrangement and its treatment in both regimes.
 
 ---
@@ -209,7 +209,7 @@ against a published or independent expected value` describe different evidence.
 An illustrative case can verify a branch or rejection without establishing an
 independent regulatory numerical benchmark. Identical results under both
 regime flags do not by themselves validate either regulatory interpretation.
-The v1.0.2 examples above retain their catalogue status; the clearing, CCP and
+The examples above retain their catalogue status in v1.1.0; the clearing, CCP and
 settled-to-market cases added in 1.0.2 are illustrative, and no independent
 validation is claimed by this documentation update.
 

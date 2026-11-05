@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Reconciliation](https://img.shields.io/badge/Reconciliation-netting_set_%C2%B7_trade_leg-0969da?style=flat-square)
 ![Evidence](https://img.shields.io/badge/Evidence-CSV_%3B_UTF--8-1f3a5f?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.0.2-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)
 
 </p>
 
@@ -29,8 +29,20 @@ with a bank's figures is **not independent validation** of either side
 Both comparisons run automatically at the end of a **completed Run
 SA-CCR**. There is no separate button. Every operation (run, validate,
 clear) first withdraws both reconciliations, so none outlives the results it
-compared. The template ships both bank sheets **empty**; with no bank figure
-the reconciliation sheet says `No bank figures on …: nothing to reconcile.`
+compared. **Validate staging** and **Commit import** (from 1.1.0) leave
+both reconciliations in place; after a commit their C5 reads `OUT OF DATE`,
+as the inputs changed. The template ships both bank sheets **empty**; with no
+bank figure the reconciliation sheet says
+`No bank figures on …: nothing to reconcile.`
+
+**What you can change (from 1.1.0).** The bank sheets are inputs: their
+settings D4:D6 and their table columns from row 9 down (C:P on
+BankNettingSets, C:O on BankTrades) are unlocked, to the bottom of the sheet,
+and rows can be sorted and inserted; the header rows are locked, and rows
+cannot be deleted (clear their cells instead). Reconciliation and
+TradeReconciliation are outputs, locked whole. The bank sheets are not
+filled by the CSV import: type or paste values. See
+[Workbook Guide › Protection](Workbook-Guide#-protection).
 
 ---
 
@@ -220,7 +232,7 @@ the current run to **one CSV file**, offered as
 | `RESULTS` | The Results table with its header |
 | `RECONCILIATION` | The Reconciliation table with its header |
 | `TRADE_RECONCILIATION` | The TradeReconciliation table with its header |
-| `CHECKS` | The Checks table with its header |
+| `CHECKS` | The Checks table with its header, from 1.1.0 with the Origin column |
 | `LIMITATIONS` | Seven numbered statements of what the report does and does not show |
 
 The `LIMITATIONS` lines say, in substance: the report describes one run and
@@ -251,15 +263,25 @@ the run wrote. It is refused, with `Evidence not exported: <reason>.`, when:
 | Condition | Reason given |
 | --- | --- |
 | Excel has a recalculation pending (manual calculation) | `Excel has not finished recalculating; press F9, then Run SA-CCR if the results are out of date` |
-| `ResultsStatus()` is `STALE` or `NONE` | `the results are not those of the current inputs; press Run SA-CCR first` |
+| Checks holds the lines of a staging validation (Origin `IMPORT`, from 1.1.0) | `Checks shows a staging validation, not the checks of the last run; press Run SA-CCR first` |
+| `ResultsStatus()` is `STALE` or `NONE`, for example after a **Commit import** | `the results are not those of the current inputs; press Run SA-CCR first` |
 | A reconciliation does not match its bank figures, settings and inputs as they are now — also when every bank figure was removed after the run, or figures were entered that were never compared | `the reconciliation of the bank figures on BankNettingSets is not current; press Run SA-CCR first` (or BankTrades) |
 | No output fingerprint was recorded | `the outputs of the last run were not recorded; press Run SA-CCR first` |
 | An output cell on Results, Checks or a reconciliation sheet differs from what the run wrote (`ResultsStatus()` is `EDITED`, from 1.0.1) | `an output cell on Results, Checks or a reconciliation sheet was changed after the run; press Run SA-CCR first` |
 
-The file replaces any file of that name (a read-only file is left alone and
-the write fails). The repository's `TEST_Reconcile` suite checks that two
-exports of an unchanged run are identical byte for byte and that an edit to an
-input, a bank figure or an output makes the export refuse.
+From 1.1.0 the output sheets are protected, so an output cell can only be
+edited after a maintenance unlock of its sheet. The export still refuses
+such an edit as `EDITED`, and the next **Run SA-CCR** rewrites the outputs
+and protects the sheet again. The release checks test exactly this
+([WORKBOOK_PROTECTION.md › Manual checks](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md#manual-checks),
+check 11). The export itself leaves the protection as it is.
+
+The new report is written whole to a new file beside the chosen one, and only
+then replaces a file of that name; if the replacement fails, the older file
+is put back unchanged. A read-only file is left alone and the write fails.
+The repository's `TEST_Reconcile` suite checks that two exports of an
+unchanged run are identical byte for byte and that an edit to an input, a
+bank figure or an output makes the export refuse.
 
 ### `ExportEvidence_Silent`
 

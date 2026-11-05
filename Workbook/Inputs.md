@@ -6,16 +6,20 @@
 ![Params](https://img.shields.io/badge/Params-20_parameters-217346?style=flat-square)
 ![NettingSets](https://img.shields.io/badge/NettingSets-17_columns-0969da?style=flat-square)
 ![Trades](https://img.shields.io/badge/Trades-28_columns-0969da?style=flat-square)
+![CSV](https://img.shields.io/badge/CSV_import-contract_v1-1f3a5f?style=flat-square)
 
 </p>
 
-> 📌 **Guide, not policy.** The [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix) of the methodology and the template govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix) of the methodology, the [CSV input contract](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/CSV_CONTRACT.md) and the template govern; where this page differs, the repository wins.
 
 The three input sheets, **Params**, **NettingSets** and **Trades**, column by
-column as the template at `v1.0.2` lays them out, with what the engine
-does with each value. Yellow cells are inputs; every input column has data
-validation with an input message, but the engine checks every value again,
-because data validation does not stop pasted values.
+column as the template at `v1.1.0` lays them out, with what the engine
+does with each value, and the two ways to fill them: typing or pasting, or a
+CSV import through the staging sheets. Release 1.1.0 changes no input column,
+code or table. Yellow cells are inputs; from 1.1.0 the workbook protection
+locks every cell that is not an input. Every input column has data
+validation with an input message, but the engine checks every value again, because data
+validation does not stop pasted values.
 
 ---
 
@@ -32,6 +36,65 @@ because data validation does not stop pasted values.
 | Headers | The engine reads by column number and checks every header it reads (ignoring case, spaces and line breaks). A column inserted, deleted, moved or renamed stops the run with `Header must be '…' (found …)` |
 | Workbook names | Every table is located through its name (`NettingSets_Header`, `Trades_Header`, `Params_Code`, `SF_Table`, …). A missing or broken name stops the run and asks for a rebuild from the template |
 | Row order | Results do not depend on the order of the rows (#37) |
+| Protection (from 1.1.0) | Only the input columns are unlocked, down to the last row of the sheet; the header rows are locked. Rows can be sorted and inserted, but not deleted: to remove a row, clear its cells. See [Workbook Guide › Protection](Workbook-Guide#-protection) |
+
+---
+
+## 📋 Ways to fill the inputs
+
+| Way | How | Covers |
+| --- | --- | --- |
+| Type or paste | Type into the yellow cells, or paste **values only** into the input columns; a paste into a locked cell is refused | Params, NettingSets, Trades and the bank sheets |
+| CSV import (from 1.1.0) | **Import CSV** onto a staging sheet, correct, **Validate staging**, **Commit import**, then **Run SA-CCR** | NettingSets and Trades only. Params and the bank sheets are not imported |
+
+Both ways give the same inputs: a run on committed rows gives the same result
+line, input fingerprint and EADs as a run on the same rows typed by hand.
+
+### CSV files (contract version 1)
+
+One file per sheet: a **NettingSets file**, one record per netting set, and a
+**Trades file**, one record per trade **leg**. Each CSV column fills one sheet
+column, with the same meaning, allowed values and blank meaning.
+
+| Item | Rule |
+| --- | --- |
+| Encoding | UTF-8, with or without a byte-order mark |
+| Separator | `;` between fields, whatever Excel's regional settings; a field holding `;`, a quote or a line break is quoted, with a quote inside written twice |
+| Header | The first record names every column exactly once, in any order, with the exact lower-case `snake_case` names. A missing, unknown or repeated column rejects the file. There are no optional columns, only optional values |
+| Numbers | Decimal point `.`, no thousands separator, no `+`, no leading zero, at most 15 significant digits. `1,5` is rejected |
+| Dates | `yyyy-mm-dd`, from 1950-01-01 to 2200-12-31; `31/03/2027` and serial numbers are rejected |
+| Codes and flags | Exact spelling and case: `Linear`, not `linear`; `Y` or `N`, not `Yes` or `1` |
+| Spaces | Part of the field: a leading or trailing space in a value other than text is rejected, never trimmed |
+| Identifiers | At most 64 characters, no `\|` or `#`; read as text, so leading zeros stay |
+| Formulas | Text starting with `=`, `+`, `-`, `@`, a tab or a carriage return is rejected; a negative number is a value |
+| Limits | 10,000 NettingSets records, 100,000 Trades records, 128 MiB per file; a file over a limit is rejected whole |
+
+A file saved by Excel in a locale with a decimal comma or local dates is
+rejected; write the files with a program that follows the contract. A
+header-only file is valid and holds no record. To start a file, use
+**Export CSV template** on `NettingSets` or `Trades` (the header line alone,
+`K-SACCR_NettingSets_v1.csv`, `K-SACCR_Trades_v1.csv`), or **Export import
+specifications** on a staging sheet: one HTML page with every column, rule
+and finding code, and an example of each file. The full contract is
+[CSV_CONTRACT.md](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/CSV_CONTRACT.md);
+the step-by-step walk-through is in the
+[README › Importing a portfolio from CSV](https://github.com/danielep71/K-SACCR/blob/main/README.md#importing-a-portfolio-from-csv).
+
+### Staging, validation and commit
+
+| Step | Rule |
+| --- | --- |
+| **Import CSV** | Loads the file onto `Import_NettingSets` or `Import_Trades` as text, each record with its CSV line. A structural finding (encoding, syntax, delimiter, header, field count, size or record limit) loads nothing; findings about values are listed and the records stay, to be corrected. The workbook asks before it replaces changed staged rows. The input sheets are not changed |
+| Correct | Type over a staged cell, as the file would hold it; add a record in the first empty row. Do not enter a formula: it refuses the validation. Rows cannot be deleted: correct the file and import it again, or import a header-only file to empty a staging sheet |
+| **Validate staging** | Recalculates, then checks the staged rows of both sheets: each field against the contract, the legs against each other and against their netting sets (staged, or on `NettingSets` when none are staged), and the legs against Params (matured or expired trades, missing FX rates or factor rows, regime). Findings go to Checks with the Origin `IMPORT` and stable `CSV-*` codes; each sheet reads `VALID` or `INVALID` |
+| **Commit import** | Refused unless the last validation found nothing and nothing it judged has changed since: the staged rows, `NettingSets`, `Trades` or Params. After a confirmation (Cancel is the default; Undo cannot take it back) it replaces **whole** each input sheet whose staging sheet holds rows, with no merge by key, and leaves the other as it is. On a failure the input sheets are put back and checked |
+| **Run SA-CCR** | A commit calculates nothing: Results C5 reads `OUT OF DATE` until the next run, which applies the engine's own checks as for typed rows |
+
+A validation does not judge everything a run judges (for example an option's
+strike, the FX quote order or an `STM` trade in a margined netting set), so
+a committed portfolio can still have `INVALID` netting sets and excluded
+trades. Staging statuses and the Checks lines are on
+[Outputs and Statuses](Outputs-and-Statuses).
 
 ---
 
@@ -43,6 +106,13 @@ Each parameter is a row with its **Code** in column C (`Params_Code`) and
 **Value** in column E (`Params_Value`), and is read through the workbook name
 equal to its code, so the rows can move. A code listed twice with the same
 value gives a warning; with different values it stops the run.
+
+From 1.1.0 only `AsOfDate`, `ReportingCcy` and `Regime` are yellow and
+editable. Every other value is a reference regulatory parameter, filled grey
+and locked: it is changed only through a
+[maintenance unlock](Workbook-Guide#maintenance-unlock), and the run is then
+`WHAT-IF`, except for the conventions `DaysPerYear` and `IRBucketOffset` (see
+below).
 
 | Code (workbook name) | Template value | Allowed | If missing | Reference |
 | --- | --- | --- | --- | --- |
@@ -85,7 +155,9 @@ Every run is classified against the built-in parameter set
 
 `DaysPerYear` and `IRBucketOffset` are **conventions**: changing them does
 not change the class. The class is shown in the run message, in Results C4
-and in the evidence CSV (`RUN;run_summary`).
+and in the evidence CSV (`RUN;run_summary`). With the protection of 1.1.0, a
+grey value or a factor row changes only after a deliberate maintenance unlock
+of Params; the run on it is `WHAT-IF` as before.
 
 ### Supervisory-factor table (`SF_Table`, C28:K54)
 
@@ -101,8 +173,9 @@ and in the evidence CSV (`RUN;run_summary`).
 | J | Regimes | `BOTH`, `CRR` or `BCBS`: where the row applies (`CO_CLIMATIC` and `OT` are `CRR`) |
 | K | Reference | Not read |
 
-The template ships 26 rows. The table runs from its header down to the first
-blank key: rows below a blank row are not read and stop the run. A key listed
+The template ships 26 rows, locked (grey values). The table runs from its
+header down to the first blank key: rows below a blank row are not read and
+stop the run. A key listed
 twice with the same values gives a warning; with different values it stops
 the run. A trade whose asset class and sub-class have no row is rejected
 (`no supervisory factor for '…' (check sub-class)`).
@@ -125,8 +198,9 @@ the run. A trade whose asset class and sub-class have no row is rejected
 | E | Units of reporting ccy per 1 unit | Rate > 0 |
 
 The template rates (EUR 1, USD 0.86, GBP 1.16, JPY 0.0058, CHF 1.07) are
-**illustrative**: K-SACCR sources no market data. Add currencies directly
-below the last row, with no blank row. The rate of the reporting currency
+**illustrative**: K-SACCR sources no market data. The FX table and the rows
+below it (C58:E257) are editable. Add currencies directly below the last row,
+with no blank row. The rate of the reporting currency
 **must be 1**, or the run stops (`Rate of the reporting currency must be 1
 (found …)`). A missing or non-positive rate drops that currency with a
 warning; a currency listed twice with different rates stops the run.

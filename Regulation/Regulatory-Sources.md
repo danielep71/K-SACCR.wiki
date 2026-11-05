@@ -16,11 +16,12 @@ recorded version, and keeps a copy of each checked version in the repository,
 with its SHA-256 hash. This page lists those texts, what each is relied on for,
 when it was checked, and what has deliberately not been checked.
 
-**Release baseline: `v1.0.2`; source-register update: 2026-10-22.**
+**Release baseline: `v1.1.0`; source-register update: 2026-10-22.**
 The tagged release contains nine stored source files: the six of `v1.0.1`,
 the `CRR-CCP` extract and the BCBS 279 PDF (both added on 2026-10-18), and the
-CRE50 chapter (added on 2026-10-22). Release 1.0.2 relies on `CRR-CCP`,
-`CRE50` and `CRE54` for the trade exposures to a CCP (role `CCP`).
+CRE50 chapter (added on 2026-10-22). Release 1.1.0 adds no source and changes
+no stored file. Since 1.0.2, K-SACCR relies on `CRR-CCP`, `CRE50` and `CRE54`
+for the trade exposures to a CCP (role `CCP`).
 
 A source register records what the methodology was checked against. It is not
 a legal opinion, and citing a text does not validate the numbers the engine
@@ -80,7 +81,7 @@ different events.
 | ID | Typical citation | Example |
 | --- | --- | --- |
 | `CRR` | `CRR.<article>[.<paragraph>]` | `CRR.275.1` for the unmargined RC; `CRR.280a` for the interest-rate add-on |
-| `CRR-RTS` | `CRR-RTS.<article>` | `CRR-RTS.5` for the lambda shift (T20, T23) |
+| `CRR-RTS` | `CRR-RTS.<article>` | `CRR-RTS.5` for the lambda shift (T20, T23) and the shifted delta (T21) |
 | `BCBS` | `CRE52.<paragraph>` | `CRE52.18` for the margined RC; `CRE52.57` for the interest-rate add-on |
 | `CRE50` | `CRE50.<paragraph>` | `CRE50.3` for the definition of a QCCP behind NettingSets column R |
 | `CRE54` | `CRE54.<paragraph>` | `CRE54.12` for the clearing member's 5-day MPOR floor; `CRE54.8` for the 10-day floor and retained-VM horizon of a `CCP` netting set |
@@ -125,8 +126,14 @@ contributions. From 1.0.2 a clearing member's trade exposures to a CCP are
 calculated with its rules (role `CCP`): the 10-day MPOR floor (Art. 304(3)(b)),
 the per-trade horizon where the CCP retains VM (Art. 304(3)(d)) and the QCCP
 status of Art. 4(1)(88). Risk weights (Art. 306(1)) are stated on Checks, not
-applied, and default-fund capital (Art. 307–310) and the cap of Art. 303(2)
-are not calculated ([#400](https://github.com/danielep71/K-SACCR/issues/400)).
+applied. Default-fund contributions (Art. 307–310), the own funds
+requirements for exposures to CCPs and the cap of Art. 303(2) are outside
+K-SACCR ([decision 15](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions)).
+
+Art. 305(4) is not supported. K-SACCR does not model its conditions for
+multi-level client structures at every level, so it rejects a declared
+`MULTI` structure ([decision 6](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions)).
+This is an implementation boundary, not a treatment the article prescribes.
 
 ### 🇪🇺 CRR-RTS, Delegated Regulation (EU) 2021/931
 
@@ -228,7 +235,7 @@ arrangement. See [Margining and MPOR](Margining-and-MPOR),
 
 CRE99 prints the five SA-CCR worked examples first published in Annex 4a of
 BCBS 279 (2014). Their printed figures are the only `published` reference
-values of v1.0.2 (T01–T14). Every published value is cited from CRE99. BCBS 279
+values of v1.1.0 (T01–T14). Every published value is cited from CRE99. BCBS 279
 is registered for background and for Example 4; its 37-page PDF (March 2014,
 revised April 2014), from the
 [BIS publication page](https://www.bis.org/publ/bcbs279.htm), is kept with the
@@ -282,7 +289,7 @@ matched the table above. The six source files in the `v1.0.1` tag have the
 same Git blob identities as their corresponding files in that collection; the
 two additional stored files were the CCP extract and BCBS 279 PDF. The CRE50
 copy, the ninth file, was added with its hash on 2026-10-22 and is in the
-`v1.0.2` tag.
+`v1.0.2` tag. The nine files are unchanged in the `v1.1.0` tag.
 
 A matching hash verifies that the stored bytes match the registered copy;
 it does not by itself establish regulatory interpretation, numerical
@@ -309,7 +316,7 @@ Only the first two qualify as numerical-validation references under the
 project's policy. Regression, boundary and rejection tests are evidence too,
 that the software behaves as specified, but not that a figure is correct.
 
-| Class | Meaning | In v1.0.2 |
+| Class | Meaning | In v1.1.0 |
 | --- | --- | --- |
 | **published** | Printed in a registered source, with an exact locator, compared within half a unit of the last printed digit | The 14 CRE99 values T01–T14, all Basel |
 | **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/K-SACCR/issues/100) |
@@ -357,7 +364,7 @@ contains provisions outside the stored SA-CCR and CCP extracts.
 
 | Context | Reference | Boundary |
 | --- | --- | --- |
-| Eligibility for simplified methods | CRR Art. 273a–273b; methods in Art. 281–282 | Context only; simplified SA-CCR and OEM are not implemented in v1.0.2 |
+| Eligibility for simplified methods | CRR Art. 273a–273b; methods in Art. 281–282 | Context only; simplified SA-CCR and OEM are not implemented in v1.1.0 |
 | Legal recognition of netting | CRR Art. 295–298; Basel CRE52.7–.8 and definitions in CRE50 | The user establishes legal recognition. The stored CRR extracts do not cover Art. 295–298; CRE50 is registered from 1.0.2, but only CRE50.2–.4 (the QCCP definition) were checked |
 | Collateral recognition | CRR Art. 276 and applicable credit risk mitigation provisions; Basel credit risk mitigation framework, including CRE22 | Eligibility and haircut derivation are not implemented; the workbook takes collateral after haircuts. CRE22 is not yet a registered archived source |
 | Leverage-ratio derivative exposure | CRR Art. 429c | A separate calculation context, not implemented; the article is outside the stored extracts |
