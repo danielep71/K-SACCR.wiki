@@ -18,8 +18,8 @@ This page gives both factors, every MPOR floor the engine applies, how
 remargining, disputes and large or illiquid netting sets change the MPOR, and
 where the engine's choice is a recorded decision.
 
-**Status at `v1.1.0`:** version 1.1.0, released on 2026-11-05
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)).
+**Status at `v1.2.0`:** version 1.2.0, released on 2026-11-07
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)).
 The maturity factor and MPOR rules are unchanged from 1.0.2. New in 1.0.2: the 10-day floor of trade exposures to a CCP and the per-trade
 horizon where the CCP retains VM, the role `MULTI`, settled-to-market trades,
 and an INFO line on Checks for every client-clearing and CCP netting set.
@@ -344,7 +344,7 @@ Every case except T11 is illustrative.
 
 ## 🧪 CRE99 Example 5
 
-The margined example adopted in the published validation catalogue (unchanged in v1.1.0): the trades of Examples 1 and 3 under a
+The margined example adopted in the published validation catalogue (unchanged in v1.2.0): the trades of Examples 1 and 3 under a
 margin agreement with **weekly** remargining, threshold 0, MTA 5, independent
 amount 150 and total collateral 200, of which 50 is VM (USD thousands,
 CRE99.80–.81). CRE99.83 gives MPOR = 9 + 5 = **14** business days, the
@@ -370,7 +370,7 @@ Example 5 is not the only published example involving margin agreements.
 | CCP floor and retained-VM horizon (CRE54.8(2)–(3); CRR Art. 304(3)(b), (d)) | Not validated: no published case; illustrative `illustrative-ccp-*` cases and `netting-set-ccp-*` cases, values from `tests/derivations/ccp_trade_exposure.py` |
 | Settled-to-market remaining maturity (CRE52.37(5); CRR Art. 279c(2)) | Not validated: illustrative `illustrative-settled-to-market-*` cases, values from `tests/derivations/settled_to_market.py` |
 
-The statuses describe checks actually adopted by the v1.1.0 catalogue, not
+The statuses describe checks actually adopted by the v1.2.0 catalogue, not
 the availability of published reference calculations. In particular,
 CRE99.84 supplies a margined maturity-factor reference; adding a dedicated
 expected MF and source locator to a passing test would be needed to promote

@@ -13,10 +13,12 @@
 > 📌 **Guide, not policy.** The [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix) of the methodology, the [CSV input contract](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/CSV_CONTRACT.md) and the template govern; where this page differs, the repository wins.
 
 The three input sheets, **Params**, **NettingSets** and **Trades**, column by
-column as the template at `v1.1.0` lays them out, with what the engine
+column as the template at `v1.2.0` lays them out, with what the engine
 does with each value, and the two ways to fill them: typing or pasting, or a
-CSV import through the staging sheets. Release 1.1.0 changes no input column,
-code or table. Yellow cells are inputs; from 1.1.0 the workbook protection
+CSV import through the staging sheets. Release 1.2.0 changes no input column,
+code or table; two corrections of the input contract, kept apart from its
+Ribbon changes, rename the NettingSets clearing-role header (#560) and accept
+a zero notional on every path (#561). Yellow cells are inputs; from 1.1.0 the workbook protection
 locks every cell that is not an input. Every input column has data
 validation with an input message, but the engine checks every value again, because data
 validation does not stop pasted values.
@@ -71,11 +73,15 @@ column, with the same meaning, allowed values and blank meaning.
 
 A file saved by Excel in a locale with a decimal comma or local dates is
 rejected; write the files with a program that follows the contract. A
-header-only file is valid and holds no record. To start a file, use
-**Export CSV template** on `NettingSets` or `Trades` (the header line alone,
-`K-SACCR_NettingSets_v1.csv`, `K-SACCR_Trades_v1.csv`), or **Export import
-specifications** on a staging sheet: one HTML page with every column, rule
-and finding code, and an example of each file. The full contract is
+header-only file is valid and holds no record. To start a file, use the
+**Templates** menu of the K-SACCR tab: **NettingSets template...** or
+**Trades template...** writes the header line alone
+(`K-SACCR_NettingSets_v1.csv`, `K-SACCR_Trades_v1.csv`; up to 1.1.0 the
+**Export CSV template** buttons on `NettingSets` and `Trades`), and
+**Import specification...**, like the **Export import specifications** button
+on a staging sheet, saves one HTML page with every column, rule and finding
+code, and an example of each file. The files of 1.1.0 are unchanged in
+1.2.0: contract version 1, the same column names. The full contract is
 [CSV_CONTRACT.md](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/CSV_CONTRACT.md);
 the step-by-step walk-through is in the
 [README › Importing a portfolio from CSV](https://github.com/danielep71/K-SACCR/blob/main/README.md#importing-a-portfolio-from-csv).
@@ -112,7 +118,9 @@ editable. Every other value is a reference regulatory parameter, filled grey
 and locked: it is changed only through a
 [maintenance unlock](Workbook-Guide#maintenance-unlock), and the run is then
 `WHAT-IF`, except for the conventions `DaysPerYear` and `IRBucketOffset` (see
-below).
+below). From 1.2.0 **Restore parameters** puts every one of them back to the
+regulatory value, without an unlock (see
+[below](#restore-parameters-from-120)).
 
 | Code (workbook name) | Template value | Allowed | If missing | Reference |
 | --- | --- | --- | --- | --- |
@@ -157,7 +165,50 @@ Every run is classified against the built-in parameter set
 not change the class. The class is shown in the run message, in Results C4
 and in the evidence CSV (`RUN;run_summary`). With the protection of 1.1.0, a
 grey value or a factor row changes only after a deliberate maintenance unlock
-of Params; the run on it is `WHAT-IF` as before.
+of Params; the run on it is `WHAT-IF` as before. **Restore parameters**
+(from 1.2.0) makes the parameters and the factor table equal the set again,
+so that the next run on them is `REGULATORY`; it does not change an alpha
+override, so a run with one stays `WHAT-IF`.
+
+### Restore parameters (from 1.2.0)
+
+**Restore parameters**, in the Parameters group of the K-SACCR tab (macro
+`RestoreRegulatoryParameters`, #357), writes the regulatory set
+`CRE52-CRR-2026-10-09` back to Params. Its values come from the engine's own
+definition of the set, the one every run is compared with.
+
+| | Scope |
+| --- | --- |
+| Restored | `Alpha`, `MultiplierFloor`, `BusinessDaysPerYear`, `MinMaturityBD`, `SDFloorBD`, `MPORFloorBilateral`, `MPORFloorCleared`, `MPORFloorLarge`, `BasisFactor`, `VolatilityFactor`, `IRCorrBucket12`, `IRCorrBucket23`, `IRCorrBucket13`, `LambdaThresholdIR` and `LambdaThresholdCO`; the conventions `DaysPerYear` (365) and `IRBucketOffset` (TRUE); and the 26 rows of the factor table, columns `SF_Key` to `Regimes` |
+| Not changed | `AsOfDate`, `ReportingCcy`, `Regime`, the FX table, the descriptive Reference column of the factor table, and the alpha overrides on NettingSets, which are inputs |
+
+1. **Confirmation.** `Restore the regulatory parameter set
+   CRE52-CRR-2026-10-09?` lists each value it will overwrite, now and in the
+   set, and what it leaves unchanged. **Cancel** is the default and changes
+   nothing. When Params already holds the set it says `Nothing was changed:
+   the reference parameters and the factor table on Params already hold the
+   regulatory parameter set CRE52-CRR-2026-10-09.`
+2. **Write.** On **OK** it writes only the cells that differ, through the
+   macros' protection, with no maintenance unlock, and reads each cell back.
+   A failed write puts Params back as it was and checks it, as **Commit
+   import** does, and the message says whether that succeeded.
+3. **Refusal.** A factor row below the 26 rows of the factor table, right
+   below them or further down above the FX table, refuses the restore
+   (`Nothing was restored.`, with the row), since the restore would leave it
+   in the table: remove it by hand after a maintenance unlock, then restore
+   again. A missing or broken Params workbook name refuses it too.
+4. **Effect.** `Restored the regulatory parameter set CRE52-CRR-2026-10-09.`
+   with the number of parameters and factor rows changed. Nothing is
+   recalculated: Results reads `OUT OF DATE`, and the evidence export
+   refuses, until the next **Run SA-CCR**. The status cells are recalculated
+   before the Excel settings are restored, so C5 and the Ribbon follow the
+   restore also in manual calculation.
+
+It puts back the whole set at once, not a single value: write down a what-if
+value before restoring if you need it again. Automation calls
+`RestoreRegulatoryParameters_Silent()`, which asks nothing and returns
+`RESULT=RESTORED; parameters=…; factor_rows=…`, `RESULT=UNCHANGED`,
+`RESULT=REFUSED; reason=…` or `RESULT=FAILED; error=…; rollback=…`.
 
 ### Supervisory-factor table (`SF_Table`, C28:K54)
 
@@ -219,7 +270,7 @@ negative = posted. The template holds 17 netting sets.
 | C | `NettingSetID` | Unique text | — | A row with data but no ID is ignored with an error. A repeated ID: row ignored and the netting set `INVALID`. `TOTAL`, `TOTAL CRR`, `TOTAL BCBS` are reserved |
 | D | Counterparty | Text | — | Copied to Results |
 | E | Margined (Y/N) | `Y`, `N` | `N` | `Y` when a margin agreement exchanges variation margin |
-| F | Client clearing role (N / CM / CLIENT) | `N`, `CM`, `CLIENT`, `CCP`, `MULTI` (the header keeps its 1.0.1 text) | `N` | `CM`: 5-day MPOR floor in both regimes. `CLIENT`: 5 days under CRR; under BCBS the 10-day floor, a conservative interpretation. `CCP` (from 1.0.2): the bank's trade exposure, as clearing member, to a CCP; 10-day floor in both regimes; R and S required. `MULTI` (from 1.0.2): a multi-level client structure, declared so that the set is **rejected** (`INVALID: multi-level client structure, not supported`). Every `CM`, `CLIENT` and `CCP` set gets an INFO line on Checks with its role, floor and rule |
+| F | Client clearing role (N / CM / CLIENT / CCP; MULTI rejected) | `N`, `CM`, `CLIENT`, `CCP`, `MULTI` (from 1.2.0 the header names every code, #560; up to 1.1.0 it read `Client clearing role (N / CM / CLIENT)`) | `N` | `CM`: 5-day MPOR floor in both regimes. `CLIENT`: 5 days under CRR; under BCBS the 10-day floor, a conservative interpretation. `CCP` (from 1.0.2): the bank's trade exposure, as clearing member, to a CCP; 10-day floor in both regimes; R and S required. `MULTI` (from 1.0.2): a multi-level client structure, declared so that the set is **rejected** (`INVALID: multi-level client structure, not supported`). Every `CM`, `CLIENT` and `CCP` set gets an INFO line on Checks with its role, floor and rule |
 | G | Remargin frequency N (BD) | Whole number 0 to 10,000 | 1 (daily) | MPOR adds N − 1. Below 1 is read as daily, with a warning |
 | H | >5,000 trades or illiquid collateral (Y/N) | `Y`, `N` | `N` | `Y`: 20-day MPOR floor. A margined set with more than 5,000 trades and `N` gives a warning only |
 | I | Margin disputes (Y/N) | `Y`, `N` | `N` | `Y` doubles the MPOR: 2 × (F + N − 1) in both regimes |
@@ -278,7 +329,7 @@ data but no Trade ID is rejected and makes its netting set `INCOMPLETE`.
 | J | Option type | `Call`, `Put` | Options only |
 | K | Nature | `Standard`, `Basis`, `Volatility` | Basis (factor × `BasisFactor`) and Volatility (× `VolatilityFactor`) form their own hedging sets |
 | L | Basis / vol hedging-set label | Text without `\|` or `#` | Required for Basis and Volatility trades |
-| M | Notional | > 0 | Unsigned; Direction gives the sign. EQ/CO: market price × units |
+| M | Notional | ≥ 0 (zero accepted from 1.2.0, #561) | Unsigned; Direction gives the sign. A zero notional adds nothing to the add-on, and the leg's MtM still counts in V (CRR Art. 275(1); CRE52.10). A negative notional rejects the trade (`notional must not be negative (use Direction for the sign)`). EQ/CO: market price × units |
 | N | Notional CCY | A code of the FX table | Blank = reporting currency |
 | O | MtM | Number (signed, positive = asset) | **Required**: enter 0 if the trade has no value |
 | P | MtM CCY | A code of the FX table | Blank = notional currency |
@@ -302,6 +353,17 @@ data but no Trade ID is rejected and makes its netting set `INCOMPLETE`.
 single name is entered as `CQS3`, or `CQS5` where CRR Art. 128 applies. EQ:
 `SINGLE`, `INDEX`. CO: `ELECTRICITY`, `OIL_GAS`, `METALS`, `AGRICULTURAL`,
 `OTHER`, `CLIMATIC` (CRR only).
+
+An **unlisted multi-name credit position** (a basket that is not an index
+listed on a recognised exchange) is not supported and cannot be detected
+(#580): no factor row computes the notional-weighted factor of its
+constituents, and the `CQS1`–`CQS6` rows carry the single-name correlation of
+50%, where a multi-name reference entity takes 80% (CRR Art. 280c(1)(b), (3),
+(5)(b)(ii)). Do not relabel a basket as `IG_INDEX` or `SG_INDEX` or round its
+factor to a credit quality step: the add-on would be wrong in a run still
+classified `REGULATORY`. A factor-table row with the weighted factor and a
+correlation of 80%, added after a maintenance unlock of Params, gives a
+`WHAT-IF` run.
 
 ### Dates and years
 

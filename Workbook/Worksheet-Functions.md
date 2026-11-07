@@ -17,8 +17,8 @@ them for every regulatory formula, and you can type them in any cell to check
 an intermediate figure on your own inputs. They depend on the VBA runtime
 only (no `WorksheetFunction`), so results do not depend on the Excel version
 or locale. Their names, arguments, defaults and results are a contract:
-changing one is a public API change. Release 1.1.0 leaves the module and
-`docs/PUBLIC_API.txt` unchanged.
+changing one is a public API change. Releases 1.1.0 and 1.2.0 leave the
+module and `docs/PUBLIC_API.txt` unchanged.
 
 ---
 

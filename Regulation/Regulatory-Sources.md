@@ -16,11 +16,11 @@ recorded version, and keeps a copy of each checked version in the repository,
 with its SHA-256 hash. This page lists those texts, what each is relied on for,
 when it was checked, and what has deliberately not been checked.
 
-**Release baseline: `v1.1.0`; source-register update: 2026-10-22.**
+**Release baseline: `v1.2.0`; source-register update: 2026-10-22.**
 The tagged release contains nine stored source files: the six of `v1.0.1`,
 the `CRR-CCP` extract and the BCBS 279 PDF (both added on 2026-10-18), and the
-CRE50 chapter (added on 2026-10-22). Release 1.1.0 adds no source and changes
-no stored file. Since 1.0.2, K-SACCR relies on `CRR-CCP`, `CRE50` and `CRE54`
+CRE50 chapter (added on 2026-10-22). Releases 1.1.0 and 1.2.0 add no source
+and change no stored file. Since 1.0.2, K-SACCR relies on `CRR-CCP`, `CRE50` and `CRE54`
 for the trade exposures to a CCP (role `CCP`).
 
 A source register records what the methodology was checked against. It is not
@@ -235,7 +235,7 @@ arrangement. See [Margining and MPOR](Margining-and-MPOR),
 
 CRE99 prints the five SA-CCR worked examples first published in Annex 4a of
 BCBS 279 (2014). Their printed figures are the only `published` reference
-values of v1.1.0 (T01–T14). Every published value is cited from CRE99. BCBS 279
+values of v1.2.0 (T01–T14). Every published value is cited from CRE99. BCBS 279
 is registered for background and for Example 4; its 37-page PDF (March 2014,
 revised April 2014), from the
 [BIS publication page](https://www.bis.org/publ/bcbs279.htm), is kept with the
@@ -289,7 +289,7 @@ matched the table above. The six source files in the `v1.0.1` tag have the
 same Git blob identities as their corresponding files in that collection; the
 two additional stored files were the CCP extract and BCBS 279 PDF. The CRE50
 copy, the ninth file, was added with its hash on 2026-10-22 and is in the
-`v1.0.2` tag. The nine files are unchanged in the `v1.1.0` tag.
+`v1.0.2` tag. The nine files are unchanged in the `v1.1.0` and `v1.2.0` tags.
 
 A matching hash verifies that the stored bytes match the registered copy;
 it does not by itself establish regulatory interpretation, numerical
@@ -316,7 +316,7 @@ Only the first two qualify as numerical-validation references under the
 project's policy. Regression, boundary and rejection tests are evidence too,
 that the software behaves as specified, but not that a figure is correct.
 
-| Class | Meaning | In v1.1.0 |
+| Class | Meaning | In v1.2.0 |
 | --- | --- | --- |
 | **published** | Printed in a registered source, with an exact locator, compared within half a unit of the last printed digit | The 14 CRE99 values T01–T14, all Basel |
 | **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/K-SACCR/issues/100) |
@@ -364,7 +364,7 @@ contains provisions outside the stored SA-CCR and CCP extracts.
 
 | Context | Reference | Boundary |
 | --- | --- | --- |
-| Eligibility for simplified methods | CRR Art. 273a–273b; methods in Art. 281–282 | Context only; simplified SA-CCR and OEM are not implemented in v1.1.0 |
+| Eligibility for simplified methods | CRR Art. 273a–273b; methods in Art. 281–282 | Context only; simplified SA-CCR and OEM are not implemented in v1.2.0 |
 | Legal recognition of netting | CRR Art. 295–298; Basel CRE52.7–.8 and definitions in CRE50 | The user establishes legal recognition. The stored CRR extracts do not cover Art. 295–298; CRE50 is registered from 1.0.2, but only CRE50.2–.4 (the QCCP definition) were checked |
 | Collateral recognition | CRR Art. 276 and applicable credit risk mitigation provisions; Basel credit risk mitigation framework, including CRE22 | Eligibility and haircut derivation are not implemented; the workbook takes collateral after haircuts. CRE22 is not yet a registered archived source |
 | Leverage-ratio derivative exposure | CRR Art. 429c | A separate calculation context, not implemented; the article is outside the stored extracts |

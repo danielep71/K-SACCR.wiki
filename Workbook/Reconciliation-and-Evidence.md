@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Reconciliation](https://img.shields.io/badge/Reconciliation-netting_set_%C2%B7_trade_leg-0969da?style=flat-square)
 ![Evidence](https://img.shields.io/badge/Evidence-CSV_%3B_UTF--8-1f3a5f?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.2.0-2ea44f?style=flat-square)
 
 </p>
 
@@ -27,11 +27,12 @@ with a bank's figures is **not independent validation** of either side
 | `BankTrades` | TradeCalc | `TradeReconciliation` | `SACCR_TradeReconInputs` | TradeReconciliation C5 |
 
 Both comparisons run automatically at the end of a **completed Run
-SA-CCR**. There is no separate button. Every operation (run, validate,
+SA-CCR**. There is no separate command. Every operation (run, validate,
 clear) first withdraws both reconciliations, so none outlives the results it
-compared. **Validate staging** and **Commit import** (from 1.1.0) leave
-both reconciliations in place; after a commit their C5 reads `OUT OF DATE`,
-as the inputs changed. The template ships both bank sheets **empty**; with no
+compared. **Validate staging** and **Commit import** (from 1.1.0) and
+**Restore parameters** (from 1.2.0) leave both reconciliations in place;
+after a commit or a restore their C5 reads `OUT OF DATE`, as the inputs
+changed. The template ships both bank sheets **empty**; with no
 bank figure the reconciliation sheet says
 `No bank figures on …: nothing to reconcile.`
 
@@ -190,8 +191,13 @@ formulas watched `NettingSets!$C:$Q` and `Trades!$C:$AA`; the template of
 | C5 reads | Meaning |
 | --- | --- |
 | `Reconciliation current (bank figures and inputs XXXXXXXX)` | Matches the bank figures, settings and inputs as they are |
-| `OUT OF DATE - bank figures or inputs changed since the last run; press Run SA-CCR (on Results or Trades).` | A bank figure, a setting or an input changed after the run |
-| `No reconciliation: enter bank figures on BankNettingSets and press Run SA-CCR (on Results or Trades).` | None made, or no current results |
+| `OUT OF DATE - bank figures or inputs changed since the last run; press Run SA-CCR (on the K-SACCR tab).` | A bank figure, a setting or an input changed after the run |
+| `No reconciliation: enter bank figures on BankNettingSets and press Run SA-CCR (on the K-SACCR tab).` | None made, or no current results |
+
+Up to 1.1.0 the two texts ended `(on Results or Trades).`, where the run
+buttons were; the template's initial C4 now reads `No reconciliation yet:
+enter bank figures on BankNettingSets and press Run SA-CCR (on the K-SACCR
+tab).` (BankTrades on TradeReconciliation).
 | `Status unavailable: <reason>` | A workbook name it needs is missing |
 
 The run's result line reports each comparison as `reconciliation=` and
@@ -203,9 +209,13 @@ workbook built from a template without these sheets).
 
 ## 🧾 Export evidence
 
-**Export evidence** (button on Reconciliation, macro `ExportEvidence`) writes
-the current run to **one CSV file**, offered as
-`K-SACCR_evidence_<yyyymmdd-hhnnss>.csv` in the workbook's folder.
+**Export evidence**, in the Evidence group of the K-SACCR tab (macro
+`ExportEvidence`; up to 1.1.0 a button on Reconciliation), writes the current
+run to **one CSV file**, offered as `K-SACCR_evidence_<yyyymmdd-hhnnss>.csv`
+in the workbook's folder. It works from any sheet. The tab disables it while
+Results C5 reads `OUT OF DATE` or there is no run, and while another
+operation runs; an enabled command does not mean the export will succeed,
+since the export makes every check below itself.
 
 ### Format
 
@@ -264,7 +274,7 @@ the run wrote. It is refused, with `Evidence not exported: <reason>.`, when:
 | --- | --- |
 | Excel has a recalculation pending (manual calculation) | `Excel has not finished recalculating; press F9, then Run SA-CCR if the results are out of date` |
 | Checks holds the lines of a staging validation (Origin `IMPORT`, from 1.1.0) | `Checks shows a staging validation, not the checks of the last run; press Run SA-CCR first` |
-| `ResultsStatus()` is `STALE` or `NONE`, for example after a **Commit import** | `the results are not those of the current inputs; press Run SA-CCR first` |
+| `ResultsStatus()` is `STALE` or `NONE`, for example after a **Commit import** or a **Restore parameters** | `the results are not those of the current inputs; press Run SA-CCR first` |
 | A reconciliation does not match its bank figures, settings and inputs as they are now — also when every bank figure was removed after the run, or figures were entered that were never compared | `the reconciliation of the bank figures on BankNettingSets is not current; press Run SA-CCR first` (or BankTrades) |
 | No output fingerprint was recorded | `the outputs of the last run were not recorded; press Run SA-CCR first` |
 | An output cell on Results, Checks or a reconciliation sheet differs from what the run wrote (`ResultsStatus()` is `EDITED`, from 1.0.1) | `an output cell on Results, Checks or a reconciliation sheet was changed after the run; press Run SA-CCR first` |

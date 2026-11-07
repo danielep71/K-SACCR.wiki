@@ -22,8 +22,8 @@ This page gives the RC formulas as the engine implements them, how
 collateral and variation margin enter them in each regime, the cap on the EAD
 of a margined netting set, and a worked example in which the cap binds.
 
-**Status at `v1.1.0`:** version 1.1.0, released on 2026-11-05
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)).
+**Status at `v1.2.0`:** version 1.2.0, released on 2026-11-07
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)).
 The RC and cap rules are unchanged from 1.0.1.
 
 ---
@@ -147,9 +147,9 @@ independent collateral posted are both €10 million, so NICA = 0:
 
 This distinguishes an RC of €1 million from today's net exposure of
 €0.5 million. The reference is published, but this additional example is not
-an implemented validation case in the v1.1.0 catalogue.
+an implemented validation case in the v1.2.0 catalogue.
 
-The v1.1.0 traceability table calls margined RC **exercised** because the
+The v1.2.0 traceability table calls margined RC **exercised** because the
 catalogued published EAD T14 depends on it. That describes the tests actually
 adopted, not the absence of a published RC: CRE99.82 explicitly presents the
 RC calculation, and CRE99.102–.104 gives the further example above. Promoting
@@ -365,7 +365,7 @@ cannot be detected. See [Regulatory Basis](Regulatory-Basis) and the
 | Rule | Status | Cases |
 | --- | --- | --- |
 | Unmargined RC (CRE52.10; CRR Art. 275(1)) | Basel validated; CRR not validated | Published T08; illustrative `illustrative-ir-swap-unmargined` and the one-way cases |
-| Margined RC (CRE52.18; CRR Art. 275(2)) | Basel exercised in the v1.1.0 catalogue; CRR not validated | Published EAD T14; the available published RC references in CRE99.82 and .102–.104 are not direct RC checks in that catalogue |
+| Margined RC (CRE52.18; CRR Art. 275(2)) | Basel exercised in the v1.2.0 catalogue; CRR not validated | Published EAD T14; the available published RC references in CRE99.82 and .102–.104 are not direct RC checks in that catalogue |
 | Cap (CRE52.2; CRR Art. 274(3)) | Not validated: none of the adopted published checks T01–T14 makes it bind | Illustrative T15–T18 and `TEST_Invariants` |
 
 These are the recorded test statuses, not a claim that published reference

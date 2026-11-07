@@ -13,14 +13,14 @@
 
 The worked examples are the numerical test cases of K-SACCR: five Basel
 examples printed in CRE99, whose values are the only `published` evidence of
-v1.1.0, and a set of illustrative cases that show the CRR rules and the engine's
+v1.2.0, and a set of illustrative cases that show the CRR rules and the engine's
 behaviour. Each case is a JSON fixture with one expected file per regime; the
 generated module `TEST_Cases` runs them in Excel through the input sheets.
 
-**Status at `v1.1.0`:** version 1.1.0, released on 2026-11-05
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)).
+**Status at `v1.2.0`:** version 1.2.0, released on 2026-11-07
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)).
 The values below are the expected values stored in the repository; the
-"template run" column is a saved demonstration-portfolio result, not a new Excel execution. The examples and catalogue mapping below describe v1.1.0; links to `main` may evolve. The fixed-version fixture and expected-file links below allow reproduction of that baseline. The CRE99 and T15–T28 values are those of 1.0.1; 1.0.2 adds the illustrative [clearing, CCP and settled-to-market cases](#-clearing-ccp-and-settled-to-market-cases-from-102). Release 1.1.0 changes no fixture and no expected value; it corrects the references of some illustrative values.
+"template run" column is a saved demonstration-portfolio result, not a new Excel execution. The examples and catalogue mapping below describe v1.2.0; links to `main` may evolve. The fixed-version fixture and expected-file links below allow reproduction of that baseline. The CRE99 and T15–T28 values are those of 1.0.1; 1.0.2 adds the illustrative [clearing, CCP and settled-to-market cases](#-clearing-ccp-and-settled-to-market-cases-from-102). Release 1.1.0 changes no fixture and no expected value; it corrects the references of some illustrative values. Release 1.2.0 changes no fixture and no expected value.
 
 ---
 
@@ -191,17 +191,17 @@ Amounts are already converted into the fixture's calculation currency:
 an `EUR` interest-rate risk-factor label is not a request to convert that
 fixture's USD notional again.
 
-| Example | Fixed v1.1.0 inputs | Fixed v1.1.0 Basel expected outputs |
+| Example | Fixed v1.2.0 inputs | Fixed v1.2.0 Basel expected outputs |
 | --- | --- | --- |
-| 1 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/expected/cre99-example-1.bcbs.json) |
-| 2 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/expected/cre99-example-2.bcbs.json) |
-| 3 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/expected/cre99-example-3.bcbs.json) |
-| 4 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/expected/cre99-example-4.bcbs.json) |
-| 5 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.1.0/tests/expected/cre99-example-5.bcbs.json) |
+| 1 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-1.bcbs.json) |
+| 2 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-2.bcbs.json) |
+| 3 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-3.bcbs.json) |
+| 4 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-4.bcbs.json) |
+| 5 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-5.bcbs.json) |
 
 The 1.0.2 fixtures add the CCP and settlement fields of the new format, left
 blank (`null`, `ordinary`); the inputs and expected values are those of 1.0.1.
-These files are unchanged in 1.1.0.
+These files are unchanged in 1.1.0 and 1.2.0.
 
 Official source: [CRE99, examples 1–5](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/99/inforce/2023-01-01/published/2020-03-27), including the rounding convention in CRE99.20.
 

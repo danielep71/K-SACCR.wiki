@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Excel](https://img.shields.io/badge/Excel-Windows_64--bit-217346?style=flat-square&logo=microsoft-excel&logoColor=white)
 ![Python](https://img.shields.io/badge/Checks-Python_3.10+-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.2.0-2ea44f?style=flat-square)
 
 </p>
 
@@ -13,12 +13,13 @@
 
 This page takes you from a fresh clone to a compiled workbook that has run the
 demonstration portfolio and, if you want, the ten test suites (the harness
-among them). Version 1.1.0 was released on 2026-11-05: you can either
+among them). Version 1.2.0 was released on 2026-11-07: you can either
 **download the released workbook** (see [below](#-released-workbook)) or
 **build** one from the macro-free template and the exported VBA source of one
-commit, as the steps after it describe. Coming from 1.0.2? The input columns
-are unchanged, but the new workbook is protected: see
-[Moving inputs from 1.0.2](#-moving-inputs-from-102).
+commit, as the steps after it describe. From 1.2.0 every command is on the
+workbook's **K-SACCR** Ribbon tab and the workbook opens on its Home sheet.
+Coming from 1.1.0? The input columns are unchanged, but one NettingSets
+header is new: see [Moving inputs from 1.1.0](#-moving-inputs-from-110).
 
 > ⚠️ VBA runs with your Office permissions. Review the source, follow your
 > organisation's macro policy, never enable macros in an untrusted workbook,
@@ -29,24 +30,27 @@ are unchanged, but the new workbook is protected: see
 
 ## 📦 Released workbook
 
-The [1.1.0 release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)
-carries `K-SACCR_1.1.0.xlsm`, a **production** workbook (the template and the
-engine and sheet macros of `src/` at `v1.1.0`, without the test modules, with
-the demonstration portfolio), the user manual `K-SACCR_User_Manual_1.1.0.pdf`
-and `SHA256SUMS.txt`.
+The [1.2.0 release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)
+carries `K-SACCR_1.2.0.xlsm`, a **production** workbook (the template and the
+engine, command macros and Ribbon callbacks of `src/` at `v1.2.0`, without
+the test modules, with the demonstration portfolio), the user manual
+`K-SACCR_User_Manual_1.2.0.pdf` and `SHA256SUMS.txt`.
 
-1. Download `K-SACCR_1.1.0.xlsm` and `SHA256SUMS.txt`.
+1. Download `K-SACCR_1.2.0.xlsm` and `SHA256SUMS.txt`.
 2. Check the workbook's SHA-256 in PowerShell, in the download folder, with
-   `Get-FileHash .\K-SACCR_1.1.0.xlsm -Algorithm SHA256`; it must equal the
-   line for `K-SACCR_1.1.0.xlsm` in `SHA256SUMS.txt` (letter case aside),
-   `a011fb5aea9b0938ad9ded8b89ff2318cc10f5ce0f7f96557e1cc12ebd5f908d`. If
+   `Get-FileHash .\K-SACCR_1.2.0.xlsm -Algorithm SHA256`; it must equal the
+   line for `K-SACCR_1.2.0.xlsm` in `SHA256SUMS.txt` (letter case aside),
+   `79d8e0c9293ecd672980bf9f4b0c019b385353c1a1e1acd9a7d3ec0c8cb3c991`. If
    it differs, delete the file.
 3. Only after the hash check, and if your macro policy allows it, unblock the
    file (right-click → **Properties** → **Unblock**, or
-   `Unblock-File .\K-SACCR_1.1.0.xlsm`), open it and enable macros.
+   `Unblock-File .\K-SACCR_1.2.0.xlsm`), open it and enable macros.
 
-The workbook opens protected: only the yellow input cells can be changed
-(see [Workbook Guide](Workbook-Guide)).
+The workbook opens on **Home**, protected: only the yellow input cells can be
+changed. Check that the Ribbon has a **K-SACCR** tab (**Alt, K, S**) with the
+groups Calculation, CSV import, Evidence, Parameters, Status and Navigate,
+and that its Status group reads `Results: NONE` before any run (see
+[Workbook Guide](Workbook-Guide)).
 
 Then go to step 6, *Run the demonstration portfolio*. Details:
 [INSTALLATION.md › Released workbook](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#released-workbook).
@@ -60,10 +64,10 @@ To run the test suites, build a **development** workbook from source as below.
 | ---: | --- | --- |
 | 1 | Check the host | Windows desktop Excel, 64-bit |
 | 2 | Clone and run `python tools/check.py` | Static gates pass on a clean checkout |
-| 3 | Save the template as `.xlsm` | A workbook with the 18 sheets and no VBA |
+| 3 | Save the template as `.xlsm` | A workbook with the 19 sheets, the K-SACCR tab and no VBA |
 | 4 | Import the VBA (launcher or by hand) | Production or development workbook |
 | 5 | **Debug → Compile VBAProject** | No compile error |
-| 6 | Press **Run SA-CCR** | Results for the demonstration portfolio |
+| 6 | Press **Run** on the K-SACCR tab | Results for the demonstration portfolio |
 | 7 | `Test_RunAll` (development workbook only) | `RESULT=PASS; suites=10; passed=10; failed=0` |
 
 ---
@@ -82,7 +86,10 @@ and recorded in [INSTALLATION.md › Supported hosts](https://github.com/daniele
 The VBA project uses only the four default references of a new workbook:
 *Visual Basic For Applications*, *Microsoft Excel 16.0 Object Library*,
 *OLE Automation* and *Microsoft Office 16.0 Object Library*. No add-in, DLL,
-COM component or `Scripting.Dictionary` is needed.
+COM component or `Scripting.Dictionary` is needed. From 1.2.0 the workbook
+declares one function that is part of Windows, `RtlMoveMemory` of
+`kernel32`, to keep its Ribbon tab updating after a VBA reset; nothing is
+installed (see [Workbook Guide › When the tab updates](Workbook-Guide#when-the-tab-updates)).
 
 | Tool | Needed for |
 | --- | --- |
@@ -128,13 +135,13 @@ Details: [INSTALLATION.md › Portfolio size](https://github.com/danielep71/K-SA
 ```sh
 git clone https://github.com/danielep71/K-SACCR.git
 cd K-SACCR
-git switch --detach v1.1.0
+git switch --detach v1.2.0
 python tools/check.py
 ```
 
 All gates must pass; reports go to the ignored `test-results/` folder. The
 gates are static: they never compile VBA or open Excel (see
-[Validation Approach](Validation-Approach)). `v1.1.0` is the released source;
+[Validation Approach](Validation-Approach)). `v1.2.0` is the released source;
 for current development, switch to the
 [active release branch](https://github.com/danielep71/K-SACCR/blob/main/docs/GOVERNANCE.md#branches)
 instead.
@@ -154,8 +161,10 @@ in Git.
    **outside** the checkout (or in the ignored `test-results/`). Built
    workbooks are never committed.
 
-The template holds the 18 sheets, the workbook names, formulas, data
-validation, the sheet buttons and the sheet protection, and no VBA project. Its demonstration
+The template holds the 19 sheets, the workbook names, formulas, data
+validation, the buttons of the two staging sheets, the sheet protection and,
+from 1.2.0, the K-SACCR Ribbon tab as its `customUI/customUI14.xml` part, and
+no VBA project. A **Save As** `.xlsm` keeps the tab. Its demonstration
 portfolio has 17 netting sets and 65 trade rows valued on 2026-09-30 in EUR
 (see [Inputs](Inputs)).
 
@@ -163,7 +172,7 @@ Decide which kind of workbook you are building:
 
 | Kind | Holds | Use |
 | --- | --- | --- |
-| **Production** | The ten standard modules of `src/` (engine, CSV reader, worksheet functions, sheet macros) and the document modules | A workbook that calculates |
+| **Production** | The eleven standard modules of `src/` (engine, CSV reader, worksheet functions, command macros, Ribbon callbacks) and the document modules | A workbook that calculates |
 | **Development** | The production modules plus every module of `tests/modules/` | A workbook that runs the test suites, which **rewrite the input and output sheets** |
 
 Never run the test suites in a workbook that holds data you care about.
@@ -194,8 +203,8 @@ The synchronizer then asks two questions:
 
 | # | Prompt | Answers |
 | ---: | --- | --- |
-| 1 | `Production or development? [P/D]` | **P**: engine, worksheet functions and sheet-button macros. **D**: those plus every test module. Any other answer cancels (exit code 2, workbook unchanged) |
-| 2 | `Replace the code of these N sheet module(s) as well? [Y/N]` | Answer **Y** when building from the template. The worksheet and `ThisWorkbook` modules hold only `Option Explicit`, except those of the two staging sheets, which show `EDITED` after a manual change and refresh their status when activated. **N** with nothing else to import exits with code 2 and changes nothing |
+| 1 | `Production or development? [P/D]` | **P**: engine, worksheet functions, command macros and Ribbon callbacks. **D**: those plus every test module. Any other answer cancels (exit code 2, workbook unchanged) |
+| 2 | `Replace the code of these N sheet module(s) as well? [Y/N]` | Answer **Y** when building from the template. The worksheet modules hold only `Option Explicit`, except those of the two staging sheets, which show `EDITED` after a manual change and refresh their status when activated; from 1.2.0 `ThisWorkbook` refreshes the Ribbon tab and keeps its pointer out of every saved file. **N** with nothing else to import exits with code 2 and changes nothing |
 
 It opens the workbook in its own Excel instance with macros, events,
 external-link updates and automatic calculation disabled, checks that sheet
@@ -236,15 +245,23 @@ File** in this order (alphabetical within each folder):
 | 8 | `src/core/CORE_Util.bas` | `CORE_Util` | Both |
 | 9 | `src/modules/SACCR_Formulas.bas` | `SACCR_Formulas` | Both |
 | 10 | `src/workbook/M_Main.bas` | `M_Main` | Both |
-| 11–23 | `tests/modules/TEST_*.bas` (Aggregation, Benchmark, CaseRunner, Cases, CsvReader, Formulas, Harness, Import, InputValidation, Invariants, MainState, Reconcile, Suite) | `TEST_*` | Development only |
+| 11 | `src/workbook/M_Ribbon.bas` | `M_Ribbon` | Both |
+| 12–24 | `tests/modules/TEST_*.bas` (Aggregation, Benchmark, CaseRunner, Cases, CsvReader, Formulas, Harness, Import, InputValidation, Invariants, MainState, Reconcile, Suite) | `TEST_*` | Development only |
+
+The Ribbon tab calls every command through `M_Ribbon`, and the staging-sheet
+buttons call `M_Main`; until both are imported a click shows that Excel
+cannot find the macro.
 
 **Document modules** (`ThisWorkbook.cls` and the `sh*.cls` sheet modules in
 `src/workbook/`) are **not imported**: importing would create a new class such
 as `ThisWorkbook1`. Open the `.cls` in a text editor, copy the code below the
 `Attribute` lines and paste it into the existing module. Only
-`shImportNettingSets` and `shImportTrades` hold more than `Option Explicit`:
-their code shows `EDITED` on a staging sheet changed by hand. The FormulaTest
-sheet keeps the code name `shTests`. Never paste source into arbitrarily named
+`shImportNettingSets`, `shImportTrades` and, from 1.2.0, `ThisWorkbook` hold
+more than `Option Explicit`: the staging sheets' code shows `EDITED` on a
+staging sheet changed by hand, and the events of `ThisWorkbook` refresh the
+Ribbon tab and remove its hidden pointer name before every save. The Home
+sheet's module is `shHome`; the FormulaTest sheet keeps the code name
+`shTests`. Never paste source into arbitrarily named
 modules: the component name (`VB_Name`) is part of the contract.
 
 ---
@@ -260,11 +277,13 @@ duplicate older copy of a module, or an extra reference (see
 
 ## ▶️ 6. Run the demonstration portfolio
 
-Open the workbook with macros enabled and press **Run SA-CCR** (on Trades,
-Results or TestCatalogue). The message box reports the economic trades and
-legs used, the total EAD per regime, the errors and warnings, and whether the
-parameters are the regulatory set. For the template's portfolio the repository
-records:
+Open the workbook with macros enabled: it opens on Home. Press **Run** on
+the K-SACCR tab, which runs **Run SA-CCR**
+(before 1.2.0, a button on Trades, Results or TestCatalogue). A completed run
+opens Results, and the message box reports the economic trades and legs used,
+the total EAD per regime, the errors and warnings, and whether the parameters
+are the regulatory set; the Status group then reads `Results: CURRENT`. For
+the template's portfolio the repository records:
 
 | Figure | Value |
 | --- | --- |
@@ -273,7 +292,7 @@ records:
 | Netting sets with EAD withheld | 2 |
 | Total EAD CRR | 48,595,558 |
 | Total EAD BCBS | 40,784,020 |
-| Input fingerprint | `3B2754CA` (the 1.0.1 release workbook: `7B68D18F`) |
+| Input fingerprint | `119D94E2` (1.0.2 and 1.1.0: `3B2754CA`; the 1.0.1 release workbook: `7B68D18F`) |
 | Run class | `REGULATORY` (parameter set `CRE52-CRR-2026-10-09`) |
 
 The five errors are deliberate: three trades are excluded and two netting sets
@@ -282,10 +301,11 @@ by regime (#276):
 `EAD withheld for 2 netting set(s) with rejected trades or invalid inputs: BCBS 2.`
 The two totals are never added together. Then read [Outputs and Statuses](Outputs-and-Statuses): the
 Results status cell C5 should start with `Inputs unchanged since the last run
-(inputs 3B2754CA)` (in 1.0.0: `Results current (inputs …)`). The fingerprint
+(inputs 119D94E2)` (in 1.0.0: `Results current (inputs …)`). The fingerprint
 covers the input headers, so the new columns of 1.0.2 changed it although the
-demonstration inputs and their EADs did not change; 1.1.0 changes no input
-header and keeps it.
+demonstration inputs and their EADs did not change; 1.1.0 changed no input
+header and kept it, and the clearing-role header of 1.2.0 (#560) changes it
+again, with the same EADs.
 
 <details>
 <summary>Screenshot: Results after the demonstration run</summary>
@@ -307,10 +327,10 @@ Test_RunAll
 ```
 
 It runs the harness and the nine suites in turn and prints a summary; the
-run of 2026-11-03 recorded in the README ended with:
+run of 2026-11-06 recorded in the README ended with:
 
 ```text
-RESULT=PASS; suites=10; passed=10; failed=0; seconds=139,2
+RESULT=PASS; suites=10; passed=10; failed=0; seconds=109,9
 ```
 
 The suites rewrite inputs, outputs and Params and restore them afterwards.
@@ -348,25 +368,33 @@ rebuild from the current template. A workbook holding retired module names
 refused by the synchronizer before anything changes. A workbook built from a
 1.0.2 or earlier template has no staging sheets, no Origin column on Checks
 and no protection; a synchronization of its sheet modules stops on the
-missing staging modules. Rebuild it from the current template.
+missing staging modules. A workbook built from the 1.1.0 template has no
+Home sheet and no Ribbon tab, and with the VBA of 1.2.0 a run stops at its
+NettingSets header F6. Rebuild it from the current template.
 
-### 🔀 Moving inputs from 1.0.2
+### 🔀 Moving inputs from 1.1.0
 
-Version 1.1.0 changes no input: NettingSets, Trades, BankNettingSets and
-BankTrades keep their headers in the same order, and Params keeps its codes
-and tables. Moved by header, a 1.0.2 portfolio gives the same EAD in 1.1.0.
+Version 1.2.0 changes one input header and no input column: NettingSets,
+Trades, BankNettingSets and BankTrades keep their columns in the same order
+with the same meaning, and Params keeps its codes and tables. Moved column by
+column under the same header, a 1.1.0 portfolio gives the same EAD in 1.2.0.
 What matters when moving:
 
 | Point | What to do |
 | --- | --- |
-| The 1.1.0 workbook is protected | Paste **values only** into the input columns; a paste into a locked cell is refused. Rows cannot be deleted: clear the demonstration rows instead |
-| Params | Only the reporting date, the reporting currency, the default regime and the FX table can be changed; the reference parameters are locked (grey). A changed reference parameter needs the maintenance unlock, and the run is then `WHAT-IF` (except for the conventions `DaysPerYear` and `IRBucketOffset`) |
-| CSV instead of paste | Export the blank templates (**Export CSV template** on NettingSets and Trades), fill them with a program that writes the CSV contract, then **Import CSV**, **Validate staging** and **Commit import** (see [Inputs](Inputs)). Params and the bank sheets are not imported |
+| The clearing-role header (#560) | NettingSets F6 now reads `Client clearing role (N / CM / CLIENT / CCP; MULTI rejected)`, where 1.1.0 read `Client clearing role (N / CM / CLIENT)`; the codes and their treatment are unchanged. Copy the **data rows only**, never the header row. A run compares the input headers, so a workbook built from the 1.1.0 template stops at NettingSets F6 with the VBA of 1.2.0: move its inputs into a new workbook rather than editing it. (The CHANGELOG also describes typing the new header into NettingSets F6 and Import_NettingSets G9 of a copy, after unprotecting both sheets.) |
+| The input fingerprint | It covers the headers, so the same inputs give a different fingerprint in 1.2.0 (the demonstration portfolio: `inputs=119D94E2`). Compare the two versions by their Results, not by their fingerprints |
+| Zero notionals (#561) | A leg with a notional of 0, which both versions' calculation accepts, is from 1.2.0 also accepted by the Trades validation and the CSV import, which rejected it in 1.1.0; a negative notional is still rejected |
+| Both workbooks are protected | Paste **values only** into the input columns; a paste into a locked cell is refused. Rows cannot be deleted: clear the demonstration rows instead. Selecting and copying cells of the 1.1.0 workbook is allowed |
+| Params | Move the reporting date, the reporting currency and the default regime by their `Code`, and the FX rates by `FX_Ccy`. The reference parameters are locked (grey). If you changed one deliberately in 1.1.0, make the same change again by a maintenance unlock (the run is then `WHAT-IF`, except for `DaysPerYear` and `IRBucketOffset`); otherwise keep the delivered values, which **Restore parameters** can put back |
+| CSV instead of paste | The CSV files are unchanged: contract version 1, the same column names, `clearing_role` included, so files prepared for 1.1.0 import as they are. The blank templates are now written by **Templates** on the K-SACCR tab; then **Import CSV**, **Validate staging** and **Commit import** (see [Inputs](Inputs)). Params and the bank sheets are not imported |
 
 Either way, run both workbooks on the same inputs and compare their Results
-before relying on the new one. A portfolio from 1.0.1 or earlier lacks the
-four input columns of 1.0.2 (NettingSets R:S, Trades AB:AC, with Comment
-moved to AD): leave them blank for an ordinary netting set or trade (see the
+before relying on the new one. A portfolio from 1.0.2 or earlier moves the
+same way: 1.1.0 changed no input column. A portfolio from 1.0.1 or earlier
+lacks the four input columns of 1.0.2 (NettingSets R:S, Trades AB:AC, with
+Comment moved to AD): leave them blank for an ordinary netting set or trade
+(see the
 [CHANGELOG](https://github.com/danielep71/K-SACCR/blob/main/CHANGELOG.md)).
 
 To remove K-SACCR, delete the `.xlsm`, any `*.pre-vba-sync.*` backup beside it
@@ -377,7 +405,7 @@ project object model** off again if you enabled it only for the build.
 
 ## 🔗 Related
 
-- [Workbook Guide](Workbook-Guide) — the 18 sheets and their buttons
+- [Workbook Guide](Workbook-Guide) — the 19 sheets and the K-SACCR tab
 - [Inputs](Inputs) — Params, NettingSets and Trades column by column
 - [Outputs and Statuses](Outputs-and-Statuses) — reading Results and Checks
 - [Troubleshooting](Troubleshooting) — run stops, launcher messages, macros disabled

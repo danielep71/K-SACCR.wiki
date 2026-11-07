@@ -3,19 +3,21 @@
 <p align="center">
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
-![Sheets](https://img.shields.io/badge/Sheets-18-217346?style=flat-square)
-![Buttons](https://img.shields.io/badge/Buttons-11_macros-0969da?style=flat-square)
+![Sheets](https://img.shields.io/badge/Sheets-19-217346?style=flat-square)
+![Ribbon](https://img.shields.io/badge/Ribbon-K--SACCR_tab-0969da?style=flat-square)
 ![Protection](https://img.shields.io/badge/Protection-every_sheet-1f3a5f?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.2.0-2ea44f?style=flat-square)
 
 </p>
 
-> 📌 **Guide, not policy.** The template [`src/workbook/SACCR_Template.xlsx`](https://github.com/danielep71/K-SACCR/blob/main/src/workbook/SACCR_Template.xlsx), the [README](https://github.com/danielep71/K-SACCR/blob/main/README.md#how-a-run-works) and [WORKBOOK_PROTECTION.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md) govern; where this page differs, the repository wins.
+> 📌 **Guide, not policy.** The template [`src/workbook/SACCR_Template.xlsx`](https://github.com/danielep71/K-SACCR/blob/main/src/workbook/SACCR_Template.xlsx), the [README](https://github.com/danielep71/K-SACCR/blob/main/README.md#how-a-run-works), [RIBBON.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/RIBBON.md) and [WORKBOOK_PROTECTION.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md) govern; where this page differs, the repository wins.
 
-A map of the workbook built from the template at `v1.1.0`: what each of
-the 18 sheets is for, where its table starts, which buttons it carries, what
-the protection lets you change, and how the workbook tells you whether its
-results still describe the inputs.
+A map of the workbook built from the template at `v1.2.0`: what each of
+the 19 sheets is for, where its table starts, the commands of the **K-SACCR**
+Ribbon tab and the buttons left on the staging sheets, what the protection
+lets you change, and how the workbook tells you whether its results still
+describe the inputs. From 1.2.0 the workbook opens on **Home**, its first
+sheet, and **README** is the last tab.
 
 ---
 
@@ -27,7 +29,7 @@ names**, not fixed rows, so rows can move without breaking the engine.
 
 | # | Sheet | Kind | Table starts at (workbook name) | Holds |
 | ---: | --- | --- | --- | --- |
-| 1 | `README` | Guide | — | How to use, sign and input conventions, methodology summary, sheet list, worksheet functions, scope and limitations, and the reference card picture (heading C78) |
+| 1 | `Home` | Start page (from 1.2.0) | — | What K-SACCR calculates and does not cover (C5:D8), the six steps of a run with the commands they use (C10:D17), and a link to every other sheet (C19:D37); no input |
 | 2 | `Params` | Input | `Params_Code` (C5), `SF_Table` (C28:K54), `FX_Table` (C57:E62) | Run parameters, supervisory-factor table, FX rates |
 | 3 | `NettingSets` | Input | `NettingSets_Header` (C6) | One row per netting set, columns C–S |
 | 4 | `Trades` | Input | `Trades_Header` (C4) | One row per trade leg, columns C–AD |
@@ -45,53 +47,202 @@ names**, not fixed rows, so rows can move without breaking the engine.
 | 16 | `TestCatalogue` | Regression | Header row 6, tests in rows 7–34 | 28 reference tests read from Results and TradeCalc |
 | 17 | `FormulaTest` | Unit tests | Tolerance E4 (`FormulaTest_Tolerance`), header row 6, tests in rows 7–28 | The `SACCR_*` functions against Excel's own formulas |
 | 18 | `Basel_vs_CRR` | Documentation | Header row 5, rows 6–33 | 28 rows comparing CRE52 and the CRR, with the workbook treatment |
+| 19 | `README` | Guide | — | How to use, sign and input conventions, methodology summary, sheet list, worksheet functions, scope and limitations, and the reference card picture (heading C78); the last tab from 1.2.0 |
 
 Detailed column lists are on [Inputs](Inputs) (sheets 2–6),
 [Outputs and Statuses](Outputs-and-Statuses) (7–11) and
-[Reconciliation and Evidence](Reconciliation-and-Evidence) (12–15).
+[Reconciliation and Evidence](Reconciliation-and-Evidence) (12–15). The
+sheets are listed in the order of their tabs, which is also the order of the
+Go to menu.
 
 ---
 
-## 🔘 Buttons and macros
+## 🎛️ The K-SACCR Ribbon tab
 
-The template carries twenty form buttons. They call macros of `M_Main` by
-name, so they work once `M_Main` is imported.
+From 1.2.0 every command is on the workbook's own Ribbon tab, **K-SACCR**
+(#213–#216); **Alt, K, S** opens it from the keyboard. The template carries
+the tab as its `customUI/customUI14.xml` part, from
+[`src/workbook/customUI14.xml`](https://github.com/danielep71/K-SACCR/blob/main/src/workbook/customUI14.xml),
+so every workbook built from it has the tab. The tab shows only while the
+K-SACCR workbook is the active workbook, and every command acts on that
+workbook only. It runs the existing macros of `M_Main` through the callbacks
+of `M_Ribbon`; each macro keeps its own protection, refusal while another
+operation runs, error handling and every gate of a staging validation, a
+commit or an export. The contract, control by control, is
+[RIBBON.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/RIBBON.md).
 
-| Sheet | Buttons | Macros |
+| Group | Controls |
+| --- | --- |
+| Calculation | Split button **Run**: the button runs **Run SA-CCR**; its menu holds **Run SA-CCR**, **Validate inputs** and **Clear outputs** |
+| CSV import | Menu **Import CSV** (**NettingSets file...**, **Trades file...**) · **Validate staging** · **Commit import** · menu **Templates** (**NettingSets template...**, **Trades template...**, **Import specification...**) |
+| Evidence | **Export evidence** |
+| Parameters | **Restore parameters** |
+| Status | Three read-only labels: Results, NettingSets staging, Trades staging |
+| Navigate | Split button **Go to**: the button opens Home; its menu lists every sheet |
+
+| Control | Keytip | Macro |
 | --- | --- | --- |
-| `NettingSets` | **Export CSV template** | `ExportNettingSetsCsvTemplate` |
-| `Trades` | **Run SA-CCR** · **Validate inputs** · **Clear outputs** · **Export CSV template** | `RunSACCR` · `ValidateInputs` · `ClearOutputs` · `ExportTradesCsvTemplate` |
-| `Import_NettingSets` | **Import CSV** · **Validate staging** · **Commit import** · **Export import specifications** | `ImportNettingSetsCsv` · `ValidateStaging` · `CommitImport` · `ExportImportSpecification` |
-| `Import_Trades` | **Import CSV** · **Validate staging** · **Commit import** · **Export import specifications** | `ImportTradesCsv` · `ValidateStaging` · `CommitImport` · `ExportImportSpecification` |
-| `Results` | **Run SA-CCR** · **Validate inputs** · **Clear outputs** | `RunSACCR` · `ValidateInputs` · `ClearOutputs` |
-| `TestCatalogue` | **Run SA-CCR** · **Validate inputs** · **Clear outputs** | `RunSACCR` · `ValidateInputs` · `ClearOutputs` |
-| `Reconciliation` | **Export evidence** | `ExportEvidence` |
+| **Run** (split button) · **Run SA-CCR** in its menu | R · R | `RunSACCR` |
+| **Validate inputs** | V | `ValidateInputs` |
+| **Clear outputs** | C | `ClearOutputs` |
+| **NettingSets file...** · **Trades file...** | I, N · I, T | `ImportNettingSetsCsv` · `ImportTradesCsv` |
+| **Validate staging** | V | `ValidateStaging` |
+| **Commit import** | M | `CommitImport` |
+| **NettingSets template...** · **Trades template...** | P, N · P, T | `ExportNettingSetsCsvTemplate` · `ExportTradesCsvTemplate` |
+| **Import specification...** | P, S | `ExportImportSpecification` |
+| **Export evidence** | E | `ExportEvidence` |
+| **Restore parameters** | A | `RestoreRegulatoryParameters` |
+| **Go to** (split button) | G | — |
+
+The keytip of a menu entry applies once its menu is open. The labels of the
+large buttons are short; the full name is in the screentip. The **Templates**
+menu writes blank CSV files or the import specification, which describe input
+files; **Export evidence** writes the evidence CSV of a run. They are
+different operations.
+
+### What each command does
 
 | Macro | What it does | What it leaves |
 | --- | --- | --- |
-| `RunSACCR` | Recalculates the workbook, validates every input, calculates, writes Results, HedgingSets, Buckets, TradeCalc and Checks, then both reconciliations | A message box with trades used, total EAD per regime, errors and warnings, run class, the netting sets whose EAD is withheld (split by regime), and the reconciliation lines; the Checks sheet is brought forward when the run stops |
-| `ValidateInputs` | Clears the outputs, recalculates and validates; writes **Checks only** | Message `Validation finished: N error(s), M warning(s).` and the Checks sheet in front; Results C4 says `outputs cleared: press Run SA-CCR to calculate` |
-| `ClearOutputs` | Empties the five output tables and both reconciliations | Results C4 reads `Outputs cleared <time>` |
+| `RunSACCR` | Recalculates the workbook, validates every input, calculates, writes Results, HedgingSets, Buckets, TradeCalc and Checks, then both reconciliations | A message box with trades used, total EAD per regime, errors and warnings, run class, the netting sets whose EAD is withheld (split by regime), and the reconciliation lines. From 1.2.0 a completed run opens **Results**, and its message ends `See the Checks sheet for details.` when there are errors or warnings; a run that stops opens **Checks** (#589) |
+| `ValidateInputs` | Clears the outputs, recalculates and validates; writes **Checks only** | Message `Validation finished: N error(s), M warning(s).` and **Checks** opened; Results C4 says `outputs cleared: press Run SA-CCR to calculate` |
+| `ClearOutputs` | Empties the five output tables and both reconciliations | Results C4 reads `Outputs cleared <time>`; the active sheet stays |
 | `ExportEvidence` | Writes the evidence CSV of the current run to a file you choose | Refused with a reason when anything is out of date; see [Reconciliation and Evidence](Reconciliation-and-Evidence) |
 | `ExportNettingSetsCsvTemplate`, `ExportTradesCsvTemplate` | Writes the blank CSV template of that sheet, its header line alone, to a file you choose (`K-SACCR_NettingSets_v1.csv`, `K-SACCR_Trades_v1.csv`) | The workbook unchanged |
 | `ImportNettingSetsCsv`, `ImportTradesCsv` | Reads a CSV file you choose and writes its records onto the staging sheet as text, each with its CSV line | The staging sheet reads `LOADED`; a structural finding loads nothing. The input sheets, Results and the run fingerprints unchanged |
 | `ValidateStaging` | Recalculates, then checks the staged rows of both staging sheets against the CSV contract, each other, the input sheets and Params | Findings on Checks with the Origin `IMPORT`, staged cells with a finding in red, each staging sheet `VALID` or `INVALID`. The input sheets unchanged |
 | `CommitImport` | After a confirmation (Cancel is the default), replaces `NettingSets`, `Trades` or both, whole, with the staged rows of a `VALID` validation that still holds | Committed staging sheets read `COMMITTED`; Results C5 reads `OUT OF DATE` until the next run. Calculates nothing |
 | `ExportImportSpecification` | Saves the import specification, one HTML page describing both CSV files with an example of each (`K-SACCR_Import_Specification_v1.html`) | The workbook unchanged |
+| `RestoreRegulatoryParameters` (from 1.2.0, #357) | After a confirmation that lists every value it overwrites (Cancel is the default), writes the regulatory parameter set `CRE52-CRR-2026-10-09` back to Params, without a maintenance unlock | The reference parameters, `DaysPerYear`, `IRBucketOffset` and the 26 factor rows as in the set; Results C5 reads `OUT OF DATE` and the evidence export refuses until the next run. See [Inputs › Restore parameters](Inputs#restore-parameters-from-120) |
 
 Every operation captures Excel's calculation mode, events and screen updating,
 changes them for speed, and restores them as it found them, also after a
 failure. A second operation started while one runs is refused
 (`An SA-CCR operation is already running.`). The CSV import from end to end
-is on [Inputs](Inputs#-ways-to-fill-the-inputs). For callers without buttons
-there are silent entry points (`RunSACCR_Silent`, `ValidateInputs_Silent`,
-`ClearOutputs_Silent`, `ExportEvidence_Silent`, `ResultsStatus`, and for the
-CSV import `ReadCsv_Silent`, `ImportCsv_Silent`, `ValidateStaging_Silent`,
-`CommitStaging_Silent`, `ExportCsvTemplate_Silent`,
-`ExportImportSpecification_Silent`); see [How It Works](How-It-Works) and
+is on [Inputs](Inputs#-ways-to-fill-the-inputs). For callers without the
+Ribbon there are silent entry points (`RunSACCR_Silent`,
+`ValidateInputs_Silent`, `ClearOutputs_Silent`, `ExportEvidence_Silent`,
+`ResultsStatus`, for the CSV import `ReadCsv_Silent`, `ImportCsv_Silent`,
+`ValidateStaging_Silent`, `CommitStaging_Silent`,
+`ExportCsvTemplate_Silent`, `ExportImportSpecification_Silent`, and from
+1.2.0 `RestoreRegulatoryParameters_Silent`); a silent run activates no
+sheet. See [How It Works](How-It-Works) and
 [INSTALLATION.md › Automation entry points](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#automation-entry-points).
 The macros `CheckNettingSetsCsv` and `CheckTradesCsv` (Macros dialog,
-**Alt+F8**) check a CSV file against the contract without writing anything.
+**Alt+F8**) check a CSV file against the contract without writing anything,
+and `ProtectWorkbook` protects every sheet again after a maintenance unlock.
+
+### Go to
+
+The button of **Go to** opens Home (#329, #330). Its menu lists every sheet in
+the order of the sheet tabs, in six titled sections:
+
+| Section | Sheets |
+| --- | --- |
+| Start | Home |
+| Inputs | Params, NettingSets, Trades |
+| Staging | Import_NettingSets, Import_Trades |
+| Outputs | Results, HedgingSets, Buckets, TradeCalc, Checks |
+| Reconciliation | BankNettingSets, Reconciliation, BankTrades, TradeReconciliation |
+| Reference and tests | TestCatalogue, FormulaTest, Basel_vs_CRR, README |
+
+Each entry activates the sheet by its CodeName (FormulaTest is `shTests`),
+so a renamed sheet tab cannot break it. A sheet the workbook does not have is
+reported (`This workbook has no sheet for the Ribbon entry …`) and nothing
+changes.
+
+### Status labels
+
+The Status group reads cells and never calculates or writes. The labels
+describe the state in words; the controls carry no colour.
+
+| Label | Reads | Shows |
+| --- | --- | --- |
+| Results | Results C5 | `Results: CURRENT` when the inputs are unchanged since the last run, `Results: OUT OF DATE` when they changed, `Results: NONE` before any run (`Results: UNKNOWN` for any other text in C5) |
+| NettingSets staging | Import_NettingSets D7 | `NettingSets staging: ` and the status: `EMPTY`, `LOADED`, `EDITED`, `VALID`, `INVALID`, `OUT OF DATE` or `COMMITTED` |
+| Trades staging | Import_Trades D7 | `Trades staging: ` and the same statuses |
+
+Results C5 checks the inputs only, so the tab never shows `EDITED`: detecting
+it would mean recomputing the output fingerprint, which a Ribbon callback
+does not do. The evidence export still refuses edited results on its own.
+
+### Enabled states
+
+A disabled control is greyed out (#216). The tab decides from the same cells
+as the Status labels and from whether an operation is running:
+
+| Control | Enabled when |
+| --- | --- |
+| Every control | No operation is running |
+| **Validate staging** | A staging sheet holds rows: its status is not `EMPTY` |
+| **Commit import** | A staging sheet reads `VALID` |
+| **Export evidence** | Results C5 says the inputs are unchanged since the last run: not `OUT OF DATE` and not `NONE` |
+| Every other control | Always, apart from a running operation |
+
+A status that cannot be read leaves its control enabled: a control is never
+disabled on a guess, and the macro decides. The enabled states help the user;
+they never replace the macros' own checks. An enabled **Commit import** still
+refuses unless the last **Validate staging** found nothing and nothing it
+judged has changed since, and an enabled **Export evidence** still refuses
+edited outputs, a staging validation on Checks or a stale reconciliation.
+
+### When the tab updates
+
+The labels and enabled states are read again:
+
+- after every operation, once Excel is idle, whether it was started from the
+  tab, a staging button or the Macros dialog, and after a change on a staging
+  sheet (not in silent mode or while Excel is hidden, as under automation);
+- after any cell edit in the workbook, since an input edit recalculates
+  Results C5;
+- when the workbook or one of its sheets is activated;
+- when the workbook is opened again.
+
+In manual calculation C5, and so the Results label, changes only when Excel
+recalculates: press **F9**, then select another sheet. The refresh is also
+scheduled for a workbook whose file name holds an apostrophe, such as
+`O'Brien.xlsm`.
+
+**After a VBA reset.** An unhandled VBA error or an edit of the code resets
+the project and with it the Ribbon object the workbook keeps. When the tab
+loads, `M_Ribbon` therefore also stores the object's pointer, with the
+window handle of the Excel session, in the hidden workbook name
+`ksRibbonPointer`; after a reset it rebuilds the object from that pointer
+with `RtlMoveMemory` of `kernel32`. The name is written without marking the
+workbook as changed, is used only in the session whose handle it holds, and
+is removed before every save and put back after it, so no saved file carries
+it. Without a usable pointer the tab simply stops updating its labels and
+states until the workbook is reopened; its commands still work, and each
+still checks its own conditions. `?M_Ribbon.RibbonLoaded()` in the Immediate
+window tells whether the session holds or can recover the object.
+
+> 🔐 **One Windows function.** `RtlMoveMemory` is the project's only Windows
+> API declaration (`Declare PtrSafe`, with `LongPtr`, in `M_Ribbon`), used
+> for this one purpose. Nothing is installed, registered or loaded beyond
+> `kernel32`, which every Windows process has: still no add-in, COM component
+> or extra VBA reference. See
+> [SECURITY.md › Runtime risk surface](https://github.com/danielep71/K-SACCR/blob/main/SECURITY.md#runtime-risk-surface).
+
+**Macros disabled.** The tab is still shown, but nothing on it works: the
+commands, the Status labels, the enabled states and **Go to** all need
+macros. The workbook stays readable, and the links on Home and the sheet tabs
+reach every sheet.
+
+### Buttons on the staging sheets
+
+Since #217 the sheets carry no calculation or export button: the 12 buttons
+of 1.1.0 on Trades, Results, TestCatalogue, NettingSets and Reconciliation
+are removed, and their commands are on the tab. The 8 buttons of the two
+staging sheets stay, next to the rows they act on, and run the same macros as
+the tab:
+
+| Sheet | Buttons | Macros |
+| --- | --- | --- |
+| `Import_NettingSets` | **Import CSV** · **Validate staging** · **Commit import** · **Export import specifications** | `ImportNettingSetsCsv` · `ValidateStaging` · `CommitImport` · `ExportImportSpecification` |
+| `Import_Trades` | **Import CSV** · **Validate staging** · **Commit import** · **Export import specifications** | `ImportTradesCsv` · `ValidateStaging` · `CommitImport` · `ExportImportSpecification` |
+
+The buttons call the macros by name and the tab calls them through
+`M_Ribbon`, so both work once `M_Main` and `M_Ribbon` are imported.
 
 ---
 
@@ -107,7 +258,7 @@ fingerprint and the evidence guards still apply.
 
 | Sheet | Cells you can change | Also allowed |
 | --- | --- | --- |
-| `README` | None | Opening and closing row groups |
+| `Home` | None: it holds no input | — |
 | `Params` | E6 (`AsOfDate`), E7 (`ReportingCcy`), E23 (`Regime`), and C58:E257: the FX table and the rows below it for added currencies | — |
 | `NettingSets` | Columns C:S from row 7 down | Sorting, inserting rows |
 | `Trades` | Columns C:AD from row 5 down | Sorting, filtering, inserting rows |
@@ -120,8 +271,10 @@ fingerprint and the evidence guards still apply.
 | `TestCatalogue` | L7:L34, the expected values | — |
 | `FormulaTest` | E4, E7:F28, G9:G28, H13:J21, K15 | — |
 | `Basel_vs_CRR` | None | Filtering |
+| `README` | None | Opening and closing row groups |
 
-The input columns are unlocked down to the last row of the sheet; their
+Home is protected like README; its links to the other sheets work all the
+same, also with macros disabled. The input columns are unlocked down to the last row of the sheet; their
 header rows stay locked. On the staging sheets the `CSV line` column and the
 file, load time, record count and status above the staged rows stay locked.
 Selecting and copying any cell, a formula included, is always allowed. A
@@ -132,11 +285,11 @@ its cells. Filtering works only on `Trades` and `Basel_vs_CRR`, through the
 AutoFilter the template gives them.
 
 When the workbook opens with macros enabled, and when **Run SA-CCR**,
-**Validate inputs**, **Clear outputs**, **Import CSV**, **Validate staging**
-or **Commit import** starts, the macro `ProtectWorkbook` protects every sheet
-and the structure again, for the user interface only, so that the macros
-write every sheet while you change only the unlocked cells. The exports leave
-the protection as it is.
+**Validate inputs**, **Clear outputs**, **Import CSV**, **Validate staging**,
+**Commit import** or, from 1.2.0, **Restore parameters** starts, the macro
+`ProtectWorkbook` protects every sheet and the structure again, for the user
+interface only, so that the macros write every sheet while you change only
+the unlocked cells. The exports leave the protection as it is.
 
 ### Maintenance unlock
 
@@ -153,9 +306,12 @@ Params for a what-if analysis:
 
 The change is kept. A run on changed reference parameters is `WHAT-IF`,
 except for the conventions `DaysPerYear` and `IRBucketOffset` (see
-[Inputs › Regulatory or what-if](Inputs#regulatory-or-what-if)). An output
-cell changed during an unlock makes `ResultsStatus()` read `EDITED` and the
-evidence export refuse until the next run. Do not unlock a sheet to delete
+[Inputs › Regulatory or what-if](Inputs#regulatory-or-what-if)). To go back,
+press **Restore parameters** on the K-SACCR tab, which needs no unlock; a
+factor row you added below the factor table must first be removed by hand,
+after a maintenance unlock, since the restore refuses while it is there. An
+output cell changed during an unlock makes `ResultsStatus()` read `EDITED`
+and the evidence export refuse until the next run. Do not unlock a sheet to delete
 rows, move columns or rename headers: a changed layout can stop a run. The
 full matrix, the limits and the upgrade of an older workbook are in
 [WORKBOOK_PROTECTION.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md).
@@ -195,24 +351,40 @@ changes and Undo keeps working. In manual calculation press **F9** to refresh
 it. Reconciliation C5 and TradeReconciliation C5 work the same way for the
 comparison with the bank's figures. Each staging sheet shows its own status
 in D7 (`EMPTY`, `LOADED`, `EDITED`, `VALID`, `INVALID`, `OUT OF DATE`,
-`COMMITTED`). Details are on [Outputs and Statuses](Outputs-and-Statuses).
+`COMMITTED`). From 1.2.0 the Status group of the K-SACCR tab shows Results
+C5 and both D7 cells in words, from any sheet (see
+[Status labels](#status-labels)). Details are on
+[Outputs and Statuses](Outputs-and-Statuses).
 
 ---
 
 ## 📚 Sheet by sheet
 
+### Home
+
+The first sheet from 1.2.0 (#330), on which the workbook opens. It says what
+K-SACCR calculates and what it does not cover, lists the six steps of a run
+(check Params, enter the inputs, validate, run, read the results, reconcile
+and export) with the Ribbon commands they use, says that the commands need
+macros enabled, and links to every other sheet, grouped as on the Go to
+menu. The links are worksheet hyperlinks, so they work with macros disabled.
+Home holds no input and is protected like README.
+
 ### README
 
-The in-workbook guide: seven "How to use" steps (enable macros, parameters,
-netting sets, trades, run, review, regime), the sign and input conventions
-(direction, sub-class, risk factor, notional, dates, nature, options), a
-methodology summary, the sheet list, the ten worksheet functions, the scope and
-limitations, and the one-page EAD reference card as a picture at the foot of
-the sheet: the link in D23 jumps to it (README!C116 from 1.1.0, as the staging
-sheets moved its rows) instead of opening GitHub (#283). From 1.1.0, step 1
-explains the protection and when it is applied again, and step 4 gives the
-CSV import route (Export CSV template or Export import specifications, Import
-CSV, Validate staging, Commit import, Run SA-CCR).
+The in-workbook guide, the last tab from 1.2.0: seven "How to use" steps
+(enable macros, parameters, netting sets, trades, run, review, regime), the
+sign and input conventions (direction, sub-class, risk factor, notional,
+dates, nature, options), a methodology summary, the sheet list, the ten
+worksheet functions, the scope and limitations, and the one-page EAD
+reference card as a picture at the foot of the sheet: the link in D23 jumps
+to it (README!C116 from 1.1.0, as the staging sheets moved its rows) instead
+of opening GitHub (#283). From 1.1.0, step 1 explains the protection and when
+it is applied again, and step 4 gives the CSV import route. From 1.2.0 step 5
+reads "On the K-SACCR tab, click "Run" (macro RunSACCR)", with **Validate
+inputs** and **Clear outputs** in the Run menu, and step 4 gets the file
+layout from **Templates** on the K-SACCR tab or **Export import
+specifications**.
 
 <details>
 <summary>Screenshot: README sheet</summary>
@@ -252,7 +424,8 @@ it. D4:D7 hold the source file, the load time, the record count and the
 status; row 8 holds the CSV column names, row 9 the sheet headers, and the
 staged rows start at row 10, each with its `CSV line` in column C.
 **Run SA-CCR** and **Validate inputs** never read these sheets. The template
-ships them `EMPTY`. See [Inputs › Ways to fill the inputs](Inputs#-ways-to-fill-the-inputs).
+ships them `EMPTY`. From 1.2.0 the clearing-role header of Import_NettingSets
+(G9) reads as on NettingSets (#560). See [Inputs › Ways to fill the inputs](Inputs#-ways-to-fill-the-inputs).
 
 ### Results, HedgingSets, Buckets, TradeCalc, Checks
 
@@ -336,8 +509,10 @@ wiki explains the differences: [Basel vs CRR](Basel-vs-CRR).
 > 2026-10-16 with the demonstration portfolio, except Basel_vs_CRR, retaken on
 > 2026-10-17 and on 2026-10-20 after the revision of its rows. They do not show
 > the input columns and the Results highlight added in 1.0.2, nor the 1.1.0
-> changes: the staging sheets, the new buttons, the Origin column of Checks
-> and the grey reference parameters on Params. Their numbers follow that
+> changes (the staging sheets, the Origin column of Checks and the grey
+> reference parameters on Params), nor those of 1.2.0: the Home sheet, the
+> K-SACCR tab, the calculation and export buttons removed from the sheets and
+> the new NettingSets clearing-role header. Their numbers follow that
 > machine's regional settings (decimal comma); the workbook itself reads and
 > writes locale-independent values.
 
@@ -346,6 +521,7 @@ wiki explains the differences: [Basel vs CRR](Basel-vs-CRR).
 ## 🔗 Related
 
 - [Getting Started](Getting-Started) — build, compile and run
+- [RIBBON.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/RIBBON.md) — the Ribbon contract
 - [Inputs](Inputs) · [Outputs and Statuses](Outputs-and-Statuses) · [Reconciliation and Evidence](Reconciliation-and-Evidence)
 - [How It Works](How-It-Works) — the calculation flow and modules
 - [Worksheet Functions](Worksheet-Functions) · [Test Catalogue](Test-Catalogue)

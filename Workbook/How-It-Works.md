@@ -3,17 +3,18 @@
 <p align="center">
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
-![Modules](https://img.shields.io/badge/Production_modules-10-217346?style=flat-square)
+![Modules](https://img.shields.io/badge/Production_modules-11-217346?style=flat-square)
 ![References](https://img.shields.io/badge/References-defaults_only-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.2.0-2ea44f?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** The [methodology](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md) owns the calculation rules and [REPOSITORY_STRUCTURE.md](https://github.com/danielep71/K-SACCR/blob/main/docs/REPOSITORY_STRUCTURE.md) the architecture; where this page differs, the repository wins.
 
-What happens between pressing **Run SA-CCR** and reading Results, how a CSV
-file reaches the input sheets, which VBA module does what, and how a script
-can drive the workbook. The formulas
+What happens between pressing **Run** on the K-SACCR tab and reading
+Results, how a CSV file reaches the input sheets, how the Ribbon tab reaches
+the macros, which VBA module does what, and how a script can drive the
+workbook. The formulas
 themselves are explained in the regulation section:
 [SA-CCR Overview](SA-CCR-Overview),
 [Replacement Cost and Collateral](Replacement-Cost-and-Collateral),
@@ -60,7 +61,7 @@ BankNettingSets · BankTrades ────────────────�
 | 9 | Fingerprint | `CORE_Engine` | A completed run stores the input fingerprint in `SACCR_RunInputs`; validation never keeps one |
 | 10 | Reconcile | `M_Main.ReconcileAfterRun` + `CORE_Reconcile` | Bank figures against Results and TradeCalc, when entered; fingerprints `SACCR_ReconInputs` / `SACCR_TradeReconInputs` |
 | 11 | Seal outputs | `M_Main.RememberRunOutputs` | Output fingerprint in `SACCR_RunOutputs`, used by **Export evidence** |
-| 12 | Restore and report | `M_Main` | Recalculate the status cells, restore Excel's settings one by one, show the message (withheld netting sets split by regime, #276) or return the result line |
+| 12 | Restore and report | `M_Main` | Recalculate the status cells, restore Excel's settings one by one, show the message (withheld netting sets split by regime, #276) or return the result line. From 1.2.0 a completed run brings Results to the front and a stopped run or a validation Checks (#589); a silent run activates no sheet. The macro then asks the Ribbon to refresh once Excel is idle (`M_Main.RibbonStateChanged`) |
 
 Every regulatory formula — duration, maturity factor, deltas, IR effective
 notional, single-factor aggregation, multiplier, replacement cost — is one of
@@ -97,6 +98,50 @@ refuses until the next run. A commit calculates nothing. Details are in the
 [CSV contract](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/CSV_CONTRACT.md)
 and [INSTALLATION.md › Automation entry points](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#automation-entry-points).
 
+### The K-SACCR tab (from 1.2.0)
+
+The Ribbon is not a second implementation: it reaches the same macros.
+
+```text
+K-SACCR tab ─► M_Ribbon.RibbonAction ─► M_Main macro (RunSACCR, ValidateInputs, …)
+            ─► M_Ribbon.RibbonGoTo   ─► sheet by CodeName
+            ◄─ RibbonGetLabel / RibbonGetEnabled ◄─ Results C5, Import_* D7, M_Main.OperationRunning
+```
+
+| Callback | What it does |
+| --- | --- |
+| `RibbonOnLoad` | Keeps the Ribbon object, and its pointer with the session's window handle in the hidden name `ksRibbonPointer` |
+| `RibbonAction` | Runs the `M_Main` macro mapped to the control (`RibbonMacro`); a control with no command is reported in a message box and runs nothing |
+| `RibbonGoTo` | Activates the sheet whose CodeName is mapped to the entry (`RibbonSheet`); `ksGo` opens Home |
+| `RibbonGetLabel` | Reads Results C5 and the two staging status cells for the Status labels; never calculates |
+| `RibbonGetEnabled` | Applies the state table of the pure function `EnabledFor` to the busy flag, Results C5 and the staging statuses |
+
+`M_Main.RibbonStateChanged` schedules the refresh with `Application.OnTime`
+after every operation that changes a state the tab shows (not in silent mode
+or while Excel is hidden); the events of `ThisWorkbook` refresh it after a
+cell edit and on activation, and remove `ksRibbonPointer` before every save
+and write it back after (`HidePointer`, `ShowPointer`). After a VBA state
+reset, `RefreshRibbon` rebuilds the Ribbon object from that pointer with
+`RtlMoveMemory` of `kernel32`, the project's only Windows API declaration,
+and only when the window handle is this session's. The maps, the state table
+and the pointer's format (`PointerText`, `PointerFromText`) are pure
+functions, checked against
+[RIBBON.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/RIBBON.md)
+by `tools/test_ribbon_contract.py` and by `TEST_MainState`. No callback
+raises to Excel.
+
+### Restore parameters (from 1.2.0)
+
+`RestoreRegulatoryParameters` protects the workbook again, refuses while
+another operation runs, and compares Params with the engine's own regulatory
+set: `CORE_Engine.RegulatoryParameterCodes` and `RegulatoryFactorRows`, which
+also serve `ClassifyRun`, so a restored workbook is classified `REGULATORY`
+by the same definition. After its confirmation it writes only the cells that
+differ, reads each back and on a failure writes back and checks the cells it
+kept (`ERR_PARAMS_WRITE` when a cell does not read as written). It
+recalculates the status cells before restoring Excel's settings, so Results
+C5 reads `OUT OF DATE` also in manual calculation.
+
 ---
 
 ## 🧱 Module map
@@ -112,19 +157,21 @@ and [INSTALLATION.md › Automation entry points](https://github.com/danielep71/
 | `CORE_Reconcile` | `src/core/` | Internal | Comparison of bank figures with Results and TradeCalc; reads no sheet |
 | `CORE_Util` | `src/core/` | Internal | Value conversions (text, numbers, ISO dates, Booleans), keyed lookups on a VBA `Collection`, sheet helpers that locate tables through workbook names |
 | `SACCR_Formulas` | `src/modules/` | **Public API** | The ten `SACCR_*` worksheet functions, listed in [docs/PUBLIC_API.txt](https://github.com/danielep71/K-SACCR/blob/main/docs/PUBLIC_API.txt) |
-| `M_Main` | `src/workbook/` | Workbook glue | Button macros, silent entry points, status-cell functions, reading and writing the reconciliation sheets and the evidence file; from 1.1.0 the CSV import, staging and commit, the CSV and import-specification exports, and the workbook protection (`Auto_Open`, `ProtectWorkbook`) |
-| `ThisWorkbook`, `sh*` | `src/workbook/` | Document modules | Only `Option Explicit`, except `shImportNettingSets` and `shImportTrades`: their change handler shows `EDITED` and their activation handler refreshes the staging status |
+| `M_Main` | `src/workbook/` | Workbook glue | Command macros, silent entry points, status-cell functions, reading and writing the reconciliation sheets and the evidence file; from 1.1.0 the CSV import, staging and commit, the CSV and import-specification exports, and the workbook protection (`Auto_Open`, `ProtectWorkbook`); from 1.2.0 `RestoreRegulatoryParameters` and its silent entry point, the busy flag `OperationRunning` and `RibbonStateChanged` |
+| `M_Ribbon` | `src/workbook/` | Workbook glue (from 1.2.0) | The callbacks of the K-SACCR tab, its state table and label maps, the Ribbon pointer in `ksRibbonPointer` and its recovery with `RtlMoveMemory` (#215, #216, #329) |
+| `ThisWorkbook`, `sh*` | `src/workbook/` | Document modules | Only `Option Explicit`, except `shImportNettingSets` and `shImportTrades`, whose change handler shows `EDITED` and whose activation handler refreshes the staging status, and from 1.2.0 `ThisWorkbook`, whose events refresh the Ribbon tab and keep its pointer out of every saved file. `shHome` is the Home sheet |
 | `TEST_*` (13 modules) | `tests/modules/` | Development only | Harness, case runner, generated cases, the suites (from 1.1.0 also `TEST_CsvReader` and `TEST_Import`), `TEST_Suite` with `Test_RunAll` and `Certify`, and the benchmark `TEST_Benchmark`, which is not a suite (#292) |
 
 Everything in `src/core/` declares `Option Private Module` and may change
 without notice; only `SACCR_Formulas` is a supported interface. The list of
 modules per workbook is in
 [tools/vba-projects.json](https://github.com/danielep71/K-SACCR/blob/main/tools/vba-projects.json):
-ten in a production workbook, 23 in a development workbook. The
-repository records some **known deviations** of the imported prototype engine:
-`CORE_Engine` and `CORE_Util` read and write worksheets from `src/core`,
-`M_Main` is a standard module kept with the workbook glue, and the engine
-calls the public formula module. Separating the engine from Excel I/O is
+eleven standard modules in a production workbook, 24 in a development
+workbook, with the 20 document modules of the 19 sheets and `ThisWorkbook`.
+The repository records some **known deviations** of the imported prototype
+engine: `CORE_Engine` and `CORE_Util` read and write worksheets from
+`src/core`, `M_Main` and `M_Ribbon` are standard modules kept with the
+workbook glue, and the engine calls the public formula module. Separating the engine from Excel I/O is
 planned in [#220](https://github.com/danielep71/K-SACCR/issues/220)
 (v1.3.0).
 
@@ -134,20 +181,22 @@ planned in [#220](https://github.com/danielep71/K-SACCR/issues/220)
 
 | Entry point | Kind | Shows a message? | Returns / does |
 | --- | --- | --- | --- |
-| `RunSACCR` | Button macro | Yes | Full run |
-| `ValidateInputs` | Button macro | Yes | Validation only; Checks |
-| `ClearOutputs` | Button macro | No (C4 records the time) | Empties the outputs |
-| `ExportEvidence` | Button macro | Yes (save dialog) | Evidence CSV |
-| `ExportTradesCsvTemplate`, `ExportNettingSetsCsvTemplate` | Button macros (1.1.0) | Yes (save dialog) | Blank CSV template of the contract |
-| `ImportTradesCsv`, `ImportNettingSetsCsv` | Button macros (1.1.0) | Yes (file dialog; asks before replacing changes) | Load a CSV file onto its staging sheet |
-| `ValidateStaging` | Button macro (1.1.0) | Yes | Validate the staging sheets; findings on Checks |
-| `CommitImport` | Button macro (1.1.0) | Yes (confirmation, Cancel by default) | Replace the input sheets with the staged rows |
-| `ExportImportSpecification` | Button macro (1.1.0) | Yes (save dialog) | The CSV import specification page |
+| `RunSACCR` | Command macro (Ribbon) | Yes | Full run; opens Results, or Checks when the run stops |
+| `ValidateInputs` | Command macro (Ribbon) | Yes | Validation only; opens Checks |
+| `ClearOutputs` | Command macro (Ribbon) | No (C4 records the time) | Empties the outputs; the active sheet stays |
+| `ExportEvidence` | Command macro (Ribbon) | Yes (save dialog) | Evidence CSV |
+| `ExportTradesCsvTemplate`, `ExportNettingSetsCsvTemplate` | Command macros (1.1.0; Ribbon from 1.2.0) | Yes (save dialog) | Blank CSV template of the contract |
+| `ImportTradesCsv`, `ImportNettingSetsCsv` | Command macros (1.1.0; Ribbon and staging buttons) | Yes (file dialog; asks before replacing changes) | Load a CSV file onto its staging sheet |
+| `ValidateStaging` | Command macro (1.1.0; Ribbon and staging buttons) | Yes | Validate the staging sheets; findings on Checks |
+| `CommitImport` | Command macro (1.1.0; Ribbon and staging buttons) | Yes (confirmation, Cancel by default) | Replace the input sheets with the staged rows |
+| `ExportImportSpecification` | Command macro (1.1.0; Ribbon and staging buttons) | Yes (save dialog) | The CSV import specification page |
+| `RestoreRegulatoryParameters` | Command macro (1.2.0, Ribbon) | Yes (confirmation, Cancel by default) | Write the regulatory parameter set back to Params |
 | `CheckTradesCsv`, `CheckNettingSetsCsv` | Macros (1.1.0), from the Macros dialog | Yes | Check a file against the contract; write nothing |
 | `ProtectWorkbook` | Macro (1.1.0) | No | Protect every sheet and the structure again; `Auto_Open` and every operation run it |
 | `RunSACCR_Silent` | Function | No: messages to the Immediate window, failures **raised** to the caller | Result line |
 | `ValidateInputs_Silent`, `ClearOutputs_Silent` | Functions (1.1.0) | No, as `RunSACCR_Silent` | Result line with `operation=validate` (same fields as a run) or `operation=clear` (only `cleanup`) |
 | `ExportEvidence_Silent(filePath)` | Function | No | `RESULT=OK; lines=…; file=…` or `RESULT=REFUSED; reason=…` |
+| `RestoreRegulatoryParameters_Silent()` | Function (1.2.0) | No: no confirmation | `RESULT=RESTORED; parameters=…; factor_rows=…`, `RESULT=UNCHANGED`, `RESULT=REFUSED; reason=…` or `RESULT=FAILED; error=…; rollback=…` |
 | `ExportCsvTemplate_Silent(kind, filePath)` | Function (1.1.0) | No | `RESULT=OK; file=…` or `RESULT=REFUSED; reason=…` |
 | `ExportImportSpecification_Silent(filePath, [replaceExisting])` | Function (1.1.0) | No | `RESULT=OK; bytes=…; file=…` or `RESULT=REFUSED; reason=…` |
 | `ReadCsv_Silent(kind, filePath)` | Function (1.1.0) | No | `RESULT=ACCEPTED; records=…` or `RESULT=REJECTED; findings=…; first=…` |
@@ -158,8 +207,9 @@ planned in [#220](https://github.com/danielep71/K-SACCR/issues/220)
 | `ResultsStatus()` | Function | No | `CURRENT`, `EDITED` (from 1.0.1; from 1.1.0 also after a staging validation), `STALE` or `NONE` |
 | `ResultsStatusText(…)`, `ReconciliationStatusText(…)`, `TradeReconciliationStatusText(…)` | Worksheet functions | No | The status cells C5 |
 
-`RunSACCR_Silent` restores its silent flag also when the run raises. The
-macros are not part of `docs/PUBLIC_API.txt`. `kind` is `Trades` or
+`RunSACCR_Silent` restores its silent flag also when the run raises; the
+silent entry points activate no sheet. The macros and the Ribbon callbacks
+are not part of `docs/PUBLIC_API.txt`. `kind` is `Trades` or
 `NettingSets`. `tools/Check-SACCR-Protection.ps1` drives the workbook through
 the silent entry points for the protection checks (see
 [Validation Approach](Validation-Approach)). The full result lines are in
@@ -171,7 +221,7 @@ For the demonstration portfolio with the bank figures of the reconciliation
 screenshot, the repository records:
 
 ```text
-RESULT=OK; operation=run; errors=5; warnings=0; trades_used=62; trades_read=65; economic_trades_used=62; economic_trades_read=65; incomplete=2; total_ead_crr=48595558.4974488; total_ead_bcbs=40784020.3398879; inputs=3B2754CA; run_class=REGULATORY; reconciliation=DONE; trade_reconciliation=NONE; cleanup=PASS
+RESULT=OK; operation=run; errors=5; warnings=0; trades_used=62; trades_read=65; economic_trades_used=62; economic_trades_read=65; incomplete=2; total_ead_crr=48595558.4974488; total_ead_bcbs=40784020.3398879; inputs=119D94E2; run_class=REGULATORY; reconciliation=DONE; trade_reconciliation=NONE; cleanup=PASS
 ```
 
 | Key | Meaning |
@@ -190,15 +240,16 @@ RESULT=OK; operation=run; errors=5; warnings=0; trades_used=62; trades_read=65; 
 
 With the template's empty bank sheets, a fresh run reports
 `reconciliation=NONE`. The fingerprint is that of a workbook built from the
-1.0.2 template, whose input headers it covers; the 1.0.1 release workbook gave
-`7B68D18F` for the same inputs and totals.
+1.2.0 template, whose input headers it covers: the clearing-role header of
+1.2.0 (#560) changed it from `3B2754CA` (1.0.2 and 1.1.0), and the 1.0.1
+release workbook gave `7B68D18F`, for the same inputs and totals.
 
 ---
 
 ## 🧯 Error constants you can meet
 
 Errors raised by the workbook macros are in the project range
-`vbObjectError + 2048` to `+ 4095`. A button macro shows them as
+`vbObjectError + 2048` to `+ 4095`. A command macro shows them as
 `Unexpected error <number>: <description>` (except the two marked †, shown
 by their description alone); `RunSACCR_Silent` raises them unchanged.
 
@@ -214,6 +265,7 @@ by their description alone); `RunSACCR_Silent` raises them unchanged.
 | `ERR_OUTPUT_LAYOUT` | `+ 2058` (−2147219446) | `Workbook name '…_Header' is missing or no longer refers to the first header cell, in column C, of … - rebuild the workbook from the template.` From 1.1.0 also for the NettingSets or Trades table |
 | `ERR_CSV_READ` | `+ 2059` (−2147219445) | From 1.1.0: a CSV file is missing or unreadable, its path is malformed, or the kind, file or column is not in the contract |
 | `ERR_STAGING_WRITE` | `+ 2062` (−2147219442) | From 1.1.0: a staging sheet or its names are missing, or a sheet is not written as read (for example a value longer than a cell holds) |
+| `ERR_PARAMS_WRITE` | `+ 2063` (−2147219441) | From 1.2.0: a Params cell does not read as **Restore parameters** wrote it; Params is put back, and the message or `RESULT=FAILED` says so |
 
 `ERR_INJECTED_FAULT` (+ 2051) and `ERR_TEST_SETUP` (+ 2052) belong to the test
 seams and the test runner; the harness uses its own + 2060 and + 2061. Invalid **inputs** are not VBA errors: they are

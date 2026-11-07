@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Statuses](https://img.shields.io/badge/Statuses-VALID_%C2%B7_INVALID_%C2%B7_INCOMPLETE_%C2%B7_NO_TRADES-1f3a5f?style=flat-square)
 ![Totals](https://img.shields.io/badge/Totals-one_per_regime-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.2.0-2ea44f?style=flat-square)
 
 </p>
 
@@ -16,7 +16,9 @@ inputs. The five output tables are **Results**, **HedgingSets**, **Buckets**,
 **TradeCalc** and **Checks**. Every operation (run, validate, clear) empties
 them first, so a stopped or validation-only run can never leave earlier
 results looking current. **Validate staging** (from 1.1.0) rewrites Checks
-only. From 1.1.0 every output sheet is protected: none of its cells can be
+only. From 1.2.0 the commands are on the K-SACCR Ribbon tab, and a completed
+run opens Results; a run that stops, and **Validate inputs**, open Checks;
+**Clear outputs** keeps the active sheet (#589). From 1.1.0 every output sheet is protected: none of its cells can be
 typed into, pasted into or cleared, while the macros still write them (see
 [Workbook Guide › Protection](Workbook-Guide#-protection)).
 
@@ -195,7 +197,8 @@ driver.
 Header in row 5: **Severity**, **Sheet**, **Row**, **Reference**, **Message**,
 and from 1.1.0 **Origin** (column H). Origin is `RUN` for the lines of
 **Run SA-CCR** and **Validate inputs**, and `IMPORT` for those of
-**Validate staging**, which replace them.
+**Validate staging**, which replace them. A completed run whose message
+reports errors or warnings ends it with `See the Checks sheet for details.`
 
 | Severity | Meaning | Examples |
 | --- | --- | --- |
@@ -282,6 +285,12 @@ the record count (D6). The cells are locked; the macros write them.
 | `OUT OF DATE` | The sheet read `VALID`, but a staged row, `NettingSets`, `Trades` or Params changed since. Shown when the sheet is activated; it reads `VALID` again if the change is undone |
 | `COMMITTED` | **Commit import** wrote the sheet's rows to its input sheet; the rows stay as a record of what was loaded |
 
+From 1.2.0 the Status group of the K-SACCR tab shows both statuses, as
+`NettingSets staging: …` and `Trades staging: …`, and **Validate staging** is
+enabled only while a staging sheet is not `EMPTY`, **Commit import** only
+while one reads `VALID` (see
+[Workbook Guide › Enabled states](Workbook-Guide#enabled-states)).
+
 The status is for the user. **Commit import** does not rely on it: it checks
 itself that a validation without findings still matches the staged rows, the
 input sheets and Params, so a `VALID` saved with the workbook is never enough
@@ -311,14 +320,15 @@ statement that every input is valid, nor a regulatory approval.
 ### C4: run summary
 
 ```text
-Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 3B2754CA | <seconds> s | EAD withheld for 2 netting set(s): BCBS 2
+Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 119D94E2 | <seconds> s | EAD withheld for 2 netting set(s): BCBS 2
 ```
 
-The figures are those the repository records for the demonstration run of a
-workbook built from the 1.0.2 template, and still in 1.1.0, which changes no
-input (the 1.0.1 release workbook showed
-`inputs 7B68D18F`: the headers of the new input columns are part of the
-fingerprint); the time and duration change at every run. The withheld netting sets are split
+The figures are those of the demonstration run of a workbook built from the
+1.2.0 template. The fingerprint covers the input headers, so the clearing-role
+header of 1.2.0 (#560) changed it from `3B2754CA` (1.0.2 and 1.1.0) to
+`119D94E2` for the same inputs and EADs, as the new input columns of 1.0.2
+had changed it from `7B68D18F` (the 1.0.1 release workbook); the time and
+duration change at every run. The withheld netting sets are split
 by regime, for example `BCBS 1, CRR 1` (#276). Other forms:
 `Last validation … | outputs cleared: press Run SA-CCR to calculate`,
 `Last run … FAILED - see Checks sheet (N errors)`,
@@ -330,7 +340,7 @@ by regime, for example `BCBS 1, CRR 1` (#276). Other forms:
 | --- | --- | --- |
 | `Inputs unchanged since the last run (inputs XXXXXXXX); outputs are checked when evidence is exported` (1.0.0: `Results current (inputs XXXXXXXX)`) | `CURRENT` | The inputs equal those of the last completed run, and the outputs are still those it wrote |
 | The same as `CURRENT` | `EDITED` (from 1.0.1) | The inputs are unchanged, but an output cell on Results, Checks or a reconciliation sheet was changed after the run, or (from 1.1.0) **Validate staging** rewrote Checks |
-| `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.` (red) | `STALE` | An input changed after the run, also through **Commit import** (from 1.1.0) |
+| `OUT OF DATE - inputs changed since the last run; press Run SA-CCR.` (red) | `STALE` | An input changed after the run, also through **Commit import** (from 1.1.0) or **Restore parameters** (from 1.2.0) |
 | `No results: press Run SA-CCR.` | `NONE` | No valid completed run |
 | `Status unavailable: <reason>` | (raises `ERR_PARAMS_LAYOUT`) | A Params workbook name is missing or broken |
 
@@ -365,10 +375,18 @@ Checks). Every operation empties it first. An output cell edited after the
 run no longer matches it, and **Export evidence** refuses (see
 [Reconciliation and Evidence](Reconciliation-and-Evidence)).
 
+**On the Ribbon (from 1.2.0).** The Results label of the K-SACCR tab reads
+C5: `Results: CURRENT`, `Results: OUT OF DATE` or `Results: NONE`
+(`Results: UNKNOWN` for any other text, such as `Status unavailable`). It
+never shows `EDITED`, which only `ResultsStatus()` and the export detect.
+**Export evidence** is disabled while the label reads `OUT OF DATE` or
+`NONE`; an enabled export can still refuse.
+
 > ⚠️ `NONE` does not prove every output cell is empty: a protected sheet may
 > keep old values after a failed clear. The run error says so separately.
 
-In **manual calculation**, press **F9** after an edit to refresh C5. A run
+In **manual calculation**, press **F9** after an edit to refresh C5; then
+select another sheet, and the Ribbon's Results label follows. A run
 always recalculates first; if the recalculation does not finish (for example
 after **Esc**) the run stops with `ERR_RECALC_PENDING` and the earlier
 results are no longer reported as current.

@@ -5,7 +5,7 @@
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Regimes](https://img.shields.io/badge/Regimes-CRR_%C2%B7_Basel_CRE52-1f3a5f?style=flat-square)](Basel-vs-CRR)
 [![Scope](https://img.shields.io/badge/Scope-Full_SA--CCR-0969da?style=flat-square)](Regulatory-Basis)
-[![Release](https://img.shields.io/badge/Release-1.1.0-2ea44f?style=flat-square)](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0)
+[![Release](https://img.shields.io/badge/Release-1.2.0-2ea44f?style=flat-square)](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)
 
 </p>
 
@@ -17,10 +17,13 @@ and Basel versions of it. The formulas are on the pages linked below; the
 regulatory sources and their versions are on
 [Regulatory Sources](Regulatory-Sources).
 
-**Status at `v1.1.0`:** version 1.1.0 was released on 2026-11-05; see the
-[GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.1.0).
-Release 1.1.0 adds CSV import through staging sheets and workbook protection;
-it does not change the SA-CCR calculation.
+**Status at `v1.2.0`:** version 1.2.0 was released on 2026-11-07; see the
+[GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0).
+Release 1.2.0 adds the K-SACCR Ribbon tab, a Home sheet and a
+**Restore parameters** command, and corrects two points of the input contract
+(the NettingSets clearing-role header and zero notionals); it does not change
+the SA-CCR calculation. Release 1.1.0 added CSV import through staging sheets
+and workbook protection.
 
 ---
 
@@ -48,7 +51,7 @@ outside K-SACCR (see [Regulatory Basis](Regulatory-Basis)).
 CRE52.1 covers **OTC derivatives, exchange-traded derivatives and
 long-settlement transactions**. Under the CRR, long-settlement transactions
 are addressed by Article 273(8). Regulatory applicability and the workbook's
-supported inputs are separate questions: v1.1.0 calculates supported derivative
+supported inputs are separate questions: v1.2.0 calculates supported derivative
 legs, including linear futures and listed options, settled-to-market trades
 and, from 1.0.2, a clearing member's trade exposures to a CCP, but does not
 implement the complete CCP capital framework (risk weights, default-fund
@@ -62,7 +65,7 @@ from the standardised or IRB approach used subsequently to calculate credit
 risk-weighted assets. The CRR also permits smaller derivative businesses to
 use simplified methods, subject to Article 273a:
 
-| Method | Derivative-business thresholds | K-SACCR v1.1.0 |
+| Method | Derivative-business thresholds | K-SACCR v1.2.0 |
 | --- | --- | --- |
 | Full SA-CCR (Articles 274–280f) | No small-business threshold required | Supported within the documented instrument and netting-set scope |
 | Simplified SA-CCR (Article 281) | Both **≤ 10% of total assets** and **≤ EUR 300 million** | Not implemented; planned in v1.5.0 |
@@ -97,7 +100,7 @@ reused unchanged in every framework.
 | Output floor | Art. 92(3), 465 | CRR3, 1 January 2025 | Risk-weighted assets may not fall below 72.5% of the standardised amount, phased in from 50% in 2025; until 31 December 2029, institutions must use α = 1 in the SA-CCR floor calculation for Annex II contracts whose exposure values are calculated using IMM in the un-floored risk exposure amount (Art. 465(4)) | Out of scope |
 
 The dates above identify SA-CCR application or the relevant reform, not the
-first introduction of each prudential framework. K-SACCR v1.1.0 calculates
+first introduction of each prudential framework. K-SACCR v1.2.0 calculates
 the supported risk-based exposure value at the centre of the picture,
 including the exposure value of a clearing member's trade exposures to a CCP.
 
@@ -295,7 +298,7 @@ The workbook shows the same card as a picture at the foot of its README sheet
 > or numerical validation. `WHAT-IF` identifies departures from that set; see
 > [Regulatory Basis](Regulatory-Basis).
 
-**Scope boundaries:** v1.1.0 does not support digital options, the
+**Scope boundaries:** v1.2.0 does not support digital options, the
 `MIXED`/`SHARED` margin-agreement structures above, multi-level client
 structures (role `MULTI` is rejected) or settled-to-market trades in a
 margined netting set. Automatic decomposition
@@ -310,11 +313,11 @@ for the full list of supported, user-prepared and excluded treatments.
 
 ## ✅ What has been validated
 
-Under the evidence policy of v1.0.0, kept in v1.0.1, v1.0.2 and v1.1.0
+Under the evidence policy of v1.0.0, kept in v1.0.1, v1.0.2, v1.1.0 and v1.2.0
 ([#44](https://github.com/danielep71/K-SACCR/issues/44)), only the
 values printed in the Basel worked examples of CRE99, tests T01–T14, count as
 validation. They are Basel examples, so **CRR rules are implemented but not
-numerically validated** in v1.1.0. The client-clearing, CCP and
+numerically validated** in v1.2.0. The client-clearing, CCP and
 settled-to-market rules added in 1.0.2 are implemented and tested on
 illustrative values in both regimes. Every other case is illustrative: it
 shows a behaviour and validates nothing. A cross-check against a second source is
@@ -329,7 +332,7 @@ See [Worked Examples](Worked-Examples) and
 | If you want to | Read |
 | --- | --- |
 | Know which official texts, in which versions, the methodology was checked against | [Regulatory Sources](Regulatory-Sources) |
-| Know the regimes, the scope of v1.1.0, the parameter set and what is validated | [Regulatory Basis](Regulatory-Basis) |
+| Know the regimes, the scope of v1.2.0, the parameter set and what is validated | [Regulatory Basis](Regulatory-Basis) |
 | Understand RC, collateral, VM, NICA, threshold, MTA and the cap | [Replacement Cost and Collateral](Replacement-Cost-and-Collateral) |
 | Understand the margin period of risk and the maturity factor | [Margining and MPOR](Margining-and-MPOR) |
 | Follow the add-ons asset class by asset class | [Potential Future Exposure](Potential-Future-Exposure) |

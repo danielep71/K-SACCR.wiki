@@ -4,19 +4,20 @@
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Suites](https://img.shields.io/badge/Suites-10-2ea44f?style=flat-square)
-![Cases](https://img.shields.io/badge/Cases-453-2ea44f?style=flat-square)
-![Checks](https://img.shields.io/badge/Checks-1855-2ea44f?style=flat-square)
+![Cases](https://img.shields.io/badge/Cases-460-2ea44f?style=flat-square)
+![Checks](https://img.shields.io/badge/Checks-1921-2ea44f?style=flat-square)
 ![Published](https://img.shields.io/badge/Published-T01--T14-0969da?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** [tests/README.md](https://github.com/danielep71/K-SACCR/blob/main/tests/README.md), the expected files in [`tests/expected/`](https://github.com/danielep71/K-SACCR/tree/main/tests/expected) and [`.github/excel-evidence-policy.json`](https://github.com/danielep71/K-SACCR/blob/main/.github/excel-evidence-policy.json) govern; where this page differs, the repository wins.
 
-The tests of K-SACCR at `v1.1.0`: the **28 catalogue IDs** T01–T28
+The tests of K-SACCR at `v1.2.0`: the **28 catalogue IDs** T01–T28
 ported from the prototype workbook's TestCatalogue sheet (#59), the
 illustrative cases for client clearing, CCP trade exposures and
 settled-to-market trades added in 1.0.2, the **ten Excel suites** (the
-harness and nine policy suites, two of them new in 1.1.0 for the CSV import)
+harness and nine policy suites, two of them new in 1.1.0 for the CSV import;
+1.2.0 adds cases to `TEST_MainState` and `TEST_InputValidation`)
 with their case and check counts, how to run them, and the
 TestCatalogue sheet in the workbook. Only T01–T14 are `published` values;
 everything else is `illustrative` and validates nothing (see
@@ -121,15 +122,15 @@ are those of **64-bit Excel**.
 | ---: | --- | --- | --- | ---: | ---: |
 | 1 | `TEST_Harness` | `TEST_Harness.RunTests` | Worksheet-function regression with a completeness and cleanup verdict (checks = assertions) | 4 | 6 |
 | 2 | `TEST_Formulas` | `TEST_Formulas.RunFormulaTests` | Domain and Excel-error contract of every `SACCR_*` function | 9 | 82 |
-| 3 | `TEST_MainState` | `TEST_MainState.RunMainStateTests` | Excel state, stale-result detection, failure paths of the macros, output-table names, the workbook protection | 32 | 512 |
+| 3 | `TEST_MainState` | `TEST_MainState.RunMainStateTests` | Excel state, stale-result detection, failure paths of the macros, output-table names, the workbook protection, Restore parameters and the Ribbon's states | 37 | 572 |
 | 4 | `TEST_Cases` | `TEST_Cases.RunCaseTests` | The numerical cases generated from `tests/fixtures/` and `tests/expected/` | 33 | 186 |
-| 5 | `TEST_InputValidation` | `TEST_InputValidation.RunInputValidationTests` | Rejection of malformed inputs and the input conventions | 177 | 308 |
+| 5 | `TEST_InputValidation` | `TEST_InputValidation.RunInputValidationTests` | Rejection of malformed inputs and the input conventions | 179 | 314 |
 | 6 | `TEST_Aggregation` | `TEST_Aggregation.RunAggregationTests` | Row-order independence, offsets and a mixed clearing population | 12 | 15 |
 | 7 | `TEST_Invariants` | `TEST_Invariants.RunInvariantTests` | Relations every result must satisfy | 4 | 23 |
 | 8 | `TEST_Reconcile` | `TEST_Reconcile.RunReconcileTests` | Netting-set and trade-leg reconciliation, the evidence export and the CSV templates | 21 | 180 |
 | 9 | `TEST_CsvReader` | `TEST_CsvReader.RunCsvReaderTests` | The VBA CSV reader against the findings the reference implementation pins (generated from `tests/csv/`) | 123 | 316 |
 | 10 | `TEST_Import` | `TEST_Import.RunImportTests` | Loading, validating and committing the staging sheets, and the import specification export | 38 | 227 |
-| | **Total** | | | **453** | **1855** |
+| | **Total** | | | **460** | **1921** |
 
 On 32-bit Excel `TEST_Formulas` skips two `LongLong` checks (80). Suites 4–7
 need `TEST_CaseRunner`; suites 2–8 and 10 run the real engine or write to
@@ -149,9 +150,16 @@ What each suite checks, in short:
   `RunSACCR_Silent` restores its silent flag. From 1.1.0 (#421) it also checks
   that every sheet and the structure are protected as the matrix says, that a
   run protects them again after a maintenance unlock or a reopening without
-  `Auto_Open`, and that a sheet a test makes unwritable stays so. The suite
-  sets `M_Main.gQuietLog` for its run, as `Test_RunAll` does, so the macros'
-  run messages stay out of its report (#303).
+  `Auto_Open`, and that a sheet a test makes unwritable stays so. From 1.2.0
+  `params.restore`, `params.restore-failures` and `params.restore-refused`
+  (#357) cover **Restore parameters**: a restore and its repetition, also in
+  manual calculation with Results C5 read afterwards, the three failure paths
+  with Params put back, and the refusal on a factor row below the table;
+  `ribbon.enabled-states` checks the Ribbon's state table, and
+  `ribbon.pointer` the format of the stored pointer and its removal before a
+  save (#216). The suite sets `M_Main.gQuietLog` for its run, as
+  `Test_RunAll` does, so the macros' run messages stay out of its report
+  (#303).
 - **TEST_Cases** — each case writes its fixture into NettingSets, Trades and
   Params, runs the engine, compares, and restores. Results are counted per
   reference class.
@@ -164,7 +172,9 @@ What each suite checks, in short:
   `CCP` inputs, floors, horizon, risk-weight texts and per-regime subtotal
   (`netting-set-ccp-*`, `netting-set-qccp-on-role-n`,
   `netting-set-retained-vm-on-role-cm`), and the settled-to-market rules
-  (`stm-*`, `settlement-*`, `legs-settlement-*`, `legs-reset-differ`).
+  (`stm-*`, `settlement-*`, `legs-settlement-*`, `legs-reset-differ`). From
+  1.2.0 (#561) `trade-zero-notional` accepts a leg with a notional of 0 and
+  `trade-negative-notional` rejects a negative one.
 - **TEST_Aggregation** — the demo portfolio in original, reversed and rotated
   order gives the same Results; two opposite swaps in one bucket offset
   exactly; nothing offsets across currencies, IR and inflation, netting sets,
@@ -228,21 +238,21 @@ Test_RunAll
 It runs the ten suites in the order above and prints one line per suite,
 the failure lines of a suite that failed, and a final `RESULT=` line. An error
 raised by a suite counts as its failure and the next suite still runs. The
-run the repository README records for 1.1.0:
+run the repository README records for 1.2.0:
 
 ```text
-SACCR TEST SUMMARY 2026-11-03 22:48:55
+SACCR TEST SUMMARY 2026-11-06 17:23:09
   PASS  TEST_Harness          completeness=COMPLETE; cases=4; assertions=6; failures=0; cleanup=PASS  (0,0 s)
-  PASS  TEST_Formulas         cases=9; checks=82; failures=0  (0,3 s)
-  PASS  TEST_MainState        cases=32; checks=512; failures=0; caller_state=RESTORED  (37,8 s)
-  PASS  TEST_Cases            cases=33; checks=186; failures=0; restore=PASS  (7,7 s)
-  PASS  TEST_InputValidation  cases=177; checks=308; failures=0; restore=PASS  (34,1 s)
-  PASS  TEST_Aggregation      cases=12; checks=15; failures=0; restore=PASS  (3,9 s)
-  PASS  TEST_Invariants       cases=4; checks=23; failures=0; restore=PASS  (1,8 s)
-  PASS  TEST_Reconcile        cases=21; checks=180; failures=0  (12,7 s)
-  PASS  TEST_CsvReader        cases=123; checks=316; failures=0  (1,0 s)
-  PASS  TEST_Import           cases=38; checks=227; failures=0  (39,8 s)
-RESULT=PASS; suites=10; passed=10; failed=0; seconds=139,2
+  PASS  TEST_Formulas         cases=9; checks=82; failures=0  (0,4 s)
+  PASS  TEST_MainState        cases=37; checks=572; failures=0; caller_state=RESTORED  (28,4 s)
+  PASS  TEST_Cases            cases=33; checks=186; failures=0; restore=PASS  (6,0 s)
+  PASS  TEST_InputValidation  cases=179; checks=314; failures=0; restore=PASS  (26,4 s)
+  PASS  TEST_Aggregation      cases=12; checks=15; failures=0; restore=PASS  (3,2 s)
+  PASS  TEST_Invariants       cases=4; checks=23; failures=0; restore=PASS  (1,6 s)
+  PASS  TEST_Reconcile        cases=21; checks=180; failures=0  (9,9 s)
+  PASS  TEST_CsvReader        cases=123; checks=316; failures=0  (0,3 s)
+  PASS  TEST_Import           cases=38; checks=227; failures=0  (33,7 s)
+RESULT=PASS; suites=10; passed=10; failed=0; seconds=109,9
 ```
 
 Run by hand, `Test_RunAll` and each suite print to the Immediate window,
@@ -253,11 +263,16 @@ UTF-8 log file** (`harness.log`, `TEST_Formulas.log`, …, `summary.log`),
 first line `CANDIDATE=` and the commit SHA. The 200-line limit then no
 longer cuts a log.
 
-The certification of 1.1.0 ran that way at the tagged commit
-[`9cc3898`](https://github.com/danielep71/K-SACCR/commit/9cc3898c0132920aac5177a34a8ea49d9ce8b976):
+The certification of 1.2.0 ran that way at the tagged commit
+[`45909ab`](https://github.com/danielep71/K-SACCR/commit/45909ab5d0d132ca7652ed4f4552aa83c11ca94d):
 the harness and the nine suites each on its own, then `Test_RunAll`, all
-passing (453 cases, 1,855 checks; see
-[Open Items and Limitations](Open-Items-and-Limitations)).
+passing (460 cases, 1,921 checks; see
+[Open Items and Limitations](Open-Items-and-Limitations)), as 1.1.0 did at
+[`9cc3898`](https://github.com/danielep71/K-SACCR/commit/9cc3898c0132920aac5177a34a8ea49d9ce8b976)
+(453 cases, 1,855 checks). Certification cannot press the controls of the
+K-SACCR tab: the release adds a
+[Ribbon walk-through](https://github.com/danielep71/K-SACCR/blob/main/RELEASING.md#ribbon-walk-through)
+by hand (see [Validation Approach](Validation-Approach)).
 The summary is an index: the Excel evidence record needs each suite's own full
 log (see [Validation Approach](Validation-Approach)).
 
@@ -273,9 +288,10 @@ and tolerance (`abs`, `rel` or `text`), and shows Engine, Difference and
 Result. Columns: Test · Area · Description · Source · Source status · Regime ·
 Sheet · Reference · Metric · Expected · Tolerance type · Tolerance · Engine ·
 Difference · Result · Note. E36 summarises
-(`28 passed, 0 failed of 28` on the recorded run). It carries the **Run
-SA-CCR**, **Validate inputs** and **Clear outputs** buttons. From 1.1.0 the
-sheet is protected: only the Expected column (L7:L34) can be changed.
+(`28 passed, 0 failed of 28` on the recorded run). Up to 1.1.0 it carried
+the **Run SA-CCR**, **Validate inputs** and **Clear outputs** buttons; from
+1.2.0 these commands are on the K-SACCR tab (#217). From 1.1.0 the sheet is
+protected: only the Expected column (L7:L34) can be changed.
 
 It differs from the versioned cases above in units and one tolerance:
 

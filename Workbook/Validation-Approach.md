@@ -13,7 +13,7 @@
 
 A green check mark can mean many different things. This page separates them:
 which evidence exists, what each kind supports and does not, the policy
-accepted for v1.0.0 and kept through v1.1.0, how a run in Excel is recorded and validated against an
+accepted for v1.0.0 and kept through v1.2.0, how a run in Excel is recorded and validated against an
 exact commit, and how to reconcile your own figures step by step.
 
 ---
@@ -22,20 +22,21 @@ exact commit, and how to reconcile your own figures step by step.
 
 | Evidence | What it supports | What it does **not** establish |
 | --- | --- | --- |
-| Static checks (`python tools/check.py`, CI job **Repository integrity**) | Source layout, VBA file integrity, jumps, conditional compilation, public API, test-case file format, the generated case and CSV modules, the evidence policy, changelog, whitespace; from 1.1.0 the CSV contract (`check_csv_contract`) and the template's protection against its matrix (`check_workbook_protection`) | That the VBA compiles, runs in Excel, or computes any SA-CCR number correctly |
+| Static checks (`python tools/check.py`, CI job **Repository integrity**) | Source layout, VBA file integrity, jumps, conditional compilation, public API, test-case file format, the generated case and CSV modules, the evidence policy, changelog, whitespace; from 1.1.0 the CSV contract (`check_csv_contract`) and the template's protection against its matrix (`check_workbook_protection`); from 1.2.0 the Ribbon source and the `M_Ribbon` maps against their contract (`test_ribbon_contract.py`) and the Ribbon part of the template (`ribbon-template`) | That the VBA compiles, runs in Excel, or computes any SA-CCR number correctly |
 | Compile and import in Excel | The recorded host accepts the code of that commit | Numerical correctness |
 | `published` cases (T01–T14, CRE99) | The specific Basel quantities, within the tolerance of the printed rounding | All Basel rules; any CRR rule |
 | `illustrative` cases (T15–T28, four more, and from 1.0.2 the clearing, CCP and settled-to-market cases from `tests/derivations/`) | Regression: the behaviour does not change unnoticed | Validation of any kind |
 | Invariants, aggregation and input-validation suites | Internal consistency, row-order independence, rejection of bad inputs | That the regulatory interpretation is right |
 | CSV reader and import suites (`TEST_CsvReader`, `TEST_Import`, 1.1.0) | The VBA reader finds what the Python reference implementation finds; staged rows load, validate and commit as specified; committed rows run as the same rows typed by hand | That a bank's files are complete or correct, or any SA-CCR number |
-| Workbook protection checks (14, `tools/Check-SACCR-Protection.ps1`, 1.1.0) | A production workbook built from the commit refuses edits to locked cells and still lets a user change the inputs and run every operation | Security: the protection has no password and is not a security boundary |
+| Workbook protection checks (14, `tools/Check-SACCR-Protection.ps1`, 1.1.0) | A production workbook built from the commit refuses edits to locked cells and still lets a user change the inputs and run every operation; from 1.2.0 it opens on Home, whose links work with macros disabled | Security: the protection has no password and is not a security boundary |
+| Ribbon walk-through (9 steps, by hand, 1.2.0) | The K-SACCR tab of the certified development workbook: packaging, every command, Go to, the enabled states and labels, a VBA reset, Restore parameters, the CSV workflow from the tab, the buttons left and a saved file without `ksRibbonPointer` | Numerical correctness; it records what a person saw, not an automated result |
 | FormulaTest | Excel's own formulas and the VBA functions agree on the inputs shown | Independent review of the rule itself |
 | Reconciliation with a bank's figures | Where two implementations agree or differ, figure by figure | Independent validation of either (#100) |
 | `REGULATORY` run class | The calibration equals parameter set `CRE52-CRR-2026-10-09` | Valid inputs, regulatory approval or certification |
 
 The repository's reference classes for expected values are:
 
-| Class | Meaning | In v1.1.0 |
+| Class | Meaning | In v1.2.0 |
 | --- | --- | --- |
 | `published` | Printed in a registered source (CRE99 / BCBS 279 Annex 4a), checked against the text | T01–T14 |
 | `independent` | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | **None**: no external implementation is registered as a source |
@@ -53,11 +54,11 @@ behaves as specified, not that a figure is correct.
 
 ---
 
-## 📜 Accepted policy (v1.0.0, kept through v1.1.0)
+## 📜 Accepted policy (v1.0.0, kept through v1.2.0)
 
 The policy ([#44](https://github.com/danielep71/K-SACCR/issues/44)):
 
-- v1.1.0, like every release since v1.0.0, validates rules **only** with the
+- v1.2.0, like every release since v1.0.0, validates rules **only** with the
   `published` values of CRE99, checked against the registered text:
   **T01–T14**.
 - There are no `independent` values; every other case stays `illustrative`
@@ -67,11 +68,14 @@ The policy ([#44](https://github.com/danielep71/K-SACCR/issues/44)):
 - Because the published examples are Basel examples, they substantiate the
   Basel cases and the calculation paths they exercise, not the whole
   framework. **CRR rules are implemented and tested against illustrative
-  values, but not numerically validated** in v1.1.0, and the release says so;
+  values, but not numerically validated** in v1.2.0, and the release says so;
   CRR provisions were checked against the registered sources.
-- v1.1.0 changes no SA-CCR calculation. Its CSV import and workbook protection are
-  tested by `TEST_CsvReader`, `TEST_Import`, `TEST_MainState` and the 14
-  protection checks; they add no validated SA-CCR figure.
+- v1.1.0 and v1.2.0 change no SA-CCR calculation. The CSV import and
+  workbook protection of 1.1.0 are tested by `TEST_CsvReader`, `TEST_Import`,
+  `TEST_MainState` and the 14 protection checks; the Ribbon tab and
+  **Restore parameters** of 1.2.0 by `TEST_MainState`, the Ribbon contract
+  gates and the Ribbon walk-through, and its zero-notional correction by
+  `TEST_InputValidation`. They add no validated SA-CCR figure.
 - A later release cross-checks results against a second source:
   [#100](https://github.com/danielep71/K-SACCR/issues/100)
   (milestone v1.3.0).
@@ -132,7 +136,9 @@ protection checks pass. Keep a non-passing bundle as it is. See
 
 [WORKBOOK_PROTECTION.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md#manual-checks)
 lists 14 checks that act as a user does, since the suites act through the
-macros, which protection does not restrict. `tools/Check-SACCR-Protection.ps1`
+macros, which protection does not restrict. From 1.2.0 check 2 also types
+into Home, and check 14, with the macros disabled, checks that the workbook
+opens on Home and that each of its links opens its sheet. `tools/Check-SACCR-Protection.ps1`
 runs them on a **production** workbook built from the same checkout: checks
 2, 3, 4, 6 and 14 with the macros disabled, checks 1 and 7 to 13 with the
 macros enabled, through the silent entry points of `M_Main`, saving and
@@ -141,6 +147,21 @@ reopening where a check says so. It writes one line per check and a
 a person: the confirmation dialog of **Commit import**, which the silent entry
 point does not show, and the sheet-tab menu, whose effect, a protected
 structure, the script tests. The script can also be run on its own.
+
+### Ribbon walk-through (from 1.2.0)
+
+Certification cannot press the controls of the K-SACCR tab or read its
+labels. [RELEASING.md › Ribbon walk-through](https://github.com/danielep71/K-SACCR/blob/main/RELEASING.md#ribbon-walk-through)
+therefore lists nine checks a person makes on the development workbook of
+the bundle, in a visible Excel with macros enabled, recorded with the release
+evidence: packaging (the workbook opens on Home, the tab shows its six
+groups), every command, **Go to**, the enabled states and labels, a VBA
+reset, **Restore parameters**, the CSV workflow from the Ribbon, the 8
+staging buttons left, and saving (the saved file holds no `ksRibbonPointer`).
+For the branch of a pull request, `tools/Verify-SACCR-Branch.ps1` (or
+`Verify-SACCR-Branch.cmd`) fetches and checks out the branch, runs
+`Certify-SACCR.ps1` on it and prints a summary to report; checks made by
+eye, such as the Ribbon's labels, stay with the operator.
 
 ### Procedure (summary)
 
@@ -194,8 +215,8 @@ non-passing or invalid record, 2 a command or output error.
 > certification writes every log to a file, so the limit does not apply there. A run that
 > prints more loses its first lines — the header and first `CASE` lines — and
 > its log fails validation (`EVIDENCE_INVALID`). `TEST_InputValidation`
-> prints 183 lines on a pass (139 in 1.0.1), so a failing run with more than
-> about 15 `FAILURE=` lines overflows. `TEST_MainState` and `TEST_Reconcile` run the
+> prints 185 lines on a pass (183 in 1.1.0, 139 in 1.0.1), so a failing run
+> with more than about 13 `FAILURE=` lines overflows. `TEST_MainState` and `TEST_Reconcile` run the
 > workbook macros, whose run messages would overflow the window on their own;
 > both set `M_Main.gQuietLog` for their run, as `Test_RunAll` does (#303).
 > Before copying, check the first line in the
@@ -218,7 +239,21 @@ exactly the source of one commit.
 
 ---
 
-## 📍 Where the evidence stands (release 1.1.0)
+## 📍 Where the evidence stands (release 1.2.0)
+
+Release 1.2.0 was certified in Excel at
+[`45909ab`](https://github.com/danielep71/K-SACCR/commit/45909ab5d0d132ca7652ed4f4552aa83c11ca94d),
+the commit tagged `v1.2.0`, on Excel 16.0.20430.20180, 64-bit, Windows 11
+Enterprise (build 26200) x64:
+compile **PASS**; the harness and the nine suites **PASS**, each run on its
+own and then in `Test_RunAll` (460 cases, 1,921 checks, 0 failures); the
+evidence validator **PASS**; the 14 protection checks **14/14 PASS**, now
+including the opening on Home and the Home links with macros disabled; the
+Ribbon walk-through **9/9**; source round trips **PASS** with
+`binding=VERIFIED` for the production workbook (31 components) and the
+development workbook (44 components). No deviation is declared. The tag
+message and the release notes record the certification; see
+[Open Items and Limitations](Open-Items-and-Limitations).
 
 Release 1.1.0 was certified in Excel at
 [`9cc3898`](https://github.com/danielep71/K-SACCR/commit/9cc3898c0132920aac5177a34a8ea49d9ce8b976),
@@ -234,9 +269,7 @@ declared: the certification of an earlier candidate, `a8787c9`, failed when
 two runs of `TEST_MainState` in `Test_RunAll` were refused on a single
 unfinished recalculation reading; that bundle is kept in the evidence.
 [#571](https://github.com/danielep71/K-SACCR/issues/571) retries the
-recalculation up to three times, and the certified commit includes it. The
-tag message and the release notes record the certification; see
-[Open Items and Limitations](Open-Items-and-Limitations).
+recalculation up to three times, and the certified commit includes it.
 
 Release 1.0.2 was certified in Excel at
 [`cfb88e5`](https://github.com/danielep71/K-SACCR/commit/cfb88e52d3958d7b0e210e14e8aa46d54492efba),
