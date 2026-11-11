@@ -320,10 +320,11 @@ validation. They are Basel examples, so **CRR rules are implemented but not
 numerically validated** in v1.2.0. The client-clearing, CCP and
 settled-to-market rules added in 1.0.2 are implemented and tested on
 illustrative values in both regimes. Every other case is illustrative: it
-shows a behaviour and validates nothing. A cross-check against a second source is
-planned in [#100](https://github.com/danielep71/K-SACCR/issues/100). After 1.2.0, on the
-active release branch, the CRR rules a real bank portfolio exercises are validated by a
-production reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667); [Validation Approach](Validation-Approach#-production-reconciliation-after-120)).
+shows a behaviour and validates nothing. After 1.2.0, on the active release branch,
+the CRR rules a real bank portfolio exercises are validated by a production
+reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667); [Validation Approach](Validation-Approach#-production-reconciliation-after-120)),
+and those that the outputs of six synthetic cases name by an independent
+implementation, the R package SACCR ([#100](https://github.com/danielep71/K-SACCR/issues/100); [Validation Approach](Validation-Approach#-independent-implementation-after-120)).
 See [Worked Examples](Worked-Examples) and
 [Validation Approach](Validation-Approach).
 

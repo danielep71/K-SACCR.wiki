@@ -63,13 +63,15 @@ an edit.
 | `CRR-CCP` | Regulation (EU) No 575/2013, Article 4(1)(88)–(91) and Part Three, Title II, Chapter 6, Section 9 (Articles 300–311), as amended by Regulation (EU) 2019/876 ([official text](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02013R0575-20260626)) | Exposures to central counterparties: the clearing coverage and, for role `CCP`, the MPOR floor and horizon of trade exposures (Art. 304(3)(b), (d)), the QCCP status of column R (Art. 4(1)(88)) and the risk-weight rule stated on Checks (Art. 306(1)); default-fund contributions are not calculated | Consolidated text of 26.06.2026 (version 021.001) | Articles 4(1)(88)–(91) and 300–311 on 2026-10-18 |
 | `BCBS-279` | BCBS, *The standardised approach for measuring counterparty credit risk exposures* (2014) ([official text](https://www.bis.org/publ/bcbs279.htm)) | Background; Annex 4a worked examples (printed pages 22–30) | March 2014, revised April 2014 | Example 4 on 2026-10-09; stored copy registered 2026-10-18 |
 | `CRE99` | Basel Framework, chapter CRE99, *Application guidance*: the SA-CCR worked examples ([official text](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/99/inforce/2023-01-01/published/2020-03-27)) | Published values of the `cre99-example-*` cases, in USD thousands; intermediate results unrounded, displayed results and final EAD rounded (CRE99.20); 250 business days a year (CRE99.28) | Effective 1 January 2023, published 27 March 2020 | The values used by Examples 1–5 on 2026-10-09 |
+| `IMPL-R-SACCR` (after 1.2.0) | R package `SACCR` ("SA Counterparty Credit Risk under CRR2"), CRAN, GPL-3, with its trade classes from the R package `Trading`; an external implementation by another author, called but not copied | `independent` values of the `rsaccr-portfolio-*` cases (#100): replacement cost, add-ons of every asset class, multiplier, PFE and exposure value under CRR2 | SACCR 3.4 (published 2026-01-19), Trading 3.2, run under R 4.3.3 | Registered 2026-11-11 after the comparisons of #352. Known deviations, which no case uses: its commodity add-on loses the sign of a commodity type, and its multiplier uses min(V − C, V) |
 
 `CRE54` was registered on 2026-10-16 for the client-clearing MPOR review.
 On 2026-10-18, `CRR-CCP` was added for the clearing-coverage analysis and a
 stored copy of the already registered `BCBS-279` source was added. `CRE50`
 was added on 2026-10-22, with a stored copy, for the QCCP status of role `CCP`.
 An `independent` expected value can come only from an external implementation
-registered as a source with an ID starting `IMPL-`; none is registered. A source's
+registered as a source with an ID starting `IMPL-`. None is registered in 1.2.0;
+after it, `IMPL-R-SACCR` is ([#100](https://github.com/danielep71/K-SACCR/issues/100), below). A source's
 registration date, a copy's retrieval date and a rule's checking date describe
 different events.
 
@@ -319,7 +321,7 @@ that the software behaves as specified, but not that a figure is correct.
 | Class | Meaning | In v1.2.0 |
 | --- | --- | --- |
 | **published** | Printed in a registered source, with an exact locator, compared within half a unit of the last printed digit | The 14 CRE99 values T01–T14, all Basel |
-| **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None: no external implementation is registered. Planned with a second source in [#100](https://github.com/danielep71/K-SACCR/issues/100) |
+| **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None in 1.2.0. After 1.2.0, the six CRR cases `rsaccr-portfolio-*`, from `IMPL-R-SACCR` ([#100](https://github.com/danielep71/K-SACCR/issues/100)) |
 | **illustrative** | Shows a format or a behaviour; not a validated SA-CCR figure | Every other value: T15–T28 and the uncatalogued cases, including every CRR value and the clearing, CCP and settled-to-market values of 1.0.2 |
 
 An illustrative value can come from a hand calculation, from a Python

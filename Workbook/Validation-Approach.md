@@ -32,6 +32,7 @@ exact commit, and how to reconcile your own figures step by step.
 | Ribbon walk-through (9 steps, by hand, 1.2.0) | The K-SACCR tab of the certified development workbook: packaging, every command, Go to, the enabled states and labels, a VBA reset, Restore parameters, the CSV workflow from the tab, the buttons left and a saved file without `ksRibbonPointer` | Numerical correctness; it records what a person saw, not an automated result |
 | FormulaTest | Excel's own formulas and the VBA functions agree on the inputs shown | Independent review of the rule itself |
 | Reconciliation with a bank's figures | Where two implementations agree or differ, figure by figure | Independent validation of either (#100) |
+| Independent implementation (after 1.2.0, [#100](https://github.com/danielep71/K-SACCR/issues/100)) | The CRR rules named by the outputs of six synthetic cases, computed by the registered R package SACCR 3.4 (`IMPL-R-SACCR`) | Rules no output names (only exercised), Basel, clearing roles, MPOR floors and overrides, settled-to-market trades, commodity options |
 | Production reconciliation (after 1.2.0, [#667](https://github.com/danielep71/K-SACCR/issues/667)) | The CRR rules a real bank portfolio exercises: every difference with the bank's production engine traced and explained | Rules the portfolio does not exercise; later changes, since it does not run again |
 | `REGULATORY` run class | The calibration equals parameter set `CRE52-CRR-2026-10-09` | Valid inputs, regulatory approval or certification |
 
@@ -40,7 +41,7 @@ The repository's reference classes for expected values are:
 | Class | Meaning | In v1.2.0 |
 | --- | --- | --- |
 | `published` | Printed in a registered source (CRE99 / BCBS 279 Annex 4a), checked against the text | T01–T14 |
-| `independent` | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | **None**: no external implementation is registered as a source |
+| `independent` | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | **None**: no external implementation is registered as a source. After 1.2.0: the six CRR cases `rsaccr-portfolio-*`, from the R package SACCR (`IMPL-R-SACCR`, [#100](https://github.com/danielep71/K-SACCR/issues/100)) |
 | `illustrative` | Shows a format or a behaviour; not a validated figure | Every other expected value, including the clearing, CCP and settled-to-market values of 1.0.2, derived by the scripts in `tests/derivations/` |
 
 From 1.0.2 **independent review is no longer required** anywhere: the project
@@ -85,8 +86,36 @@ The first one, [#667](https://github.com/danielep71/K-SACCR/issues/667), covers 
   - CDO, basis, volatility and settled-to-market;
   - everything under Basel.
 
-  The cross-check with a registered external implementation stays open in
-  [#100](https://github.com/danielep71/K-SACCR/issues/100).
+  The independent implementation below covers part of what it does not.
+
+### 🔁 Independent implementation (after 1.2.0)
+
+On the active release branch, the R package SACCR 3.4 (CRAN, with Trading 3.2,
+under R 4.3.3), an implementation of the CRR by another author, is registered
+as the source `IMPL-R-SACCR` ([#100](https://github.com/danielep71/K-SACCR/issues/100), [#352](https://github.com/danielep71/K-SACCR/issues/352)).
+Its values are `independent`.
+
+- **Comparison:** a workbook run of a synthetic portfolio (seed 352: 40 netting
+  sets, 10 margined, 384 trades in every asset class, CRR, EUR) against the
+  package, netting set by netting set. 37 netting sets agree on every figure.
+  The 13 differences, in 3 netting sets, come from the package: its commodity
+  add-on keeps the absolute value of a running sum, so opposite commodity
+  positions do not offset, and its multiplier uses min(V − C, V), so collateral
+  posted by the bank does not raise it. No defect was found in K-SACCR.
+- **Cases:** six agreeing netting sets, which together cover every asset class,
+  interest-rate and equity options, and margined netting sets with threshold,
+  MTA and NICA, are the `independent` cases `rsaccr-portfolio-*`.
+- **Validated CRR rules** (those their outputs name): EAD and alpha,
+  unmargined and margined RC, multiplier, PFE and aggregate add-on, and the
+  interest-rate, FX, credit, equity, commodity (positions of one sign in a
+  hedging set) and other-risks add-ons. Credit, commodity and other risks are
+  validated under CRR for the first time.
+- **Exercised only:** supervisory duration, option delta, maturity factors,
+  MPOR and the supervisory factors: the values depend on them, but no output
+  names them.
+- **Not covered:** the cap, the offset of opposite commodity positions, the
+  climatic hedging set, clearing roles, MPOR floors and overrides,
+  settled-to-market trades, commodity options and everything under Basel.
 
 ---
 
@@ -114,7 +143,7 @@ The policy ([#44](https://github.com/danielep71/K-SACCR/issues/44)):
   `TEST_InputValidation`. They add no validated SA-CCR figure.
 - A later release cross-checks results against a second source:
   [#100](https://github.com/danielep71/K-SACCR/issues/100)
-  (milestone v1.3.0).
+  (milestone v1.3.0); after 1.2.0, see the independent implementation above.
 
 The completeness policy in TEST_CASES.md adds: a rule is validated for a
 regime only when a `published` or `independent` case passes for it in that

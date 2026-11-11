@@ -72,7 +72,9 @@
   client-clearing, CCP and settled-to-market rules of both regimes, are
   implemented and tested against illustrative values, not validated. After
   1.2.0, on the active release branch, the CRR rules a real bank portfolio
-  exercises are validated by a production reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667)).
+  exercises are validated by a production reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667)),
+  and those that the outputs of six synthetic cases name by an independent
+  implementation, the R package SACCR ([#100](https://github.com/danielep71/K-SACCR/issues/100)).
 
 ---
 
@@ -155,8 +157,9 @@ support matrix:
   CRR rule is validated** in this release, and no client-clearing, CCP or
   settled-to-market rule in either regime: their values are `illustrative`,
   from the derivations in `tests/derivations/`. There are no `independent`
-  expected values; they can come only from an external implementation
-  registered as a source (#100).
+  expected values in this release; they can come only from an external
+  implementation registered as a source. After 1.2.0 the R package SACCR is
+  registered as `IMPL-R-SACCR`, with six `independent` CRR cases (#100).
 - No automated check in CI compiles VBA or runs Excel. Excel evidence is
   recorded on one **64-bit Windows** host, by one command run by a person at
   that host (`tools/Certify-SACCR.ps1`) or by the manual procedure. 32-bit is
@@ -290,6 +293,8 @@ support matrix:
 - A comparison with a bank's figures is not independent validation. A
   production reconciliation, in which every difference is traced and explained,
   validates the rules its portfolio exercises (after 1.2.0, [#667](https://github.com/danielep71/K-SACCR/issues/667)).
+  So does a registered external implementation for the rules its outputs name
+  (after 1.2.0, the R package SACCR, #100).
 
 ---
 
@@ -311,8 +316,9 @@ its roadmap.
 
 | Milestone | Scope | Issues |
 | --- | --- | --- |
-| **v1.3.0** | Diagnostics and independent validation | [#220](https://github.com/danielep71/K-SACCR/issues/220) engine separated from Excel I/O · [#81](https://github.com/danielep71/K-SACCR/issues/81) stable Checks codes · [#100](https://github.com/danielep71/K-SACCR/issues/100), [#352](https://github.com/danielep71/K-SACCR/issues/352) independent second-source cross-check · [#165](https://github.com/danielep71/K-SACCR/issues/165) randomised FormulaTest inputs · [#259](https://github.com/danielep71/K-SACCR/issues/259) formatted run report (XLSX or PDF) next to the CSV evidence |
-| **v1.4.0** | Advanced products and FX provenance | [#120](https://github.com/danielep71/K-SACCR/issues/120) digital options · [#157](https://github.com/danielep71/K-SACCR/issues/157) FX quote import with provenance · [#328](https://github.com/danielep71/K-SACCR/issues/328) TARGET holiday calendar |
+| **v1.3.0** | Diagnostics and independent validation | [#81](https://github.com/danielep71/K-SACCR/issues/81) stable Checks codes · [#100](https://github.com/danielep71/K-SACCR/issues/100), [#352](https://github.com/danielep71/K-SACCR/issues/352) independent second-source cross-check · [#165](https://github.com/danielep71/K-SACCR/issues/165) randomised FormulaTest inputs · [#259](https://github.com/danielep71/K-SACCR/issues/259) formatted run report (XLSX or PDF) next to the CSV evidence · [#674](https://github.com/danielep71/K-SACCR/issues/674) counterparty sector · [#675](https://github.com/danielep71/K-SACCR/issues/675) Dashboard sheet · [#686](https://github.com/danielep71/K-SACCR/issues/686) user manual |
+| **v1.3.5** | COREP C 34 templates | [#666](https://github.com/danielep71/K-SACCR/issues/666) |
+| **v1.4.0** | Advanced products and FX provenance | [#120](https://github.com/danielep71/K-SACCR/issues/120) digital options · [#157](https://github.com/danielep71/K-SACCR/issues/157) FX quote import with provenance · [#220](https://github.com/danielep71/K-SACCR/issues/220) engine separated from Excel I/O · [#328](https://github.com/danielep71/K-SACCR/issues/328) TARGET holiday calendar |
 | **v1.5.0** | Simplified SA-CCR | [#107](https://github.com/danielep71/K-SACCR/issues/107) |
 | **v1.6.0** | Original exposure method | [#111](https://github.com/danielep71/K-SACCR/issues/111) |
 | **v1.7.0** | Standalone Python engine: the full SA-CCR without Excel, with its own reference tests, and a reconciliation of its intermediates and EAD with the workbook's | [#450](https://github.com/danielep71/K-SACCR/issues/450) to [#459](https://github.com/danielep71/K-SACCR/issues/459) |

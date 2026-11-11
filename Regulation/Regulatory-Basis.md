@@ -242,15 +242,15 @@ CRR rules are not numerically validated under this evidence policy** in
 v1.2.0. The client-clearing, CCP and settled-to-market rules are implemented
 and tested on illustrative values in both regimes, from the derivations in
 `tests/derivations/`. Excluded rules remain not
-implemented; the statement does not claim complete CRR coverage. A cross-check
-against a second source is planned
-([#100](https://github.com/danielep71/K-SACCR/issues/100)). After 1.2.0, on the
-active release branch, the CRR rules a real bank portfolio exercises are
-validated by a production reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667); [Validation Approach](Validation-Approach#-production-reconciliation-after-120)).
+implemented; the statement does not claim complete CRR coverage. After 1.2.0,
+on the active release branch, the CRR rules a real bank portfolio exercises are
+validated by a production reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667); [Validation Approach](Validation-Approach#-production-reconciliation-after-120)),
+and the CRR rules that the outputs of six synthetic cases name by an
+independent implementation, the R package SACCR ([#100](https://github.com/danielep71/K-SACCR/issues/100); [Validation Approach](Validation-Approach#-independent-implementation-after-120)).
 
 The [traceability table](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#traceability)
 uses four statuses at 1.2.0, and a fifth after it: **validated** (a published output of the rule passes in that
-regime), **validated by production reconciliation** (after 1.2.0, #667), **exercised** (no published output names the rule, but a published
+regime; after 1.2.0 also an `independent` one, "validated by an independent implementation", #100), **validated by production reconciliation** (after 1.2.0, #667), **exercised** (no published or independent output names the rule, but such a
 value that passes depends on it), **not validated** (implemented; any cases are
 illustrative) and **not implemented**.
 
@@ -259,7 +259,7 @@ illustrative) and **not implemented**.
 | Validated | EAD and alpha (CRE52.1); unmargined RC (CRE52.10, T08); multiplier (CRE52.23, T05, T13); aggregate add-on (CRE52.25, T09, T12); supervisory duration and adjusted notional (CRE52.34, T01); option delta (CRE52.40, T02); MPOR with remargining (CRE52.50, T11); interest-rate formula with offsets (CRE52.57, T03) |
 | Exercised | Margined RC (CRE52.18); PFE (CRE52.20); unmargined and margined maturity factor (CRE52.48–.49, .52); credit (CRE52.60–.64); commodity (CRE52.69–.70); the CRE52.72 factors used by the examples |
 | Not validated | The cap (no published example makes it bind); sum of absolute bucket values; CDO delta; basis and volatility transactions; FX; equity; MPOR exceptions (disputes, large or illiquid) and the client-clearing floors; the CCP floor and retained-VM horizon (CRE54.8); the remaining maturity of settled-to-market trades (CRE52.37) |
-| **CRR** | At 1.2.0: implemented rules not validated, including the lambda shift, climatic conditions and other risks. After 1.2.0, validated by production reconciliation (#667): EAD and alpha, RC, multiplier, PFE, aggregate add-on, supervisory duration, option delta and the lambda shift of interest-rate options, maturity factors and MPOR (daily remargining, client clearing, the 20-day floor), interest-rate, FX and equity aggregation and their factors. Still not validated: the cap, credit, commodity (including climatic), other risks, CDO, basis, volatility, settled-to-market, the CCP floor and disputes. Exclusions remain not implemented |
+| **CRR** | At 1.2.0: implemented rules not validated, including the lambda shift, climatic conditions and other risks. After 1.2.0, validated by production reconciliation (#667): EAD and alpha, RC, multiplier, PFE, aggregate add-on, supervisory duration, option delta and the lambda shift of interest-rate options, maturity factors and MPOR (daily remargining, client clearing, the 20-day floor), interest-rate, FX and equity aggregation and their factors. Also after 1.2.0, validated by an independent implementation, the R package SACCR (#100): EAD and alpha, unmargined and margined RC (with threshold, MTA and NICA), multiplier, PFE, aggregate add-on, and the interest-rate, FX, credit, equity, commodity (positions of one sign in a hedging set) and other-risks add-ons; it exercises supervisory duration, option delta, maturity factors, MPOR and the factors. Still not validated: the cap, the offset of opposite commodity positions, the climatic hedging set, CDO, basis, volatility, settled-to-market, the CCP floor and disputes. Exclusions remain not implemented |
 
 Illustrative cases never count toward validation. Engine behaviour that is not
 a regulatory figure, such as a status, is tested too, but validates no rule.

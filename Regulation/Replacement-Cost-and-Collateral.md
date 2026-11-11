@@ -364,9 +364,9 @@ cannot be detected. See [Regulatory Basis](Regulatory-Basis) and the
 
 | Rule | Status | Cases |
 | --- | --- | --- |
-| Unmargined RC (CRE52.10; CRR Art. 275(1)) | Basel validated; CRR validated by production reconciliation after 1.2.0 (#667) | Published T08; illustrative `illustrative-ir-swap-unmargined` and the one-way cases |
-| Margined RC (CRE52.18; CRR Art. 275(2)) | Basel exercised in the v1.2.0 catalogue; CRR validated by production reconciliation after 1.2.0 (#667) | Published EAD T14; the available published RC references in CRE99.82 and .102–.104 are not direct RC checks in that catalogue |
-| Cap (CRE52.2; CRR Art. 274(3)) | Not validated: none of the adopted published checks T01–T14 makes it bind, and the production reconciliation of #667 does not cover it | Illustrative T15–T18 and `TEST_Invariants` |
+| Unmargined RC (CRE52.10; CRR Art. 275(1)) | Basel validated; CRR validated by production reconciliation and by the independent implementation after 1.2.0 (#667, #100) | Published T08; illustrative `illustrative-ir-swap-unmargined` and the one-way cases |
+| Margined RC (CRE52.18; CRR Art. 275(2)) | Basel exercised in the v1.2.0 catalogue; CRR validated by production reconciliation and, with threshold, MTA and NICA, by the independent implementation after 1.2.0 (#667, #100) | Published EAD T14; the available published RC references in CRE99.82 and .102–.104 are not direct RC checks in that catalogue |
+| Cap (CRE52.2; CRR Art. 274(3)) | Not validated: none of the adopted published checks T01–T14 makes it bind, and neither the production reconciliation of #667 nor the independent implementation of #100 covers it | Illustrative T15–T18 and `TEST_Invariants` |
 
 These are the recorded test statuses, not a claim that published reference
 values are unavailable. Adding a worked example to this page does not add a

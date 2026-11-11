@@ -53,7 +53,8 @@ Basel rules are validated, by the published CRE99 examples; CRR rules and the
 clearing, CCP and settled-to-market rules are implemented and tested on
 illustrative values. After 1.2.0, on the active release branch, the CRR
 calculation has been validated against a bank's production SA-CCR engine on a
-real portfolio ([#667](https://github.com/danielep71/K-SACCR/issues/667); [Validation Approach](Validation-Approach#-production-reconciliation-after-120)).
+real portfolio ([#667](https://github.com/danielep71/K-SACCR/issues/667); [Validation Approach](Validation-Approach#-production-reconciliation-after-120)),
+and by an independent implementation, the R package SACCR ([#100](https://github.com/danielep71/K-SACCR/issues/100); [Validation Approach](Validation-Approach#-independent-implementation-after-120)).
 See [Open Items and Limitations](Open-Items-and-Limitations).
 The next milestone is v1.3.0, *Diagnostics and independent validation*
 ([later milestones](Open-Items-and-Limitations#-later-milestones)).
