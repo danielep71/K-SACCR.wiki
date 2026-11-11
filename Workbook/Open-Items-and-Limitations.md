@@ -70,7 +70,9 @@
 - The engine implements EU CRR and Basel CRE52; only Basel rules covered by a
   published CRE99 output are **validated** (T01–T14). CRR rules, and the
   client-clearing, CCP and settled-to-market rules of both regimes, are
-  implemented and tested against illustrative values, not validated.
+  implemented and tested against illustrative values, not validated. After
+  1.2.0, on the active release branch, the CRR rules a real bank portfolio
+  exercises are validated by a production reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667)).
 
 ---
 
@@ -285,7 +287,9 @@ support matrix:
   SA-CCR**. After **Commit import** or **Restore parameters**, Results reads
   `OUT OF DATE` until the next run.
 - The synchronizer changes code only; a template change needs a rebuild.
-- A comparison with a bank's figures is not independent validation.
+- A comparison with a bank's figures is not independent validation. A
+  production reconciliation, in which every difference is traced and explained,
+  validates the rules its portfolio exercises (after 1.2.0, [#667](https://github.com/danielep71/K-SACCR/issues/667)).
 
 ---
 

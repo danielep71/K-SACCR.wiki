@@ -363,10 +363,10 @@ Example 5 is not the only published example involving margin agreements.
 
 | Rule | Status |
 | --- | --- |
-| MPOR with remargining, F + N − 1 (CRE52.50) | Basel validated by T11; CRR not validated |
-| Margined maturity factor (CRE52.52; CRR Art. 279c(1)(b)) | Basel exercised by T14; CRR not validated |
-| Unmargined maturity factor (CRE52.48; CRR Art. 279c(1)(a)) | Basel exercised by T07; CRR not validated |
-| Client-clearing floors, disputes, large or illiquid (CRE52.51; CRE54; CRR Art. 279c(1), 285(3)–(5)) | Not validated: illustrative `TEST_InputValidation` cases and the illustrative `illustrative-clearing-*-listed` cases |
+| MPOR with remargining, F + N − 1 (CRE52.50) | Basel validated by T11; CRR validated by production reconciliation for daily remargining after 1.2.0 (#667) |
+| Margined maturity factor (CRE52.52; CRR Art. 279c(1)(b)) | Basel exercised by T14; CRR validated by production reconciliation after 1.2.0 (#667) |
+| Unmargined maturity factor (CRE52.48; CRR Art. 279c(1)(a)) | Basel exercised by T07; CRR validated by production reconciliation after 1.2.0 (#667) |
+| Client-clearing floors, disputes, large or illiquid (CRE52.51; CRE54; CRR Art. 279c(1), 285(3)–(5)) | CRR client floor and 20-day floor of a netting set flagged large: validated by production reconciliation after 1.2.0 (#667). Otherwise not validated: illustrative `TEST_InputValidation` cases and the illustrative `illustrative-clearing-*-listed` cases |
 | CCP floor and retained-VM horizon (CRE54.8(2)–(3); CRR Art. 304(3)(b), (d)) | Not validated: no published case; illustrative `illustrative-ccp-*` cases and `netting-set-ccp-*` cases, values from `tests/derivations/ccp_trade_exposure.py` |
 | Settled-to-market remaining maturity (CRE52.37(5); CRR Art. 279c(2)) | Not validated: illustrative `illustrative-settled-to-market-*` cases, values from `tests/derivations/settled_to_market.py` |
 

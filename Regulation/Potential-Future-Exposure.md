@@ -396,16 +396,17 @@ leaving the declaration blank does not establish eligibility.
 
 | Rule | Basel | CRR |
 | --- | --- | --- |
-| Supervisory duration, adjusted notional (CRE52.34) | Validated, T01 | Not validated |
-| Option delta (CRE52.40) | Validated, T02 | Not validated; lambda shift illustrative (T20–T23) |
-| Interest rate, formula with offsets (CRE52.57) | Validated, T03 | Not validated |
-| Multiplier (CRE52.23); aggregate add-on (CRE52.25) | Validated, T05, T13; T09, T12 | Not validated |
+| Supervisory duration, adjusted notional (CRE52.34) | Validated, T01 | Validated by production reconciliation after 1.2.0 (#667) |
+| Option delta (CRE52.40) | Validated, T02 | Validated by production reconciliation after 1.2.0, with the lambda shift of interest-rate options (#667); commodity lambda illustrative (T23) |
+| Interest rate, formula with offsets (CRE52.57) | Validated, T03 | Validated by production reconciliation after 1.2.0 (#667) |
+| Multiplier (CRE52.23); aggregate add-on (CRE52.25) | Validated, T05, T13; T09, T12 | Validated by production reconciliation after 1.2.0 (#667) |
 | Credit, commodity aggregation; CRE52.72 factors used by the examples | Exercised | Not validated |
-| FX, equity, CDO delta, basis, volatility, sum of absolutes | Not validated | Not validated |
+| FX, equity | Not validated | Validated by production reconciliation after 1.2.0 (#667) |
+| CDO delta, basis, volatility, sum of absolutes | Not validated | Not validated |
 | Climatic conditions, other risks | — | Not validated (T24–T27, illustrative) |
 | Equity add-on and option delta in client-clearing and settled-to-market cases (from 1.0.2) | Not validated (`illustrative-clearing-*-listed`, `illustrative-settled-to-market-*`) | Not validated (the same cases) |
 
-The statuses refer to the tests adopted in the v1.2.0 catalogue; they do
+The Basel statuses, and the CRR ones not marked otherwise, refer to the tests adopted in the v1.2.0 catalogue; they do
 not certify every product, input convention or parameter combination.
 Published values are rounded: retain full precision in intermediate
 calculations. Numerical checks do not validate the user's risk mapping,

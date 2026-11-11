@@ -4,7 +4,7 @@
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Validated](https://img.shields.io/badge/Validated-Basel_CRE99_T01--T14-0969da?style=flat-square)
-![CRR](https://img.shields.io/badge/CRR-implemented%2C_not_validated-d97706?style=flat-square)
+![CRR](https://img.shields.io/badge/CRR-production_reconciliation_%23667-2ea44f?style=flat-square)
 ![Evidence](https://img.shields.io/badge/Excel_evidence-manual%2C_exact_SHA-1f3a5f?style=flat-square)
 
 </p>
@@ -32,6 +32,7 @@ exact commit, and how to reconcile your own figures step by step.
 | Ribbon walk-through (9 steps, by hand, 1.2.0) | The K-SACCR tab of the certified development workbook: packaging, every command, Go to, the enabled states and labels, a VBA reset, Restore parameters, the CSV workflow from the tab, the buttons left and a saved file without `ksRibbonPointer` | Numerical correctness; it records what a person saw, not an automated result |
 | FormulaTest | Excel's own formulas and the VBA functions agree on the inputs shown | Independent review of the rule itself |
 | Reconciliation with a bank's figures | Where two implementations agree or differ, figure by figure | Independent validation of either (#100) |
+| Production reconciliation (after 1.2.0, [#667](https://github.com/danielep71/K-SACCR/issues/667)) | The CRR rules a real bank portfolio exercises: every difference with the bank's production engine traced and explained | Rules the portfolio does not exercise; later changes, since it does not run again |
 | `REGULATORY` run class | The calibration equals parameter set `CRE52-CRR-2026-10-09` | Valid inputs, regulatory approval or certification |
 
 The repository's reference classes for expected values are:
@@ -51,6 +52,41 @@ implementation registered as a source (#410). Acceptance criteria ask for
 `illustrative` values from a derivation separate from the code under test.
 Regression, boundary and rejection tests are evidence that the software
 behaves as specified, not that a figure is correct.
+
+### 🏦 Production reconciliation (after 1.2.0)
+
+On the active release branch, a comparison with a bank's production SA-CCR
+engine on the bank's own portfolio counts as validation evidence for the rules
+the portfolio exercises: the class `production-reconciliation` of
+[TEST_CASES.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md#production-reconciliation)
+(#668). The data and the engine are confidential: the comparison is recorded in
+an issue, with no name and no committed data, and every difference must be
+traced and explained.
+
+The first one, [#667](https://github.com/danielep71/K-SACCR/issues/667), covers the CRR at 30 June 2026:
+
+- **Portfolio:** about 900 netting sets and about 4,300 trades (interest-rate,
+  inflation and OIS swaps, caps and floors, bond options and futures, FX
+  forwards, swaps and options, equity options).
+- **Comparison:** netting set by netting set and trade by trade.
+- **Result:** the day-count convention (business days of 252 a year at the
+  bank, calendar days of 365 and 250 business days in K-SACCR) explains the
+  differences in the add-ons; the remaining ones come from treatments of the
+  comparison engine. No defect was found in K-SACCR.
+- **Validated CRR rules:**
+  - EAD and alpha, RC, multiplier, PFE;
+  - supervisory duration, option delta and the lambda shift of interest-rate
+    options;
+  - maturity factors and MPOR;
+  - interest-rate, FX and equity aggregation.
+- **Not covered:**
+  - the cap of margined netting sets;
+  - credit, commodity and other risks;
+  - CDO, basis, volatility and settled-to-market;
+  - everything under Basel.
+
+  The cross-check with a registered external implementation stays open in
+  [#100](https://github.com/danielep71/K-SACCR/issues/100).
 
 ---
 
@@ -82,7 +118,7 @@ The policy ([#44](https://github.com/danielep71/K-SACCR/issues/44)):
 
 The completeness policy in TEST_CASES.md adds: a rule is validated for a
 regime only when a `published` or `independent` case passes for it in that
-regime; each implemented rule also needs a boundary case and each public
+regime, or, after 1.2.0, when a production reconciliation validates it; each implemented rule also needs a boundary case and each public
 input domain an invalid case; every recorded regime difference has a case
 that shows it.
 
