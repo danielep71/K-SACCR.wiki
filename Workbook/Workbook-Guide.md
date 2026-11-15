@@ -320,6 +320,31 @@ full matrix, the limits and the upgrade of an older workbook are in
 
 ## 🎨 Colour conventions
 
+**Sheet style from 1.3.0** (on the release branch, not yet released). Every
+sheet follows one style, written down in
+[`docs/workbook/sheet-style.json`](https://github.com/danielep71/K-SACCR/blob/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/workbook/sheet-style.json)
+and checked twice: by the gate `check_sheet_style` on the template, without
+Excel, and by the sheet review of the quick Excel run (#706) on every sheet
+after **Clear outputs** and after a run:
+
+- every cell is in **Aptos** and **vertically centered**, including the cells
+  a run or Clear outputs rewrites;
+- every table header is **bold white 11 pt on navy** (`1F3864`), on every
+  sheet, and its row is as tall as its wrapped text;
+- each kind of value has one number format: dates `yyyy-mm-dd`, correlations
+  as percentages (`0%`), day counts as integers;
+- long text (counterparty descriptions, the CSV field names of the staging
+  sheets, notes) wraps onto taller rows rather than widening its column;
+- gridlines are off, and each tab has the color of its role: navy for Home,
+  README and Basel_vs_CRR, gold for Params, NettingSets, Trades and the two
+  bank sheets, purple for the staging sheets, blue for the outputs and the
+  two reconciliations, green for TestCatalogue and FormulaTest;
+- after Clear outputs, TestCatalogue reads `NOT RUN`, with no color, until the
+  next run.
+
+The workbook of 1.2.0 and earlier, and the screenshots taken on 2026-10-16
+further down this page, still show blue output headers and mixed sizes.
+
 | Convention | Meaning |
 | --- | --- |
 | **Yellow cells** | Inputs, and from 1.1.0 the only cells the protection leaves editable: no locked cell is yellow. The README sheet says so in step 1 ("only the yellow cells can be changed") and step 2 ("Yellow cells are inputs"), FormulaTest in its note ("on the yellow inputs") |
@@ -515,6 +540,24 @@ wiki explains the differences: [Basel vs CRR](Basel-vs-CRR).
 > the new NettingSets clearing-role header. Their numbers follow that
 > machine's regional settings (decimal comma); the workbook itself reads and
 > writes locale-independent values.
+
+---
+
+## 📸 Screenshots
+
+Four sheets as the sheet review of the owner's quick Excel run of
+2026-11-15 pictured them, after the run of the demonstration portfolio, in the
+sheet style of 1.3.0. The pictures are kept in the repository at the merge
+commit of #707, unedited; the
+[record of that run](https://github.com/danielep71/K-SACCR/blob/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/excel-runs/2026-11-15-quick-369abf4.md)
+says what was checked. Click a picture for full size. Numbers follow the
+regional settings of that machine (decimal comma).
+
+| Results | Checks |
+| --- | --- |
+| [<img width="420" alt="Results after the demonstration run: one row per netting set from regime and margining to EAD and status, two INCOMPLETE rows in light red, and the TOTAL CRR and TOTAL BCBS rows" src="https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Results.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Results.png) | [<img width="420" alt="Checks after the demonstration run: six ERROR lines with sheet, row, reference, message, origin, code and field" src="https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Checks.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Checks.png) |
+| **NettingSets** (input) | **Params** (parameters) |
+| [<img width="420" alt="NettingSets input sheet: one row per demonstration netting set with margining, clearing role, collateral, threshold, MTA and regime override, under navy headers" src="https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-NettingSets.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-NettingSets.png) | [<img width="420" alt="Params sheet: reporting date, currency and regime in yellow, the grey regulatory parameters, and the supervisory-factor table" src="https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Params.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Params.png) |
 
 ---
 
