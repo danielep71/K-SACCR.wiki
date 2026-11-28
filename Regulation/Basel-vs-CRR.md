@@ -228,7 +228,7 @@ The workbook carries the comparison on its Basel_vs_CRR sheet: for each area,
 the Basel and EU rule, whether they are the same, the effect on numbers, the
 workbook treatment, the tests and the status of the source check.
 
-![Basel_vs_CRR sheet of the workbook](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Basel_vs_CRR.png)
+![Basel_vs_CRR sheet, first 11 comparison rows: for each area the Basel CRE52 rule, the EU CRR rule, whether they differ, the effect on the numbers, the workbook treatment, the tests that cover it and the source check](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Basel_vs_CRR.png)
 
 It has 28 numbered rows. In 1.0.2
 ([#389](https://github.com/danielep71/K-SACCR/issues/389)) eight

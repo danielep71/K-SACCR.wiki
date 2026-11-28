@@ -364,7 +364,7 @@ of its currency to 1, runs the engine, compares the output cells within the
 stated tolerance and attempts to restore the workbook. Check the final suite result and `restore=PASS`; a failure to restore is a test failure requiring attention, not a successful run. See [Test Catalogue](Test-Catalogue) and
 [Validation Approach](Validation-Approach).
 
-![TestCatalogue sheet with the 28 catalogue checks after a run](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_TestCatalogue.png)
+![TestCatalogue sheet: 28 reference tests with area, source, source status, regime, the output cell read, expected value, tolerance, engine value, difference and PASS; summary 28 passed, 0 failed](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_TestCatalogue.png)
 
 The TestCatalogue sheet runs the 28 catalogue checks on the template's
 demonstration portfolio: monetary values are in thousands, while ratios, factors and day counts keep their own units. The image is a static illustration, not evidence of the latest run. The JSON fixtures above are the governing test data.

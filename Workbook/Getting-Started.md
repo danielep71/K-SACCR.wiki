@@ -288,31 +288,31 @@ the template's portfolio the repository records:
 | Figure | Value |
 | --- | --- |
 | Trades used | 62 of 65 (legs and economic trades alike: the demo has no multi-leg trades) |
-| Errors / warnings | 5 / 0 |
+| Errors / warnings | 6 / 0 |
 | Netting sets with EAD withheld | 2 |
-| Total EAD CRR | 48,595,558 |
+| Total EAD CRR | 48,696,280 (1.0.0 to 1.2.0: 48,595,558) |
 | Total EAD BCBS | 40,784,020 |
-| Input fingerprint | `119D94E2` (1.0.2 and 1.1.0: `3B2754CA`; the 1.0.1 release workbook: `7B68D18F`) |
+| Input fingerprint | `4FE7BF7E` (1.2.0: `119D94E2`; 1.0.2 and 1.1.0: `3B2754CA`; the 1.0.1 release workbook: `7B68D18F`) |
 | Run class | `REGULATORY` (parameter set `CRE52-CRR-2026-10-09`) |
 
-The five errors are deliberate: three trades are excluded and two netting sets
+The six errors are deliberate: four lines exclude three trades and two netting sets
 (including `DEMO-REJECTED`) have their EAD withheld; the message splits them
 by regime (#276):
 `EAD withheld for 2 netting set(s) with rejected trades or invalid inputs: BCBS 2.`
 The two totals are never added together. Then read [Outputs and Statuses](Outputs-and-Statuses): the
 Results status cell C5 should start with `Inputs unchanged since the last run
-(inputs 119D94E2)` (in 1.0.0: `Results current (inputs …)`). The fingerprint
+(inputs 4FE7BF7E)` (in 1.0.0: `Results current (inputs …)`). The fingerprint
 covers the input headers, so the new columns of 1.0.2 changed it although the
 demonstration inputs and their EADs did not change; 1.1.0 changed no input
-header and kept it, and the clearing-role header of 1.2.0 (#560) changes it
-again, with the same EADs.
+header and kept it, the clearing-role header of 1.2.0 (#560) changed it
+again, with the same EADs, and the new input layout of 1.3.0 (#756) changes it again.
 
 <details>
 <summary>Screenshot: Results after the demonstration run</summary>
 
 <br>
 
-![Results sheet after a run of the demonstration portfolio: one row per netting set with regime, margining, trade count, MPOR, V, C, RC, add-ons by asset class, aggregate add-on and multiplier, and TOTAL CRR and TOTAL BCBS rows](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_AddOns.png)
+![Results sheet after a run, left part: one row per netting set with regime, margining, trade count, MPOR, V, C, RC, add-ons by asset class, aggregate add-on and multiplier, and TOTAL CRR and TOTAL BCBS rows](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_AddOns.png)
 
 </details>
 

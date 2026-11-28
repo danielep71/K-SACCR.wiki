@@ -71,6 +71,15 @@ operation runs, error handling and every gate of a staging validation, a
 commit or an export. The contract, control by control, is
 [RIBBON.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/RIBBON.md).
 
+<details>
+<summary>Screenshot: the K-SACCR tab</summary>
+
+<br>
+
+![The K-SACCR Ribbon tab, selected among Excel's tabs: the Calculation, CSV import, Evidence, Parameters, Status and Navigate groups; the status reads no results and both staging sheets empty](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Ribbon.png)
+
+</details>
+
 | Group | Controls |
 | --- | --- |
 | Calculation | Split button **Run**: the button runs **Run SA-CCR**; its menu holds **Run SA-CCR**, **Validate inputs** and **Clear outputs** |
@@ -395,6 +404,15 @@ macros enabled, and links to every other sheet, grouped as on the Go to
 menu. The links are worksheet hyperlinks, so they work with macros disabled.
 Home holds no input and is protected like README.
 
+<details>
+<summary>Screenshot: Home</summary>
+
+<br>
+
+![Home sheet: what the workbook does, the steps of a run, and a link to every sheet grouped as inputs, staging, outputs, reconciliation, reference and tests](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Home.png)
+
+</details>
+
 ### README
 
 The in-workbook guide, the last tab from 1.2.0: seven "How to use" steps
@@ -416,7 +434,7 @@ specifications**.
 
 <br>
 
-![README sheet in the workbook: the seven How to use steps and the sign and input conventions for direction, sub-class, risk factor, notional, dates, nature and options](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_README_sheet.png)
+![README sheet in the workbook: the seven How to use steps (enable macros, parameters, netting sets, trades, run, review, regime) and the sign and input conventions for direction, sub-class, risk factor, notional, dates, nature and options](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_README_sheet.png)
 
 </details>
 
@@ -452,6 +470,32 @@ staged rows start at row 10, each with its `CSV line` in column C.
 ships them `EMPTY`. From 1.2.0 the clearing-role header of Import_NettingSets
 (G9) reads as on NettingSets (#560). See [Inputs › Ways to fill the inputs](Inputs#-ways-to-fill-the-inputs).
 
+<details>
+<summary>Screenshots: Import_NettingSets and Import_Trades after Import CSV of the example files</summary>
+
+<br>
+
+![Import_NettingSets sheet after Import CSV of the example file: the buttons, the source file, the time it was loaded, three records, the status LOADED, the CSV field-name row and the three staged netting sets as text, each with its CSV line](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Import_NettingSets.png)
+
+![Import_Trades sheet after Import CSV of the example file: the buttons, the source file, the status LOADED, the CSV field-name row and the staged trade legs as text, each with its CSV line](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Import_Trades.png)
+
+</details>
+
+### Dashboard
+
+The first output tab from 1.3.0 (#675): the last run on one page. Cards give EAD, RC and PFE per regime and the share of the ten largest netting sets; tables and bar charts follow, by counterparty sector, clearing role and asset class, with the largest netting sets, the maturity profile, data quality and the reconciliation. Amounts are in units of the reporting currency (#810). **Run SA-CCR** writes it and **Clear outputs** empties it; nothing on it can be typed into. **Export report** opens the formatted run report with it (#259).
+
+<details>
+<summary>Screenshots: Dashboard after the demonstration run</summary>
+
+<br>
+
+![Dashboard after a run of the demonstration portfolio: cards for EAD, RC and PFE per regime and the share of the ten largest netting sets, the run and its fingerprint, the key figures per regime, the counts, the units, and EAD by counterparty sector with its chart](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Dashboard.png)
+
+![Dashboard after the same run, lower part: the further tables per regime with their bar charts](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Dashboard_Charts.png)
+
+</details>
+
 ### Results, HedgingSets, Buckets, TradeCalc, Checks
 
 The five output tables, cleared at the start of every operation and rewritten
@@ -466,9 +510,9 @@ See [Outputs and Statuses](Outputs-and-Statuses).
 
 <br>
 
-![Results sheet, right part: aggregate add-on, multiplier, PFE, alpha, margined EAD, unmargined cap, EAD, cap applied and status per netting set; two netting sets are INCOMPLETE because trades were rejected](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_EAD.png)
+![Results sheet after a run, right part: aggregate add-on, multiplier, PFE, alpha, margined EAD, unmargined cap, EAD, cap applied and status per netting set; two netting sets are INCOMPLETE because trades were rejected](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_EAD.png)
 
-![Checks sheet after the demonstration run: five ERROR lines, three trades excluded with their Trades row and reason, and two netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png)
+![Checks sheet after the demonstration run: six ERROR lines, four for the three trades excluded, with their Trades row and reason, and two for the netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png)
 
 </details>
 
@@ -479,6 +523,20 @@ Results and TradeCalc. The bank figures, the amount scale and the tolerances
 are editable; the two reconciliation sheets are locked outputs. The template
 ships both bank sheets **empty**. See
 [Reconciliation and Evidence](Reconciliation-and-Evidence).
+**ReconSummary**, after TradeReconciliation, sums both reconciliations per measure over the rows compared.
+
+<details>
+<summary>Screenshots: BankNettingSets, Reconciliation and ReconSummary</summary>
+
+<br>
+
+![BankNettingSets sheet: the buttons Import CSV, Export CSV template and Clear bank figures, the amount scale, absolute and relative tolerance, and the bank's EAD for BCBS-EX1 and BCBS-EX3 and a row for an unknown netting set, each with its comment](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_BankNettingSets.png)
+
+![Reconciliation sheet: tiles with the counts of each result, the measure shown (EAD) and the sums of the two rows compared, 5,869.47 for the bank and 5,974.09 for the calculator; the bank's EAD for BCBS-EX1 is a MATCH, for BCBS-EX3 a DIFFERENCE of 104.62 (1.9740%, beyond the relative tolerance of 1%), an unknown bank netting set is MISSING IN CALCULATOR, and every other netting set is NOT IN BANK FILE, each with its note](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Reconciliation.png)
+
+![ReconSummary sheet: one row per measure of the two reconciliations, with the rows shown, the count of each result and, over the rows compared, the sums of the bank's and the calculator's amounts and the sum and the largest of the absolute differences](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_ReconSummary.png)
+
+</details>
 
 ### TestCatalogue
 
@@ -545,16 +603,15 @@ wiki explains the differences: [Basel vs CRR](Basel-vs-CRR).
 
 ## 📸 Screenshots
 
-Four sheets as the sheet review of the owner's quick Excel run of
-2026-11-15 pictured them, after the run of the demonstration portfolio, in the
-sheet style of 1.3.0. The pictures are kept in the repository at the merge
-commit of #707, unedited; the
-[record of that run](https://github.com/danielep71/K-SACCR/blob/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/excel-runs/2026-11-15-quick-369abf4.md)
-says what was checked. Click a picture for full size. Numbers follow the
-regional settings of that machine (decimal comma).
+Four sheets as the documentation screenshots of release 1.3.0 picture them: taken in Excel for Windows on 2026-11-27 by `tools/Take-SACCR-Screenshots.ps1` (#616), after the run of the demonstration portfolio, the Reconciliation with sample bank figures. [docs/assets/README.md](https://github.com/danielep71/K-SACCR/blob/main/docs/assets/README.md#-screenshots) lists every image with its commit and content. Click a picture for full size.
 
-| Results | Checks |
+| Dashboard | Results |
 | --- | --- |
+| [<img width="420" alt="Dashboard after a run of the demonstration portfolio: cards for EAD, RC and PFE per regime and the share of the ten largest netting sets, the run and its fingerprint, the key figures per regime, the counts, the units, and EAD by counterparty sector with its chart" src="https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Dashboard.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Dashboard.png) | [<img width="420" alt="Results sheet after a run, right part: aggregate add-on, multiplier, PFE, alpha, margined EAD, unmargined cap, EAD, cap applied and status per netting set; two netting sets are INCOMPLETE because trades were rejected" src="https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_EAD.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Results_EAD.png) |
+| **Checks** | **Reconciliation** |
+| [<img width="420" alt="Checks sheet after the demonstration run: six ERROR lines, four for the three trades excluded, with their Trades row and reason, and two for the netting sets whose EAD is withheld" src="https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png) | [<img width="420" alt="Reconciliation sheet: tiles with the counts of each result, the measure shown (EAD) and the sums of the two rows compared, 5,869.47 for the bank and 5,974.09 for the calculator; the bank's EAD for BCBS-EX1 is a MATCH, for BCBS-EX3 a DIFFERENCE of 104.62 (1.9740%, beyond the relative tolerance of 1%), an unknown bank netting set is MISSING IN CALCULATOR, and every other netting set is NOT IN BANK FILE, each with its note" src="https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Reconciliation.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Reconciliation.png) |
+
+--- | --- |
 | [<img width="420" alt="Results after the demonstration run: one row per netting set from regime and margining to EAD and status, two INCOMPLETE rows in light red, and the TOTAL CRR and TOTAL BCBS rows" src="https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Results.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Results.png) | [<img width="420" alt="Checks after the demonstration run: six ERROR lines with sheet, row, reference, message, origin, code and field" src="https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Checks.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Checks.png) |
 | **NettingSets** (input) | **Params** (parameters) |
 | [<img width="420" alt="NettingSets input sheet: one row per demonstration netting set with margining, clearing role, collateral, threshold, MTA and regime override, under navy headers" src="https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-NettingSets.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-NettingSets.png) | [<img width="420" alt="Params sheet: reporting date, currency and regime in yellow, the grey regulatory parameters, and the supervisory-factor table" src="https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Params.png">](https://raw.githubusercontent.com/danielep71/K-SACCR/2f0c6852b0a2efe4585021ca8fe0a1b2d134ae26/docs/assets/screenshots/check-369abf4-Params.png) |

@@ -117,17 +117,19 @@ only row for it.
 The TOTAL rows of Results are never compared.
 
 <details>
-<summary>Screenshots: BankNettingSets and Reconciliation</summary>
+<summary>Screenshots: BankNettingSets, Reconciliation and ReconSummary</summary>
 
 <br>
 
 The bank figures below were entered for the screenshot: the bank's EAD for
-`BCBS-EX1` copied from Results, 5,400 for `BCBS-EX3`, and an ID the
-calculator does not have.
+`BCBS-EX1` copied from Results, 5,300 for `BCBS-EX3`, and an ID the
+calculator does not have. The tiles count each result and sum the two rows compared (#819, #821).
 
-![BankNettingSets sheet: amount scale, absolute and relative tolerance, and the bank's EAD for BCBS-EX1 and BCBS-EX3 and a row for an unknown netting set](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_BankNettingSets.png)
+![BankNettingSets sheet: the buttons Import CSV, Export CSV template and Clear bank figures, the amount scale, absolute and relative tolerance, and the bank's EAD for BCBS-EX1 and BCBS-EX3 and a row for an unknown netting set, each with its comment](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_BankNettingSets.png)
 
-![Reconciliation sheet: the bank's EAD for BCBS-EX1 is a MATCH, for BCBS-EX3 a DIFFERENCE of 4.62 (0.0855%), an unknown bank netting set is MISSING IN CALCULATOR, and every other netting set is NOT IN BANK FILE, each with its note](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Reconciliation.png)
+![Reconciliation sheet: tiles with the counts of each result, the measure shown (EAD) and the sums of the two rows compared, 5,869.47 for the bank and 5,974.09 for the calculator; the bank's EAD for BCBS-EX1 is a MATCH, for BCBS-EX3 a DIFFERENCE of 104.62 (1.9740%, beyond the relative tolerance of 1%), an unknown bank netting set is MISSING IN CALCULATOR, and every other netting set is NOT IN BANK FILE, each with its note](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Reconciliation.png)
+
+![ReconSummary sheet: one row per measure of the two reconciliations, with the rows shown, the count of each result and, over the rows compared, the sums of the bank's and the calculator's amounts and the sum and the largest of the absolute differences](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_ReconSummary.png)
 
 </details>
 

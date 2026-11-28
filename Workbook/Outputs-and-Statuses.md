@@ -259,11 +259,11 @@ no longer shows the checks of the last run: until the next **Run SA-CCR**,
 `ResultsStatus()` reads `EDITED` and **Export evidence** refuses.
 
 <details>
-<summary>Screenshot: Checks after the demonstration run (taken before 1.1.0, without the Origin column)</summary>
+<summary>Screenshot: Checks after the demonstration run</summary>
 
 <br>
 
-![Checks sheet after the demonstration run: five ERROR lines, three trades excluded with their Trades row and reason, and two netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png)
+![Checks sheet after the demonstration run: six ERROR lines, four for the three trades excluded, with their Trades row and reason, and two for the netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png)
 
 </details>
 

@@ -238,7 +238,7 @@ commodity trade selects its row by asset class and sub-class (for example
 - **Basis and volatility** multiply the factor by `BasisFactor` 0.5 and
   `VolatilityFactor` 5 (CRE52.46–.47; CRR Art. 280).
 
-![Supervisory-factor table on the Params sheet](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Params_Supervisory.png)
+![Params sheet, supervisory-factor table: per SF_Key the asset class, category, supervisory factor, correlation, supervisory option volatility, commodity hedging set, the regimes it applies to and its CRE52 or CRR reference; the climatic commodity and other-risk rows apply under CRR only](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Params_Supervisory.png)
 
 ---
 
