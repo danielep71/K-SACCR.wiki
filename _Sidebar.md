@@ -25,6 +25,14 @@
 - 🛠️ [Troubleshooting](Troubleshooting)
 - 🚧 [Open Items and Limitations](Open-Items-and-Limitations)
 
+**🐍 Python Interface**
+
+- 🐍 [Python Interface](Python-Interface)
+- 🖥️ [Desktop Preview](Desktop-Preview)
+- ⚙️ [Desktop Settings](Desktop-Settings)
+- 🧰 [Python Tools](Python-Tools)
+- 🗺️ [Python Engine Roadmap](Python-Engine-Roadmap)
+
 ---
 
 📌 *Guide, not policy: the repository documents govern.*

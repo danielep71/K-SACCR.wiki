@@ -94,6 +94,21 @@ How to build, run and check the workbook.
 | 🛠️ [Troubleshooting](Troubleshooting) | Checks messages, runs that stop, the K-SACCR tab, Restore parameters, CSV import and commit messages, protected cells, out-of-date results |
 | 🚧 [Open Items and Limitations](Open-Items-and-Limitations) | Release 1.2.0, product limits and later milestones |
 
+
+## 🐍 Python Interface
+
+The Python side of K-SACCR: a desktop preview of the application planned for
+v2.0.0, its settings, the Python tools of the repository and the roadmap of
+the standalone Python engine. Nothing here calculates SA-CCR yet.
+
+| Page | What it covers |
+| --- | --- |
+| 🐍 [Python Interface](Python-Interface) | What exists today, what is planned, and what stays the same |
+| 🖥️ [Desktop Preview](Desktop-Preview) | The PySide6 mock-up: pages, demo data, setup, launcher, opening it from the Ribbon, troubleshooting |
+| ⚙️ [Desktop Settings](Desktop-Settings) | Run Settings, Supervisory Parameters, FX Rates and Application; where the values come from and how they are saved |
+| 🧰 [Python Tools](Python-Tools) | The portable checks, the offline CSV validator, the example portfolio and the generators |
+| 🗺️ [Python Engine Roadmap](Python-Engine-Roadmap) | Milestone v2.0.0: the engine (#450–#459) and the desktop application (#694–#700) |
+
 ---
 
 ## 🔗 Repository
