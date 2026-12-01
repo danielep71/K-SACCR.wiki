@@ -61,6 +61,24 @@ and keeps the application's own settings on a fourth page.
 
   The names are on the page only: the workbook, the VBA and the run evidence
   keep the codes, so saved settings stay valid.
+- **Weekend** (#892). Seven checkboxes, Monday to Sunday, for the days the
+  business-day calendars close every week. Saturday and Sunday are checked by
+  default; a country with a Friday and Saturday weekend checks those two.
+
+  - **What is saved.** The workbook's number of Params `WeekendMask`, with the
+    convention of K-PRICING: Monday 1, Tuesday 2, Wednesday 4, Thursday 8,
+    Friday 16, Saturday 32, Sunday 64, added up. Saturday and Sunday are 96,
+    the default; Friday and Saturday are 48.
+  - **At least one day of each kind.** The last open day cannot be checked,
+    since a weekend of every day would leave no business day, and the last day
+    of the weekend cannot be unchecked, since 0 means the default, 96.
+  - **When it counts.** Only with Bank holidays `CALENDAR` or `CALENDAR+TABLE`,
+    on TARGET and WEEKENDS. With `NO HOLIDAYS` or `TABLE` every weekday counts
+    by definition, so the boxes are grey.
+  - **In the workbook.** The cell `WeekendMask` on Params takes the same
+    number, and the note beside it names the closed days. A run records it as
+    `weekend_mask`, and a mask the workbook cannot read stops the run with
+    `PRM-WEEKEND`.
 - **Two panels.** The **Table of closing days** (left) and the **Calendar**
   (right) sit side by side. They stack when the window is narrow.
 - **Table of closing days.**
@@ -68,15 +86,15 @@ and keeps the application's own settings on a fourth page.
   - **Order and duplicates.** The days stay sorted. A date already in the table is refused with a message.
   - **New day.** It takes the first free weekday after the last one, or after the reporting date when the table is empty.
   - **Buttons.** **Remove all** and **Reset to template** ask first. Reset restores the template's days, not the saved ones.
-  - **Marked days.** With `CALENDAR+TABLE`, a day of the table that the calendar also closes is marked, not refused: it counts once. With WEEKENDS, that is a day on a Saturday or Sunday.
+  - **Marked days.** With `CALENDAR+TABLE`, a day of the table that the calendar also closes is marked, not refused: it counts once. With WEEKENDS, that is a day of the weekend.
   - **When it is not used.** With `NO HOLIDAYS` or `CALENDAR` the table says it is ignored. It is kept, and counts again with `TABLE` or `CALENDAR+TABLE`.
 - **Calendar** (read-only).
   - **Choice.** A named calendar (#884):
-    - **TARGET**, the calendar of the EUR payment system: the weekends and its holidays;
-    - **WEEKENDS**: Saturday and Sunday only, with no first year.
-  - **Closing days.** For TARGET, those from the reporting date for 50 years, with date, description and weekday. They follow a change of the reporting date. WEEKENDS lists no rows: a note gives the number of weekend days in the 50 years.
+    - **TARGET**, the calendar of the EUR payment system: the days of the Weekend and its holidays;
+    - **WEEKENDS**: the days of the Weekend only, with no holiday and no first year.
+  - **Closing days.** Those from the reporting date for 50 years, with date, description and weekday. They follow a change of the reporting date and of the Weekend. TARGET lists its holidays; WEEKENDS lists every day of the weekend, as TARGET lists its holidays, and the note under the list names the days.
   - **Source.** They come from the Python reference [`tools/business_calendar.py`](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/tools/business_calendar.py), the same rule as the workbook (#721). The preview does not repeat the rule.
-  - **Rule and weekends.** The TARGET rule holds from 1999, and later years assume it does not change. A holiday on a Saturday or Sunday is grey, because weekends never count.
+  - **Rule and weekends.** The TARGET rule holds from 1999, and later years assume it does not change. A holiday on a day of the weekend is grey, because weekends never count.
   - **When it is not used.** With Bank holidays `NO HOLIDAYS` or `TABLE`, the panel is grey and says so.
   - **Copy to table.** It adds the calendar's days to the table, after asking. Each date appears once, and a day already in the table keeps its own description. The table shows the copied days at once (#882). It is off for WEEKENDS, which has no holiday to copy.
 - **CSV files of the table** (#882).
