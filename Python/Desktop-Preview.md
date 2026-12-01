@@ -82,7 +82,7 @@ cd C:\Dev\RISK\COUNTERPARTY\SACCR\K-SACCR
 | Option | What it does |
 | --- | --- |
 | `--check` | Imports PySide6 and looks for the demo data and the parameters, then exits: **0** ready, **2** PySide6 missing, **3** demo data missing |
-| `--screenshots FOLDER` | Saves one PNG per page, plus WHAT-IF, the folded Settings group, the date picker and the closing days, then exits. Its settings go to a fresh file in FOLDER, never yours. |
+| `--screenshots FOLDER` | Saves one PNG per page, plus WHAT-IF, the folded Settings group, the date picker, the closing days and the calendar beside them, then exits. Its settings go to a fresh file in FOLDER, never yours. |
 | `--size WxH` | The window size for `--screenshots` |
 | `--settings FILE` | Another settings file instead of the user's |
 
