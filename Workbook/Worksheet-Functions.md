@@ -3,7 +3,7 @@
 <p align="center">
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
-![API](https://img.shields.io/badge/Public_API-10_SACCR__*_functions-217346?style=flat-square)
+![API](https://img.shields.io/badge/Public_API-12_SACCR__*_functions-217346?style=flat-square)
 ![Errors](https://img.shields.io/badge/Errors-%23NUM!_%C2%B7_%23VALUE!_%C2%B7_%23REF!-d73a49?style=flat-square)
 ![FormulaTest](https://img.shields.io/badge/FormulaTest-22_rows-0969da?style=flat-square)
 
@@ -11,14 +11,16 @@
 
 > 📌 **Guide, not policy.** [docs/PUBLIC_API.txt](https://github.com/danielep71/K-SACCR/blob/main/docs/PUBLIC_API.txt) and the headers of [`SACCR_Formulas.bas`](https://github.com/danielep71/K-SACCR/blob/main/src/modules/SACCR_Formulas.bas) govern; where this page differs, the repository wins.
 
-The module `SACCR_Formulas` is the **only supported API** of K-SACCR: ten
+The module `SACCR_Formulas` is the **only supported API** of K-SACCR: twelve
 `SACCR_*` functions that compute the SA-CCR building blocks. The engine calls
 them for every regulatory formula, and you can type them in any cell to check
 an intermediate figure on your own inputs. They depend on the VBA runtime
 only (no `WorksheetFunction`), so results do not depend on the Excel version
 or locale. Their names, arguments, defaults and results are a contract:
-changing one is a public API change. Releases 1.1.0 and 1.2.0 leave the
-module and `docs/PUBLIC_API.txt` unchanged.
+changing one is a public API change. Releases 1.1.0 and 1.2.0 left the
+module and `docs/PUBLIC_API.txt` unchanged; 1.3.0 added
+`SACCR_BusinessDays` and 1.3.5 its weekend mask and `SACCR_WeekendMask`
+(#892), both listed in `docs/PUBLIC_API.txt` at `v1.3.5`.
 
 ---
 
@@ -34,7 +36,7 @@ value** instead of raising a VBA error or returning a misleading number:
 | `#REF!` | `SACCR_FactorAggregation` gets ranges or arrays of different sizes or shapes |
 | The error itself | An error value inside an input range (`SACCR_FactorAggregation`) or as `Threshold` (`SACCR_LambdaCRR`) is passed on |
 
-Nine functions return a **`Variant`**, so they can carry the error value; a
+Eleven functions return a **`Variant`**, so they can carry the error value; a
 VBA caller tests it with `IsError`. **`SACCR_NormCDF` returns a `Double`**: it
 accepts any real number and has no error result. The documented floors (S
 below 0, M below the minimum, SD below its floor) are **applied, not
@@ -42,7 +44,7 @@ rejected**.
 
 ---
 
-## 📚 The ten functions
+## 📚 The twelve functions
 
 | Function | Returns | Reference |
 | --- | --- | --- |
@@ -55,7 +57,31 @@ rejected**.
 | `SACCR_FactorAggregation(AddOns, Rhos)` | Single-factor aggregation | CRE52.61, .66, .70 |
 | `SACCR_Multiplier(VminusC, AddOn, [FloorPct])` | PFE multiplier | CRE52.23; CRR Art. 278(3) |
 | `SACCR_ReplacementCost(V, C, [Margined], [TH], [MTA], [NICA])` | Replacement cost | CRE52.10, .18; CRR Art. 275 |
+| `SACCR_BusinessDays(StartDate, EndDate, [Holidays], [UseTarget], [WeekendMask])` (from 1.3.0; `WeekendMask` from 1.3.5) | Business days after `StartDate` up to and including `EndDate` | ECB TARGET closing days |
+| `SACCR_WeekendMask([Mask])` (from 1.3.5) | The days of the weekend as a number, Monday 1 to Sunday 64 (96 = Saturday and Sunday) | — |
 | `SACCR_NormCDF(x)` | Standard normal distribution N(x) | — |
+
+### `SACCR_BusinessDays` and `SACCR_WeekendMask` (from 1.3.0 and 1.3.5)
+
+```vb
+Public Function SACCR_BusinessDays(ByVal StartDate As Double, ByVal EndDate As Double, Optional ByVal Holidays As Variant, Optional ByVal UseTarget As Boolean = True, Optional ByVal WeekendMask As Variant) As Variant
+Public Function SACCR_WeekendMask(Optional ByVal Mask As Variant) As Variant
+```
+
+`SACCR_BusinessDays` counts the business days after `StartDate` up to and
+including `EndDate`, negative for a reversed interval. The days of the
+weekend mask, Saturday and Sunday by default, are never counted; the TARGET
+closing days are counted out unless `UseTarget` is `FALSE`, and `Holidays` is
+a date, a range or an array of further closing days. A date before 1 March
+1900, or, under the TARGET rule, an interval that touches a year before 1999,
+gives `#NUM!`; a weekend mask that `SACCR_WeekendMask` refuses gives
+`#VALUE!`. The engine counts business days the same way.
+
+`SACCR_WeekendMask` returns the days of the weekend as a number from 1 to
+126 (Monday 1, Tuesday 2, Wednesday 4, Thursday 8, Friday 16, Saturday 32,
+Sunday 64, added up). A blank or 0 gives 96; day names such as `"FRI,SAT"`
+are accepted; 127, a text of seven 0s and 1s, a fraction or an unknown name
+give `#VALUE!`.
 
 ### `SACCR_SupervisoryDuration`
 
@@ -209,12 +235,15 @@ Any real number; no error result.
 
 ## 🧪 The FormulaTest sheet
 
-FormulaTest unit-tests the ten functions on the workbook's yellow inputs.
+FormulaTest unit-tests ten of the functions (not `SACCR_BusinessDays` and
+`SACCR_WeekendMask`, which `TEST_Formulas` checks) on the workbook's yellow
+inputs.
 Each row computes the **same rule with Excel's own functions** (column L) and
 with the VBA function (column M), so changing an input tests the function on
 new values. Portfolio-level tests are on TestCatalogue (see
 [Test Catalogue](Test-Catalogue)). From 1.1.0 the sheet is protected: only E4
-and the yellow inputs can be changed (see
+and the yellow inputs can be changed, and from 1.3.0 also the seed in H4 and
+the editable columns of the range table (see
 [WORKBOOK_PROTECTION.md](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md)).
 
 | Position | Content |
@@ -262,9 +291,18 @@ passes.
 The Expected formulas apply the same boundaries as the functions: a negative
 duration start is floored at zero, a non-positive add-on or a positive V − C
 gives a multiplier of 1. Agreement between Excel and VBA is a regression
-check of the implementation, **not** an independent regulatory validation.
-Randomised inputs are planned in
-[#165](https://github.com/danielep71/K-SACCR/issues/165) (v1.3.0).
+check of the implementation, **not** an independent regulatory validation;
+from 1.3.0, 14 of the 22 rows are also checked by `TEST_Formulas` against the
+R package `SACCR`, an independent implementation (#100).
+
+**Randomize inputs** (from 1.3.0,
+[#165](https://github.com/danielep71/K-SACCR/issues/165)) draws every input
+of every test within its range, as values, from a seed written beside the
+tolerance (`H4`): type a seed and press the button to replay a draw. The
+ranges are in an editable table on the sheet, from row 30; a range that leaves
+a function's domain is refused with a message. **Restore defaults** writes the
+delivered inputs back. `TEST_FormulaRandom` runs 1,000 reproducible draws of
+each range set.
 
 <details>
 <summary>Screenshot: FormulaTest</summary>
@@ -276,8 +314,9 @@ Randomised inputs are planned in
 </details>
 
 The domain and error contract itself is tested by the `TEST_Formulas` suite
-(9 cases, 82 checks on 64-bit; 80 on 32-bit, which skips two `LongLong`
-checks), which also writes the formulas on a temporary sheet to check that the
+(at `v1.3.5` 12 cases, 149 checks on 64-bit; 147 on 32-bit, which skips two
+`LongLong` checks; it also checks the engine's calendar against
+`SACCR_BusinessDays`), which also writes the formulas on a temporary sheet to check that the
 same results reach worksheet cells. From 1.1.0 that case unprotects the
 workbook structure for the temporary sheet and protects it again.
 

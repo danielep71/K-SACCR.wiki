@@ -17,10 +17,10 @@ has one implementation; where they differ, the difference is recorded with
 locators in both texts before any code depends on it, and a test case shows it.
 This page distinguishes recorded implementation differences, regulatory input requirements, adopted interpretations and unsupported treatments. A shared VBA formula does not establish that the two regimes prescribe identical inputs or eligibility conditions.
 
-**Version scope:** the eight numbered rows and their test catalogue describe `v1.2.0`; the badge counts that recorded inventory, not every possible legal difference. Release 1.0.2 added no recorded difference: its trade exposures to a CCP and settled-to-market trades follow the same rules in both regimes, and only the QCCP definition follows each regime's text (below). Releases 1.1.0 and 1.2.0 change no calculation and add no difference. Additional input requirements and limitations are discussed below. Version 1.2.0 was
-released on 2026-11-07 ([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)). The CRR
-side of each row is implemented but, like every CRR rule in v1.2.0, not
-validated against published or independent numerical expected values under the project evidence policy (see [Regulatory Basis](Regulatory-Basis)). This does not mean there are no CRR tests or source checks. The [clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md) records every clearing arrangement and its treatment in both regimes.
+**Version scope:** the eight numbered rows and their test catalogue describe `v1.3.5`; the badge counts that recorded inventory, not every possible legal difference. Release 1.0.2 added no recorded difference: its trade exposures to a CCP and settled-to-market trades follow the same rules in both regimes, and only the QCCP definition follows each regime's text (below). Releases 1.1.0 and 1.2.0 change no calculation and add no difference. Release 1.3.0 adds no row but sharpens row 4: each regime takes only its own credit scale (#659). Release 1.3.5 changes no SA-CCR rule. Additional input requirements and limitations are discussed below. Version 1.3.5 was
+released on 2026-12-08 ([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.3.5)). The CRR
+side of each row is implemented. Like every CRR rule in v1.2.0 it was not
+validated against published or independent numerical expected values under the project evidence policy; from 1.3.0 T24, T25 (row 2), T28 (row 4) and T21 (row 5) are `independent` values of the R package SACCR, and the CRR rules the production reconciliation and the independent implementation cover are validated (see [Regulatory Basis](Regulatory-Basis)). This does not mean there are no CRR tests or source checks. The [clearing coverage](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md) records every clearing arrangement and its treatment in both regimes.
 
 ---
 
@@ -46,7 +46,7 @@ Results under `BCBS` are not CRR figures, nor any jurisdiction's regulatory figu
 | 1 | Interest-rate aggregation across maturity buckets | Only the formula with offsets (Art. 280a(3)) | The formula with offsets, or the sum of absolute bucket values at the bank's choice (CRE52.57(5)) | `IRBucketOffset` = FALSE is valid only under Basel |
 | 2 | Asset classes | Six, with other risks (Art. 277(1)(f), 280f: factor 8%) | Five (CRE52.72) | Other-risk trades are rejected under Basel |
 | 3 | Commodity hedging sets | Energy, metals, agricultural goods, other commodities and climatic conditions (Art. 277a(1)(e)); climatic conditions take 18% (Art. 280e(5)) | Energy, metals, agricultural and other commodities (CRE52.45, CRE52.70 step 2); CRE52.72 sets factors by commodity type, not by hedging set | Climatic trades form their own hedging set under CRR only |
-| 4 | Single-name credit factor | By credit quality step 1–6 (Art. 280c(5), Table 3) | By rating AAA to CCC (CRE52.72) | Same factors on a different scale |
+| 4 | Single-name credit factor | By credit quality step 1–6 (Art. 280c(5), Table 3) | By rating AAA to CCC (CRE52.72) | Same factors on a different scale; from 1.3.0 each regime takes only its own scale (#659) |
 | 5 | Supervisory delta of interest-rate and commodity options | Shifted by the regulatory lambda (`CRR-RTS` Art. 5) | CRE52.40 FAQ2: an IR shift with currency-wide consistency and supervisory guidance; see the qualification below for commodity options | Delta differs when a price or strike is near or below zero |
 | 6 | Interest-rate maturity bucket 1 | End date > 0 and ≤ 1 year (Art. 280a(3), Table 2) | Less than one year (CRE52.57(3)) | An end date of exactly 1 year is in bucket 1 under CRR, bucket 2 under Basel |
 | 7 | MPOR floor of a client facing its clearing member | 5 business days: the client, like the clearing member, replaces the 10-day minimum of Art. 285(2)(b) (Art. 279c(1)(b)) | **Engine: 10 business days, an adopted conservative interpretation.** CRE54.2 footnote 2 also refers to CRE54.12 for the exchange-traded member–client leg under a bilateral agreement. Under CRE54.14–.17, if the conditions of CRE54.15 are met, the client takes the clearing member's treatment towards a CCP (CRE54.14), minimum MPOR 10 days for OTC derivatives (CRE54.8(2)); CRE54.16 changes only the risk weight, to 4%; if CRE54.14–.16 are not met, a bilateral trade (CRE54.17; CRE52.50). CRE54.12 expressly grants the 5-day floor to the clearing member; the CRE54.2 footnote prevents presenting this as an unqualified prohibition for every client arrangement | With daily remargining and no higher floor or override, the engine gives a CRR `CLIENT` a lower MF; `CM` has a base floor of 5 in both. Final EAD also depends on RC, multiplier and the cap |
@@ -57,18 +57,18 @@ Results under `BCBS` are not CRR figures, nor any jurisdiction's regulatory figu
 | # | Workbook treatment | Covered by |
 | --- | --- | --- |
 | 1 | Params `IRBucketOffset`: TRUE (default) is the formula with offsets; FALSE is the sum of absolutes for Basel netting sets, and makes a CRR netting set with interest-rate trades `INVALID` with its EAD withheld | `illustrative-ir-sum-of-absolutes` (Basel); `TEST_InputValidation` `params-ir-sum-of-absolutes-crr`, `-bcbs`; relation in `TEST_Invariants` |
-| 2 | Asset class `OT`, allowed only in CRR netting sets; one hedging set per identical risk factor; rejected under Basel, which makes the netting set `INCOMPLETE` | T24, T25 (CRR), T26 (Basel), fixture `illustrative-other-risks` |
+| 2 | Asset class `OT`, allowed only in CRR netting sets; one hedging set per identical risk factor; rejected under Basel, which makes the netting set `INCOMPLETE` | T24, T25 (CRR, `independent` from 1.3.0, fixture `other-risks`), T26 (Basel, fixture `illustrative-other-risks`) |
 | 3 | Commodity sub-class `CLIMATIC`: a CRR-only factor-table row with its own hedging set `CLIMATIC`, 18% | T27 (CRR only), fixture `illustrative-climatic-commodity` |
-| 4 | Sub-classes `AAA`–`CCC` and `CQS1`–`CQS6` side by side in the factor table; unrated names entered as `CQS3`, `CQS5` or the mapped step | T28 (CRR only), fixture `illustrative-credit-quality-step` |
-| 5 | CRR: λ computed per option, an entered λ ignored with a warning. Basel: λ from the Lambda shift column, with compliance and currency consistency checked by the user; acceptance of a commodity shift is not proof of regulatory permission. A trade with P + λ or K + λ ≤ 0 is rejected | T20, T21 (CRR), T22 (Basel), fixture `illustrative-negative-ir-forward`; T23 (CRR only), `illustrative-negative-commodity-price` |
+| 4 | Sub-classes `AAA`–`CCC` and `CQS1`–`CQS6` side by side in the factor table; unrated names entered as `CQS3`, `CQS5` or the mapped step. From 1.3.0 the rating rows apply under Basel only and the step rows under CRR only: a rating in a CRR netting set or a step in a Basel one is rejected (`TR-FACTOR-REGIME`, #659) | T28 (CRR only, `independent` from 1.3.0), fixture `credit-quality-step`; `TEST_InputValidation` `credit-rating-under-crr`, `credit-step-under-bcbs` |
+| 5 | CRR: λ computed per option, an entered λ ignored with a warning. Basel: λ from the Lambda shift column, with compliance and currency consistency checked by the user; acceptance of a commodity shift is not proof of regulatory permission. A trade with P + λ or K + λ ≤ 0 is rejected | T20, T21 (CRR, fixture `negative-ir-forward`; T21 `independent` from 1.3.0), T22 (Basel, fixture `illustrative-negative-ir-forward`); T23 (CRR only), `illustrative-negative-commodity-price` |
 | 6 | The bucket follows the netting set's regime; its key stays `<1Y` in both | `TEST_InputValidation` `ir-bucket-boundaries-crr`, `-bcbs`; the add-on effect in `ir-bucket-offset-crr`, `-bcbs` |
 | 7 | Client clearing role on NettingSets: `CM` takes `MPORFloorCleared` (5) in both regimes, `CLIENT` under CRR only; a Basel client keeps `MPORFloorBilateral` (10). From 1.0.2 every `CM` and `CLIENT` set gets an `INFO` line naming its role, floor and rule, the Basel client's marked as a conservative interpretation | `TEST_InputValidation` `netting-set-clearing-client-crr`, `-bcbs`, `netting-set-clearing-client-disputes-crr`, `-bcbs`; for `CM`, `netting-set-clearing-member-crr`, `-bcbs`; `illustrative-clearing-client-listed` (weekly remargining: MPOR 9 under CRR, 14 under Basel) |
 | 8 | Basel: `Margined = N` with negative VM is accepted, with an `INFO` line. CRR: rejected. Classification follows the actual agreement, not the current sign of VM; a one-way agreement must be represented with its real terms, not an invented receive-side threshold | `TEST_InputValidation` `netting-set-unmargined-vm-posted-crr`, `-bcbs` (Basel RC 1,030) |
 
 Every regime difference has a case that shows it, as the
 [completeness policy](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md#completeness-policy)
-requires; for rows 3 and 4 only the CRR side has a catalogue case. A rejection test confirms an input guard, not a fully supported calculation for the rejected product. All these cases are
-illustrative.
+requires; for rows 3 and 4 only the CRR side has a catalogue case. A rejection test confirms an input guard, not a fully supported calculation for the rejected product. These cases are
+illustrative, apart from T21, T24, T25 and T28, `independent` from 1.3.0.
 
 ---
 
@@ -77,10 +77,10 @@ illustrative.
 | # | Example | `CRR` | `BCBS` |
 | --- | --- | --- | --- |
 | 1 | CRE99 Example 1 inputs with `IRBucketOffset` = FALSE | `INVALID`, EAD withheld | IR add-on 625,153.16, EAD 959,214.42 USD (illustrative), against 346,764.39 with offsets |
-| 2 | Three other-risks swaps (`illustrative-other-risks`) | Other-risks add-on 880, EAD 1,232 (T24, T25) | Every trade `EXCLUDED`, netting set `INCOMPLETE: 3 of 3 trade(s) rejected` (T26) |
+| 2 | Three other-risks swaps (`other-risks`, CRR; `illustrative-other-risks`, Basel) | Other-risks add-on 880, EAD 1,232 (T24, T25) | Every trade `EXCLUDED`, netting set `INCOMPLETE: 3 of 3 trade(s) rejected` (T26) |
 | 3 | Heating-degree-day swap (`illustrative-climatic-commodity`) | Hedging set `CO\|CLIMATIC\|STD`, factor 18% (T27) | Row `CO_CLIMATIC` is CRR-only: the trade is rejected |
 | 4 | Single-name CDS on a name of credit quality step 2 | Factor 0.42% (T28) | The same factor for rating `A` |
-| 5 | Receiver swaption, forward −0.20%, strike 0.10% (`illustrative-negative-ir-forward`) | λ = 0.10% − (−0.20%) = 0.30% (T20), δ = −0.994175 (T21) | No λ entered: rejected (T22) |
+| 5 | Receiver swaption, forward −0.20%, strike 0.10% (`negative-ir-forward`, CRR; `illustrative-negative-ir-forward`, Basel) | λ = 0.10% − (−0.20%) = 0.30% (T20), δ = −0.994175 (T21) | No λ entered: rejected (T22) |
 | 5 | Commodity call, price −5, strike −4 (`illustrative-negative-commodity-price`) | λ = −(1 + 0.1) × (−5) = 5.5 (T23) | Engine accepts λ as entered, subject to positive shifted price and strike; regulatory scope requires separate assessment |
 | 6 | Interest-rate swap ending exactly one year after the reporting date | Bucket 1 | Bucket 2 |
 | 7 | Margined netting set, daily remargining, role `CLIENT` | MPOR 5, MF 0.212132 | MPOR 10, MF 0.3 |
@@ -209,7 +209,7 @@ against a published or independent expected value` describe different evidence.
 An illustrative case can verify a branch or rejection without establishing an
 independent regulatory numerical benchmark. Identical results under both
 regime flags do not by themselves validate either regulatory interpretation.
-The examples above retain their catalogue status in v1.2.0; the clearing, CCP and
+The examples above retain their catalogue status in v1.3.5; the clearing, CCP and
 settled-to-market cases added in 1.0.2 are illustrative, and no independent
 validation is claimed by this documentation update.
 

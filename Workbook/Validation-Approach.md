@@ -13,7 +13,7 @@
 
 A green check mark can mean many different things. This page separates them:
 which evidence exists, what each kind supports and does not, the policy
-accepted for v1.0.0 and kept through v1.2.0, how a run in Excel is recorded and validated against an
+accepted for v1.0.0 and kept through v1.2.0, the validation evidence added from 1.3.0, how a run in Excel is recorded and validated against an
 exact commit, and how to reconcile your own figures step by step.
 
 ---
@@ -25,23 +25,23 @@ exact commit, and how to reconcile your own figures step by step.
 | Static checks (`python tools/check.py`, CI job **Repository integrity**) | Source layout, VBA file integrity, jumps, conditional compilation, public API, test-case file format, the generated case and CSV modules, the evidence policy, changelog, whitespace; from 1.1.0 the CSV contract (`check_csv_contract`) and the template's protection against its matrix (`check_workbook_protection`); from 1.2.0 the Ribbon source and the `M_Ribbon` maps against their contract (`test_ribbon_contract.py`) and the Ribbon part of the template (`ribbon-template`) | That the VBA compiles, runs in Excel, or computes any SA-CCR number correctly |
 | Compile and import in Excel | The recorded host accepts the code of that commit | Numerical correctness |
 | `published` cases (T01–T14, CRE99) | The specific Basel quantities, within the tolerance of the printed rounding | All Basel rules; any CRR rule |
-| `illustrative` cases (T15–T28, four more, and from 1.0.2 the clearing, CCP and settled-to-market cases from `tests/derivations/`) | Regression: the behaviour does not change unnoticed | Validation of any kind |
+| `illustrative` cases (T15–T28 except the six that became `independent` in 1.3.0, four more, and from 1.0.2 the clearing, CCP and settled-to-market cases from `tests/derivations/`) | Regression: the behaviour does not change unnoticed | Validation of any kind |
 | Invariants, aggregation and input-validation suites | Internal consistency, row-order independence, rejection of bad inputs | That the regulatory interpretation is right |
 | CSV reader and import suites (`TEST_CsvReader`, `TEST_Import`, 1.1.0) | The VBA reader finds what the Python reference implementation finds; staged rows load, validate and commit as specified; committed rows run as the same rows typed by hand | That a bank's files are complete or correct, or any SA-CCR number |
 | Workbook protection checks (14, `tools/Check-SACCR-Protection.ps1`, 1.1.0) | A production workbook built from the commit refuses edits to locked cells and still lets a user change the inputs and run every operation; from 1.2.0 it opens on Home, whose links work with macros disabled | Security: the protection has no password and is not a security boundary |
 | Ribbon walk-through (9 steps, by hand, 1.2.0) | The K-SACCR tab of the certified development workbook: packaging, every command, Go to, the enabled states and labels, a VBA reset, Restore parameters, the CSV workflow from the tab, the buttons left and a saved file without `ksRibbonPointer` | Numerical correctness; it records what a person saw, not an automated result |
 | FormulaTest | Excel's own formulas and the VBA functions agree on the inputs shown | Independent review of the rule itself |
 | Reconciliation with a bank's figures | Where two implementations agree or differ, figure by figure | Independent validation of either (#100) |
-| Independent implementation (after 1.2.0, [#100](https://github.com/danielep71/K-SACCR/issues/100)) | The CRR rules named by the outputs of six synthetic cases, computed by the registered R package SACCR 3.4 (`IMPL-R-SACCR`) | Rules no output names (only exercised), Basel, clearing roles, MPOR floors and overrides, settled-to-market trades, commodity options |
-| Production reconciliation (after 1.2.0, [#667](https://github.com/danielep71/K-SACCR/issues/667)) | The CRR rules a real bank portfolio exercises: every difference with the bank's production engine traced and explained | Rules the portfolio does not exercise; later changes, since it does not run again |
+| Independent implementation (from 1.3.0, [#100](https://github.com/danielep71/K-SACCR/issues/100)) | The CRR rules named by the outputs of eight synthetic cases (two on 250 business days of the TARGET calendar), of six catalogue values and of 14 FormulaTest checks, computed by the registered R package SACCR 3.4 (`IMPL-R-SACCR`) | Rules no output names (only exercised), Basel, clearing roles, MPOR floors and overrides, settled-to-market trades, commodity options |
+| Production reconciliation (from 1.3.0, [#667](https://github.com/danielep71/K-SACCR/issues/667)) | The CRR rules a real bank portfolio exercises: every difference with the bank's production engine traced and explained | Rules the portfolio does not exercise; later changes, since it does not run again |
 | `REGULATORY` run class | The calibration equals parameter set `CRE52-CRR-2026-10-09` | Valid inputs, regulatory approval or certification |
 
 The repository's reference classes for expected values are:
 
-| Class | Meaning | In v1.2.0 |
+| Class | Meaning | In v1.3.5 |
 | --- | --- | --- |
 | `published` | Printed in a registered source (CRE99 / BCBS 279 Annex 4a), checked against the text | T01–T14 |
-| `independent` | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | **None**: no external implementation is registered as a source. After 1.2.0: the six CRR cases `rsaccr-portfolio-*`, from the R package SACCR (`IMPL-R-SACCR`, [#100](https://github.com/danielep71/K-SACCR/issues/100)) |
+| `independent` | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs (for example the R package SACCR of #352) | Since 1.3.0: the eight CRR cases `rsaccr-portfolio-*`, the catalogue values T15, T19, T21, T24, T25 and T28 and 14 of the 22 FormulaTest checks, from the R package SACCR (`IMPL-R-SACCR`, [#100](https://github.com/danielep71/K-SACCR/issues/100)). None in v1.2.0 and earlier |
 | `illustrative` | Shows a format or a behaviour; not a validated figure | Every other expected value, including the clearing, CCP and settled-to-market values of 1.0.2, derived by the scripts in `tests/derivations/` |
 
 From 1.0.2 **independent review is no longer required** anywhere: the project
@@ -54,9 +54,9 @@ implementation registered as a source (#410). Acceptance criteria ask for
 Regression, boundary and rejection tests are evidence that the software
 behaves as specified, not that a figure is correct.
 
-### 🏦 Production reconciliation (after 1.2.0)
+### 🏦 Production reconciliation (from 1.3.0)
 
-On the active release branch, a comparison with a bank's production SA-CCR
+From 1.3.0, a comparison with a bank's production SA-CCR
 engine on the bank's own portfolio counts as validation evidence for the rules
 the portfolio exercises: the class `production-reconciliation` of
 [TEST_CASES.md](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/TEST_CASES.md#production-reconciliation)
@@ -88,9 +88,9 @@ The first one, [#667](https://github.com/danielep71/K-SACCR/issues/667), covers 
 
   The independent implementation below covers part of what it does not.
 
-### 🔁 Independent implementation (after 1.2.0)
+### 🔁 Independent implementation (from 1.3.0)
 
-On the active release branch, the R package SACCR 3.4 (CRAN, with Trading 3.2,
+From 1.3.0, the R package SACCR 3.4 (CRAN, with Trading 3.2,
 under R 4.3.3), an implementation of the CRR by another author, is registered
 as the source `IMPL-R-SACCR` ([#100](https://github.com/danielep71/K-SACCR/issues/100), [#352](https://github.com/danielep71/K-SACCR/issues/352)).
 Its values are `independent`.
@@ -104,7 +104,12 @@ Its values are `independent`.
   posted by the bank does not raise it. No defect was found in K-SACCR.
 - **Cases:** six agreeing netting sets, which together cover every asset class,
   interest-rate and equity options, and margined netting sets with threshold,
-  MTA and NICA, are the `independent` cases `rsaccr-portfolio-*`.
+  MTA and NICA, are the `independent` cases `rsaccr-portfolio-*`; with two
+  of them run on 250 business days of the TARGET calendar (#721), there are
+  eight. On 2026-11-23 the comparison of the committed fixtures agreed on all
+  99 values the package can compute: the catalogue values T15, T19, T21, T24,
+  T25 and T28 and 14 of the 22 FormulaTest checks became `independent`
+  ([Test Catalogue](Test-Catalogue)).
 - **Validated CRR rules** (those their outputs name): EAD and alpha,
   unmargined and margined RC, multiplier, PFE and aggregate add-on, and the
   interest-rate, FX, credit, equity, commodity (positions of one sign in a
@@ -143,11 +148,15 @@ The policy ([#44](https://github.com/danielep71/K-SACCR/issues/44)):
   `TEST_InputValidation`. They add no validated SA-CCR figure.
 - A later release cross-checks results against a second source:
   [#100](https://github.com/danielep71/K-SACCR/issues/100)
-  (milestone v1.3.0); after 1.2.0, see the independent implementation above.
+  (milestone v1.3.0): delivered in 1.3.0, see the independent implementation
+  above.
+- From 1.3.0 the CRR rules exercised by the production reconciliation of
+  #667 and those named by the outputs of the `independent` cases are
+  validated as well; the rest of the policy is unchanged.
 
 The completeness policy in TEST_CASES.md adds: a rule is validated for a
 regime only when a `published` or `independent` case passes for it in that
-regime, or, after 1.2.0, when a production reconciliation validates it; each implemented rule also needs a boundary case and each public
+regime, or, since 1.3.0, when a production reconciliation validates it; each implemented rule also needs a boundary case and each public
 input domain an invalid case; every recorded regime difference has a case
 that shows it.
 
@@ -220,8 +229,9 @@ labels. [RELEASING.md › Ribbon walk-through](https://github.com/danielep71/K-S
 therefore lists nine checks a person makes on the development workbook of
 the bundle, in a visible Excel with macros enabled, recorded with the release
 evidence: packaging (the workbook opens on Home, the tab shows its six
-groups), every command, **Go to**, the enabled states and labels, a VBA
-reset, **Restore parameters**, the CSV workflow from the Ribbon, the 8
+groups in 1.2.0, its nine groups from 1.3.5), every command, **Go to** (seven
+sections from 1.3.5), the navigation bar toggle, the enabled states and labels, a VBA
+reset, **Restore parameters**, the CSV workflow from the Ribbon, the
 staging buttons left, and saving (the saved file holds no `ksRibbonPointer`).
 For the branch of a pull request, `tools/Verify-SACCR-Branch.ps1` (or
 `Verify-SACCR-Branch.cmd`) fetches and checks out the branch, runs
@@ -304,7 +314,18 @@ exactly the source of one commit.
 
 ---
 
-## 📍 Where the evidence stands (release 1.2.0)
+## 📍 Where the evidence stands (release 1.3.5)
+
+Release 1.3.5, tagged `v1.3.5` on 2026-12-08, records the Excel
+certification of the tagged source in its release notes and tag message:
+compile, the harness and the fourteen suites each run on its own, the
+evidence validator and the 14 protection checks. The commit and the host are
+given there; see the
+[release](https://github.com/danielep71/K-SACCR/releases/tag/v1.3.5). The
+latest full quick check of the release branch before it, a check and not a
+certification, passed on 2026-12-06: compile, `Test_RunAll` 15 of 15 (615
+cases, 2,779 checks), the sheet review of 30 sheets and the 14 protection
+checks.
 
 Release 1.2.0 was certified in Excel at
 [`45909ab`](https://github.com/danielep71/K-SACCR/commit/45909ab5d0d132ca7652ed4f4552aa83c11ca94d),
@@ -385,7 +406,7 @@ Results. See [Reconciliation and Evidence](Reconciliation-and-Evidence).
 
 ## 🔗 Related
 
-- [Test Catalogue](Test-Catalogue) — T01–T28 and the ten suites
+- [Test Catalogue](Test-Catalogue) — T01–T28 and the fifteen suites
 - [Worked Examples](Worked-Examples) · [Regulatory Sources](Regulatory-Sources) — the published references
 - [Reconciliation and Evidence](Reconciliation-and-Evidence) — bank comparison and the CSV
 - [Open Items and Limitations](Open-Items-and-Limitations) · [Home](Home)

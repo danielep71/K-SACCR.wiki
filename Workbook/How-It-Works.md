@@ -3,9 +3,9 @@
 <p align="center">
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
-![Modules](https://img.shields.io/badge/Production_modules-11-217346?style=flat-square)
+![Modules](https://img.shields.io/badge/Production_modules-14-217346?style=flat-square)
 ![References](https://img.shields.io/badge/References-defaults_only-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.2.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.3.5-2ea44f?style=flat-square)
 
 </p>
 
@@ -60,6 +60,7 @@ BankNettingSets · BankTrades ────────────────�
 | 8 | Write | `WriteBuckets`, `WriteHedgingSets`, `WriteChecks`, `WriteRunInfo` | Outputs, Checks (or `No issues found.`; from 1.1.0 each line has the Origin `RUN`), run summary in Results C4 |
 | 9 | Fingerprint | `CORE_Engine` | A completed run stores the input fingerprint in `SACCR_RunInputs`; validation never keeps one |
 | 10 | Reconcile | `M_Main.ReconcileAfterRun` + `CORE_Reconcile` | Bank figures against Results and TradeCalc, when entered; fingerprints `SACCR_ReconInputs` / `SACCR_TradeReconInputs` |
+| 10b | Dashboard and COREP (from 1.3.0 and 1.3.5) | `CORE_Dashboard`, `CORE_Corep` | A completed run writes the Dashboard after the two reconciliations, then the COREP C 34 sheets; a run that cannot write the COREP sheets leaves them empty and fails with `COREP sheets not written: …`. Every operation empties both first |
 | 11 | Seal outputs | `M_Main.RememberRunOutputs` | Output fingerprint in `SACCR_RunOutputs`, used by **Export evidence** |
 | 12 | Restore and report | `M_Main` | Recalculate the status cells, restore Excel's settings one by one, show the message (withheld netting sets split by regime, #276) or return the result line. From 1.2.0 a completed run brings Results to the front and a stopped run or a validation Checks (#589); a silent run activates no sheet. The macro then asks the Ribbon to refresh once Excel is idle (`M_Main.RibbonStateChanged`) |
 
@@ -149,31 +150,35 @@ C5 reads `OUT OF DATE` also in manual calculation.
 | Module | Folder | Visibility | Role |
 | --- | --- | --- | --- |
 | `CORE_Config` | `src/core/` | Internal | Sheet names, workbook names of the tables, column numbers, parameter codes, the reference parameter set, result labels, error numbers; from 1.1.0 also the CSV template headers, the staging names and statuses and the `PROTECT_` lists |
-| `CORE_CsvReader` | `src/core/` | Internal | From 1.1.0: reads a Trades or NettingSets CSV file under the contract and reports every finding; writes nothing |
+| `CORE_Corep` | `src/core/` | Internal | From 1.3.5: computes the cells of the COREP C 34 sheets a run fills from the rows of the output and input sheets (#666); reads no sheet |
+| `CORE_CsvReader` | `src/core/` | Internal | From 1.1.0: reads a CSV file of the contract (Trades, NettingSets, and from 1.3.0 and 1.3.5 Counterparties, BankNettingSets or BankTrades) and reports every finding; writes nothing |
 | `CORE_CsvSchema` | `src/core/` | Internal | From 1.1.0: the CSV input contract for the reader, generated from `docs/csv/contract.json` |
+| `CORE_Dashboard` | `src/core/` | Internal | From 1.3.0: computes the blocks of the Dashboard from the rows of the output sheets; reads no sheet |
 | `CORE_Engine` | `src/core/` | Internal | Loads and validates the inputs, calculates every trade, hedging set and netting set, writes the output sheets, owns the input fingerprint; from 1.1.0 shares its input rules with the staging validation |
-| `CORE_Export` | `src/core/` | Internal | CSV encoding of the evidence report and its UTF-8 bytes; reads no sheet |
+| `CORE_Export` | `src/core/` | Internal | CSV encoding of the evidence report and its UTF-8 bytes, and from 1.3.0 the text of the formatted run report (#259); reads no sheet |
 | `CORE_ImportSpec` | `src/core/` | Internal | From 1.1.0: the CSV import specification page and its example files, generated from `docs/csv/contract.json` |
 | `CORE_Reconcile` | `src/core/` | Internal | Comparison of bank figures with Results and TradeCalc; reads no sheet |
 | `CORE_Util` | `src/core/` | Internal | Value conversions (text, numbers, ISO dates, Booleans), keyed lookups on a VBA `Collection`, sheet helpers that locate tables through workbook names |
-| `SACCR_Formulas` | `src/modules/` | **Public API** | The ten `SACCR_*` worksheet functions, listed in [docs/PUBLIC_API.txt](https://github.com/danielep71/K-SACCR/blob/main/docs/PUBLIC_API.txt) |
-| `M_Main` | `src/workbook/` | Workbook glue | Command macros, silent entry points, status-cell functions, reading and writing the reconciliation sheets and the evidence file; from 1.1.0 the CSV import, staging and commit, the CSV and import-specification exports, and the workbook protection (`Auto_Open`, `ProtectWorkbook`); from 1.2.0 `RestoreRegulatoryParameters` and its silent entry point, the busy flag `OperationRunning` and `RibbonStateChanged` |
+| `SACCR_Formulas` | `src/modules/` | **Public API** | The twelve `SACCR_*` worksheet functions (ten up to 1.2.0), listed in [docs/PUBLIC_API.txt](https://github.com/danielep71/K-SACCR/blob/main/docs/PUBLIC_API.txt) |
+| `M_Main` | `src/workbook/` | Workbook glue | Command macros, silent entry points, status-cell functions, reading and writing the reconciliation sheets and the evidence file; from 1.1.0 the CSV import, staging and commit, the CSV and import-specification exports, and the workbook protection (`Auto_Open`, `ProtectWorkbook`); from 1.2.0 `RestoreRegulatoryParameters` and its silent entry point, the busy flag `OperationRunning` and `RibbonStateChanged`; from 1.3.0 and 1.3.5 `ExportReport`, `DownloadClosingPrices`, the counterparty and bank file commands, `OpenDesktopPreview`, `ShowSheetHelp` and the navigation bar macros |
+| `M_FormulaTest` | `src/workbook/` | Workbook glue (from 1.3.0) | The macros of the Randomize inputs and Restore defaults buttons of the FormulaTest sheet and their generator |
 | `M_Ribbon` | `src/workbook/` | Workbook glue (from 1.2.0) | The callbacks of the K-SACCR tab, its state table and label maps, the Ribbon pointer in `ksRibbonPointer` and its recovery with `RtlMoveMemory` (#215, #216, #329) |
 | `ThisWorkbook`, `sh*` | `src/workbook/` | Document modules | Only `Option Explicit`, except `shImportNettingSets` and `shImportTrades`, whose change handler shows `EDITED` and whose activation handler refreshes the staging status, and from 1.2.0 `ThisWorkbook`, whose events refresh the Ribbon tab and keep its pointer out of every saved file. `shHome` is the Home sheet |
-| `TEST_*` (13 modules) | `tests/modules/` | Development only | Harness, case runner, generated cases, the suites (from 1.1.0 also `TEST_CsvReader` and `TEST_Import`), `TEST_Suite` with `Test_RunAll` and `Certify`, and the benchmark `TEST_Benchmark`, which is not a suite (#292) |
+| `TEST_*` (19 modules) | `tests/modules/` | Development only | Harness, case runner, generated cases, the suites (from 1.1.0 also `TEST_CsvReader` and `TEST_Import`; from 1.3.0 `TEST_FormulaRandom`, `TEST_Dashboard` and `TEST_Report`; from 1.3.5 `TEST_Corep` and `TEST_Buttons`), the shared lifecycle `TEST_Kit`, `TEST_Suite` with `Test_RunAll` and `Certify`, and the benchmark `TEST_Benchmark`, which is not a suite (#292) |
 
 Everything in `src/core/` declares `Option Private Module` and may change
 without notice; only `SACCR_Formulas` is a supported interface. The list of
 modules per workbook is in
 [tools/vba-projects.json](https://github.com/danielep71/K-SACCR/blob/main/tools/vba-projects.json):
-eleven standard modules in a production workbook, 24 in a development
-workbook, with the 20 document modules of the 19 sheets and `ThisWorkbook`.
+fourteen standard modules in a production workbook, 33 in a development
+workbook, with the 32 document modules of the 31 sheets (the 30 visible
+sheets and the hidden Lists) and `ThisWorkbook`.
 The repository records some **known deviations** of the imported prototype
 engine: `CORE_Engine` and `CORE_Util` read and write worksheets from
 `src/core`, `M_Main` and `M_Ribbon` are standard modules kept with the
 workbook glue, and the engine calls the public formula module. Separating the engine from Excel I/O is
 planned in [#220](https://github.com/danielep71/K-SACCR/issues/220)
-(v1.3.0).
+(v1.4.0, per the README roadmap at `v1.3.5`).
 
 ---
 
@@ -206,6 +211,7 @@ planned in [#220](https://github.com/danielep71/K-SACCR/issues/220)
 | `StagingValidationCurrent()` | Function (1.1.0) | No | `True` while the last `VALID` staging validation still matches the staged rows, the input sheets and Params |
 | `ResultsStatus()` | Function | No | `CURRENT`, `EDITED` (from 1.0.1; from 1.1.0 also after a staging validation), `STALE` or `NONE` |
 | `ResultsStatusText(…)`, `ReconciliationStatusText(…)`, `TradeReconciliationStatusText(…)` | Worksheet functions | No | The status cells C5 |
+| `ExportReport`, `ExportReport_Silent(filePath)`, `DownloadClosingPrices`, `DownloadClosingPrices_Silent`, `RebaseFxTable_Silent`, `ImportCounterpartiesCsv`, `ClearCounterparties`, `ImportBankCsv_Silent`, `ClearBank_Silent`, `SetNavigationBar_Silent`, `ShowSheetHelp`, `OpenDesktopPreview` | Macros and functions (1.3.0 and 1.3.5) | Commands yes; `_Silent` functions no | See [Workbook Guide › What each command does](Workbook-Guide#what-each-command-does) and [INSTALLATION.md › Automation entry points](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#automation-entry-points) |
 
 `RunSACCR_Silent` restores its silent flag also when the run raises; the
 silent entry points activate no sheet. The macros and the Ribbon callbacks
@@ -218,10 +224,11 @@ the silent entry points for the protection checks (see
 ### The result line
 
 For the demonstration portfolio with the bank figures of the reconciliation
-screenshot, the repository records:
+screenshot, entered on the bank sheets, which the template ships empty, the
+repository records at `v1.3.5`:
 
 ```text
-RESULT=OK; operation=run; errors=5; warnings=0; trades_used=62; trades_read=65; economic_trades_used=62; economic_trades_read=65; incomplete=2; total_ead_crr=48595558.4974488; total_ead_bcbs=40784020.3398879; inputs=119D94E2; run_class=REGULATORY; reconciliation=DONE; trade_reconciliation=NONE; cleanup=PASS
+RESULT=OK; operation=run; errors=6; warnings=0; trades_used=62; trades_read=65; economic_trades_used=62; economic_trades_read=65; incomplete=2; total_ead_crr=48696280.320911; total_ead_bcbs=40784020.3398879; inputs=6423AAF0; run_class=REGULATORY; reconciliation=DONE; trade_reconciliation=NONE; year_convention=365; calendar=TABLE; weekend_mask=96; holiday_table=empty; fx_source=Manual; codes=TR-SHIFTED-PRICE,TR-OTHER-REGIME,TR-FACTOR-REGIME,TR-MATURED,NS-TRADE-INCOMPLETE; cleanup=PASS
 ```
 
 | Key | Meaning |
@@ -236,13 +243,18 @@ RESULT=OK; operation=run; errors=5; warnings=0; trades_used=62; trades_read=65; 
 | `inputs` | Input fingerprint, as in Results C4 |
 | `run_class` | `REGULATORY` or `WHAT-IF` |
 | `reconciliation`, `trade_reconciliation` | `DONE`, `NONE`, `FAILED` or `UNAVAILABLE` |
+| `year_convention`, `calendar`, `weekend_mask`, `holiday_table` (from 1.3.0; `weekend_mask` from 1.3.5) | How the dates became years: the days of the conventional year, the calendar, the days of the weekend, and the table of closing days (`unused` with `TARGET`, `empty`, or its number of entries and fingerprint) |
+| `fx_source` (from 1.3.0) | Where the FX rates came from: `ECB reference rate of …` or `Closing price of …`, `Manual (edited after … download)`, or `Manual` |
+| `codes` (from 1.3.0) | The distinct diagnostic codes of the errors and warnings on Checks, comma-separated; empty when there are none |
 | `cleanup` | `PASS` when Excel's settings were restored; in silent mode a cleanup failure raises `ERR_CLEANUP_FAILED` with the line in its description |
 
 With the template's empty bank sheets, a fresh run reports
-`reconciliation=NONE`. The fingerprint is that of a workbook built from the
-1.2.0 template, whose input headers it covers: the clearing-role header of
-1.2.0 (#560) changed it from `3B2754CA` (1.0.2 and 1.1.0), and the 1.0.1
-release workbook gave `7B68D18F`, for the same inputs and totals.
+`reconciliation=NONE`; the bank figures do not enter the input fingerprint.
+The fingerprint is that of a workbook built from the 1.3.5 template, whose
+input headers and counterparties it covers, so the same inputs can give
+another fingerprint in another version: the clearing-role header of 1.2.0
+(#560) changed it from `3B2754CA` (1.0.2 and 1.1.0) to `119D94E2`, and the
+1.0.1 release workbook gave `7B68D18F`.
 
 ---
 

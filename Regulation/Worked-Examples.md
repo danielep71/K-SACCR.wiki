@@ -5,6 +5,7 @@
 [![Section](https://img.shields.io/badge/Section-Regulation-1f3a5f?style=flat-square)](Home)
 [![Published](https://img.shields.io/badge/Published-CRE99_Examples_1--5_%C2%B7_T01--T14-0969da?style=flat-square)](#-published-cre99-examples)
 [![Illustrative](https://img.shields.io/badge/Illustrative-T15--T28_%C2%B7_extra_cases-6e7781?style=flat-square)](#-illustrative-cases)
+[![Independent](https://img.shields.io/badge/Independent-6_catalogue_values_%C2%B7_8_cases-2ea44f?style=flat-square)](#-independent-values-from-130)
 [![Units](https://img.shields.io/badge/Units-USD_unscaled_%C2%B7_tolerance_500-217346?style=flat-square)](#-units-and-tolerances)
 
 </p>
@@ -13,14 +14,14 @@
 
 The worked examples are the numerical test cases of K-SACCR: five Basel
 examples printed in CRE99, whose values are the only `published` evidence of
-v1.2.0, and a set of illustrative cases that show the CRR rules and the engine's
+v1.3.5, the `independent` values of the R package SACCR from 1.3.0, and a set of illustrative cases that show the CRR rules and the engine's
 behaviour. Each case is a JSON fixture with one expected file per regime; the
 generated module `TEST_Cases` runs them in Excel through the input sheets.
 
-**Status at `v1.2.0`:** version 1.2.0, released on 2026-11-07
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)).
+**Status at `v1.3.5`:** version 1.3.5, released on 2026-12-08
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.3.5)).
 The values below are the expected values stored in the repository; the
-"template run" column is a saved demonstration-portfolio result, not a new Excel execution. The examples and catalogue mapping below describe v1.2.0; links to `main` may evolve. The fixed-version fixture and expected-file links below allow reproduction of that baseline. The CRE99 and T15–T28 values are those of 1.0.1; 1.0.2 adds the illustrative [clearing, CCP and settled-to-market cases](#-clearing-ccp-and-settled-to-market-cases-from-102). Release 1.1.0 changes no fixture and no expected value; it corrects the references of some illustrative values. Release 1.2.0 changes no fixture and no expected value.
+"template run" column is a saved demonstration-portfolio result, not a new Excel execution. The examples and catalogue mapping below describe v1.3.5; links to `main` may evolve. The CRE99 and T15–T28 values are those of 1.0.1; 1.0.2 adds the illustrative [clearing, CCP and settled-to-market cases](#-clearing-ccp-and-settled-to-market-cases-from-102). Release 1.1.0 changes no fixture and no expected value; it corrects the references of some illustrative values. Release 1.2.0 changes no fixture and no expected value. Release 1.3.0 makes T15, T19, T21, T24, T25 and T28 `independent`, with values from the R package SACCR; T15 now expects 1,879,212.63150155 USD, the package's figure, instead of CRE99's 1,879,000 rounded to the thousand; it renames the four CRR files of those checks (`swaption-forward-1pct`, `negative-ir-forward`, `other-risks`, `credit-quality-step`), adds eight `independent` cases `rsaccr-portfolio-*`, and replaces the parameter `DaysPerYear` of Example 3 with `YearConvention` 360. Release 1.3.5 changes no fixture and no expected value.
 
 ---
 
@@ -30,10 +31,10 @@ The values below are the expected values stored in the repository; the
 | --- | --- | --- |
 | Currency and scale | CRE99 prints USD thousands; the fixtures hold **unscaled USD**, the printed figures times 1,000 | The template's figures, labelled EUR (some cases USD) |
 | Rounding | CRE99 keeps intermediate results unrounded and rounds the displayed results and the final EAD (CRE99.20) | Full precision |
-| Tolerance | Half a unit of the last printed digit: **500 USD** for amounts, 0.0005 for a multiplier printed to three decimals, 0.00005 for the delta printed to four, 0 for the MPOR; relative tolerance 0 | As stored on each output: the catalogue's tolerances for T15–T28 (500 USD for T15; 1e-9 relative or 1e-9 to 1e-12 absolute for the others), 0.01 USD absolute and 1e-9 relative for the sum-of-absolutes case, 1e-6 absolute for the format example |
+| Tolerance | Half a unit of the last printed digit: **500 USD** for amounts, 0.0005 for a multiplier printed to three decimals, 0.00005 for the delta printed to four, 0 for the MPOR; relative tolerance 0 | As stored on each output: the catalogue's tolerances for T15–T28 (1e-6 absolute and 1e-9 relative for T15 from 1.3.0, 500 USD before; 1e-9 relative or 1e-9 to 1e-12 absolute for the others), 0.01 USD absolute and 1e-9 relative for the sum-of-absolutes case, 1e-6 absolute for the format example |
 | Valuation date | 2026-09-30 | 2026-09-30 (2026-01-02 for the format example) |
 | Tolerance of the 1.0.2 cases | — | As stored on each output, for example 1e-9 for an MPOR or a maturity factor and 1e-6 absolute for an amount, with 1e-9 relative |
-| Day count | 365 days a year, except Example 3: `DaysPerYear` 360 | 365 days a year; 250 business days |
+| Day count | 365 days a year, except Example 3: `YearConvention` 360 (`DaysPerYear` 360 before 1.3.0) | 365 days a year; 250 business days; two `rsaccr-portfolio-*` cases on 250 business days of the TARGET calendar |
 
 A value matches when |actual − expected| ≤ max(absolute, relative × |expected|),
 both bounds stated on every output. A `published` value is printed in a
@@ -111,14 +112,14 @@ metals. This grouping reproduces the published example; it is not a universal pe
 
 > 📝 **5,405 or 5,406.** CRE99 prints a residual maturity of 9 months for the WTI
 > trade, MF = sqrt(0.75). The fixture enters that maturity as 270 days with
-> `DaysPerYear` 360, exactly 0.75 years, and matches 5,406. The
+> `YearConvention` 360 (`DaysPerYear` 360 before 1.3.0), exactly 0.75 years, and matches 5,406. The
 > demonstration portfolio in the template enters calendar dates over 365 days a
 > year: its WTI trade matures on 2027-07-01, 274 days after the reporting date,
 > so TradeCalc shows M = 0.7507, and `BCBS-EX3` shows 5,405 (5,404.62
 > thousand), about 1.4 thousand below the printed figure. The template's
 > TestCatalogue sheet therefore compares T07 within 2 thousand; the fixture
-> keeps the published tolerance of 500 USD. `DaysPerYear` is a day-count
-> convention and does not make the run `WHAT-IF`.
+> keeps the published tolerance of 500 USD. `YearConvention` is a run setting
+> and does not make the run `WHAT-IF`.
 >
 > **Different inputs, not an engine rounding error:** the fixture gives
 > 5,405,615.98 USD, within 500 USD of the published 5,406,000. The demo gives
@@ -191,17 +192,17 @@ Amounts are already converted into the fixture's calculation currency:
 an `EUR` interest-rate risk-factor label is not a request to convert that
 fixture's USD notional again.
 
-| Example | Fixed v1.2.0 inputs | Fixed v1.2.0 Basel expected outputs |
+| Example | Inputs | Basel expected outputs |
 | --- | --- | --- |
-| 1 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-1.bcbs.json) |
-| 2 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-2.bcbs.json) |
-| 3 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-3.bcbs.json) |
-| 4 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-4.bcbs.json) |
-| 5 | [Fixture](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/v1.2.0/tests/expected/cre99-example-5.bcbs.json) |
+| 1 | [Fixture](https://github.com/danielep71/K-SACCR/blob/main/tests/fixtures/cre99-example-1.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/main/tests/expected/cre99-example-1.bcbs.json) |
+| 2 | [Fixture](https://github.com/danielep71/K-SACCR/blob/main/tests/fixtures/cre99-example-2.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/main/tests/expected/cre99-example-2.bcbs.json) |
+| 3 | [Fixture](https://github.com/danielep71/K-SACCR/blob/main/tests/fixtures/cre99-example-3.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/main/tests/expected/cre99-example-3.bcbs.json) |
+| 4 | [Fixture](https://github.com/danielep71/K-SACCR/blob/main/tests/fixtures/cre99-example-4.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/main/tests/expected/cre99-example-4.bcbs.json) |
+| 5 | [Fixture](https://github.com/danielep71/K-SACCR/blob/main/tests/fixtures/cre99-example-5.json) | [Expected](https://github.com/danielep71/K-SACCR/blob/main/tests/expected/cre99-example-5.bcbs.json) |
 
 The 1.0.2 fixtures add the CCP and settlement fields of the new format, left
 blank (`null`, `ordinary`); the inputs and expected values are those of 1.0.1.
-These files are unchanged in 1.1.0 and 1.2.0.
+These files are unchanged in 1.1.0 and 1.2.0. In 1.3.0 the Example 3 fixture takes `YearConvention` 360 in place of `DaysPerYear` 360; the inputs and expected values are otherwise unchanged.
 
 Official source: [CRE99, examples 1–5](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/99/inforce/2023-01-01/published/2020-03-27), including the rounding convention in CRE99.20.
 
@@ -215,31 +216,45 @@ that is not in the repository; those of the 1.0.2 cases from separate
 derivations in `tests/derivations/`. They stay illustrative unless an external
 implementation registered as a source reproduces them
 ([#100](https://github.com/danielep71/K-SACCR/issues/100)); no
-independent review is required. Every CRR value in the suite is illustrative.
+independent review is required. From 1.3.0 the package reproduces six of them at full precision: T15, T19, T21, T24, T25 and T28 are `independent` ([below](#-independent-values-from-130)); the other CRR values stay illustrative.
 
 | Test | Case | Quantity | Expected | What it shows |
 | --- | --- | --- | --- | --- |
-| T15 | `cre99-example-5.crr` | EAD | 1,879,000 USD | Example 5 under CRR: the cap does not bind, same EAD as Basel |
+| T15 | `cre99-example-5.crr` | EAD | 1,879,212.63150155 USD (`independent`; 1,879,000 before 1.3.0) | Example 5 under CRR: the cap does not bind, same EAD as Basel |
 | T16 | `illustrative-posted-vm-cap.bcbs` | EAD | 40,774,849.34860364 EUR | The cap with C = NICA binds |
 | — | `illustrative-posted-vm-cap.bcbs` | Cap applied | `Y` | |
 | T17 | `illustrative-posted-vm-cap.crr` | EAD | 40,774,849.34860364 EUR | The same under CRR |
 | T18 | `illustrative-posted-vm-cap.crr` | Cap applied | `Y` | |
-| T19 | `illustrative-swaption-forward-1pct.crr` | EAD | 760.4939328393385 EUR | Swaption with a 1% forward, λ = 0 |
-| T20 | `illustrative-negative-ir-forward.crr` | λ, NIR-C | 0.003 | CRR lambda for a negative forward |
-| T21 | `illustrative-negative-ir-forward.crr` | δ, NIR-C | −0.9941752720429311 | Delta with the shift |
+| T19 | `swaption-forward-1pct.crr` (`independent`) | EAD | 760.4939328393385 EUR | Swaption with a 1% forward, λ = 0 |
+| T20 | `negative-ir-forward.crr` | λ, NIR-C | 0.003 | CRR lambda for a negative forward |
+| T21 | `negative-ir-forward.crr` (`independent`) | δ, NIR-C | −0.9941752720429311 | Delta with the shift |
 | T22 | `illustrative-negative-ir-forward.bcbs` | Status, NIR-C | `EXCLUDED` | Basel without an entered λ rejects it |
 | T23 | `illustrative-negative-commodity-price.crr` | λ, NCO-1 | 5.5 | CRR lambda for a negative commodity price |
-| T24 | `illustrative-other-risks.crr` | Other-risks add-on | 880 EUR | 8%, hedging set per risk driver |
-| T25 | `illustrative-other-risks.crr` | EAD | 1,232 EUR | 1.4 × 880 |
+| T24 | `other-risks.crr` (`independent`) | Other-risks add-on | 880 EUR | 8%, hedging set per risk driver |
+| T25 | `other-risks.crr` (`independent`) | EAD | 1,232 EUR | 1.4 × 880 |
 | T26 | `illustrative-other-risks.bcbs` | Status, OT-1 | `EXCLUDED` | No other-risks class under Basel |
 | T27 | `illustrative-climatic-commodity.crr` | Hedging set, CL-1 | `CO\|CLIMATIC\|STD` | Climatic conditions, own hedging set |
-| T28 | `illustrative-credit-quality-step.crr` | SF, B03 | 0.0042 | Credit quality step 2 = 0.42% |
+| T28 | `credit-quality-step.crr` (`independent`) | SF, B03 | 0.0042 | Credit quality step 2 = 0.42% |
 
 Seventeen expected files have no catalogue ID: `illustrative-ir-sum-of-absolutes.bcbs`,
 `illustrative-ir-swap-unmargined.bcbs` and `.crr`, and
 `illustrative-partly-rejected.crr` (below), and the thirteen
 [clearing, CCP and settled-to-market files](#-clearing-ccp-and-settled-to-market-cases-from-102)
-of 1.0.2.
+of 1.0.2. The eight `rsaccr-portfolio-*` files of 1.3.0 have none either: 41
+expected files in all.
+
+### 🔁 Independent values (from 1.3.0)
+
+The R package SACCR 3.4, registered as the source `IMPL-R-SACCR`
+([#100](https://github.com/danielep71/K-SACCR/issues/100)), gives the
+`independent` values. On 2026-11-23 it agreed with all 99 values it can
+compute in the committed fixtures; the catalogue values T15, T19, T21, T24,
+T25 and T28 became `independent`, with tolerances of 1e-9 or less (1e-6
+absolute for the EAD of T15). The eight CRR cases `rsaccr-portfolio-*`
+(`rs-004`, `rs-010`, `rs-011`, `rs-014`, `rs-018`, `rs-024`, and `rs-010` and
+`rs-011` again on 250 business days of the TARGET calendar) are netting sets
+of a synthetic portfolio on which the workbook and the package agree. See
+[Validation Approach](Validation-Approach#-independent-implementation-from-130).
 
 ### 🧢 Posted VM and the cap (T16–T18)
 
@@ -262,8 +277,9 @@ shift changes nothing and the deep in-the-money receiver swaption has a delta
 near −1. V = 60 gives RC 60 and a multiplier of 1, so the expected
 EAD of 760.49 corresponds to a PFE of 760.49 / 1.4 − 60 = 483.21. The catalogue
 cites figures of about 483 and 761 from EBA work on the RTS, a source that was
-not opened; the value is illustrative. From 1.1.0 its expected file cites CRR
-Art. 274(2) as the locator.
+not opened; the value was illustrative. From 1.1.0 its expected file cites CRR
+Art. 274(2) as the locator; from 1.3.0 the R package SACCR reproduces it and
+it is `independent`.
 
 ### ➖ Negative interest-rate forward (T20–T22)
 

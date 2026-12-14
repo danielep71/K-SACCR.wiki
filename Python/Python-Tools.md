@@ -9,7 +9,7 @@
 </p>
 
 > 📌 **Guide, not policy.** [INSTALLATION.md](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md)
-> and [tools/README.md](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/tools/README.md) govern; where this page differs,
+> and [tools/README.md](https://github.com/danielep71/K-SACCR/blob/main/tools/README.md) govern; where this page differs,
 > the repository wins.
 
 The `tools` folder holds the Python side of the repository today. These
@@ -22,7 +22,7 @@ Python 3.10 or later.
 ## ✅ The portable checks
 
 ```powershell
-cd C:\Dev\RISK\COUNTERPARTY\SACCR\K-SACCR
+cd C:\path\to\K-SACCR
 python tools\check.py
 ```
 
@@ -39,8 +39,8 @@ Excel: a PASS is not Excel evidence.
 
 ## 📥 Validating a CSV offline
 
-[`tools/csv_contract.py`](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/tools/csv_contract.py) is the reference
-implementation of the [CSV contract](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/docs/csv/CSV_CONTRACT.md). It reads a
+[`tools/csv_contract.py`](https://github.com/danielep71/K-SACCR/blob/main/tools/csv_contract.py) is the reference
+implementation of the [CSV contract](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/CSV_CONTRACT.md). It reads a
 file exactly as the workbook's importer does:
 
 ```powershell
@@ -60,13 +60,13 @@ repository.
 
 ## 🧪 The example portfolio
 
-[`tools/example_portfolio.py`](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/tools/example_portfolio.py) (#847) builds a
+[`tools/example_portfolio.py`](https://github.com/danielep71/K-SACCR/blob/main/tools/example_portfolio.py) (#847) builds a
 pseudo-real portfolio from a bank's own Trades and NettingSets files. It
 sanitizes, modifies and adds trades, and writes a bank file for the
 reconciliation, with deliberate errors listed in a key file.
 
 The files it built are in
-[`examples/pseudo-real`](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/examples/pseudo-real/README.md): 728 netting
+[`examples/pseudo-real`](https://github.com/danielep71/K-SACCR/blob/main/examples/pseudo-real/README.md): 728 netting
 sets, 18,091 trade legs and 613 counterparties. The real files, any mapping and
 the seed are never in the repository.
 
@@ -76,7 +76,7 @@ the seed are never in the repository.
 | --- | --- | --- |
 | `tools/preview_params.py` | `desktop/preview/demo_params.json`, the template's Params for the [desktop preview](Desktop-Settings) | `--check` |
 | `tools/generate_csv_vba.py` | The VBA schema modules generated from the CSV contract | `--check` |
-| `tools/import_spec.py` | The standalone HTML [import specification](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/docs/csv/K-SACCR_Import_Specification.html) | Part of the CSV contract gate |
+| `tools/import_spec.py` | The standalone HTML [import specification](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/K-SACCR_Import_Specification.html) | Part of the CSV contract gate |
 | `tools/csv_contract.py --write-templates` | The blank CSV templates and the field tables of `CSV_CONTRACT.md` | Part of the CSV contract gate |
 
 A generator is run after its source changes. Its gate fails when a generated

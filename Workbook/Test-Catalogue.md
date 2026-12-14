@@ -3,23 +3,27 @@
 <p align="center">
 
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
-![Suites](https://img.shields.io/badge/Suites-10-2ea44f?style=flat-square)
-![Cases](https://img.shields.io/badge/Cases-460-2ea44f?style=flat-square)
-![Checks](https://img.shields.io/badge/Checks-1921-2ea44f?style=flat-square)
+![Suites](https://img.shields.io/badge/Suites-15-2ea44f?style=flat-square)
+![Cases](https://img.shields.io/badge/Cases-616-2ea44f?style=flat-square)
+![Checks](https://img.shields.io/badge/Checks-2782-2ea44f?style=flat-square)
 ![Published](https://img.shields.io/badge/Published-T01--T14-0969da?style=flat-square)
+![Independent](https://img.shields.io/badge/Independent-IMPL--R--SACCR-0969da?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** [tests/README.md](https://github.com/danielep71/K-SACCR/blob/main/tests/README.md), the expected files in [`tests/expected/`](https://github.com/danielep71/K-SACCR/tree/main/tests/expected) and [`.github/excel-evidence-policy.json`](https://github.com/danielep71/K-SACCR/blob/main/.github/excel-evidence-policy.json) govern; where this page differs, the repository wins.
 
-The tests of K-SACCR at `v1.2.0`: the **28 catalogue IDs** T01–T28
+The tests of K-SACCR at `v1.3.5`: the **28 catalogue IDs** T01–T28
 ported from the prototype workbook's TestCatalogue sheet (#59), the
 illustrative cases for client clearing, CCP trade exposures and
-settled-to-market trades added in 1.0.2, the **ten Excel suites** (the
-harness and nine policy suites, two of them new in 1.1.0 for the CSV import;
-1.2.0 adds cases to `TEST_MainState` and `TEST_InputValidation`)
-with their case and check counts, how to run them, and the
-TestCatalogue sheet in the workbook. Only T01–T14 are `published` values;
+settled-to-market trades added in 1.0.2, the eight `independent`
+`rsaccr-portfolio-*` cases added in 1.3.0, the **fifteen Excel suites** (the
+harness and fourteen policy suites; 1.3.0 adds `TEST_FormulaRandom`,
+`TEST_Dashboard` and `TEST_Report`, 1.3.5 `TEST_Corep` and `TEST_Buttons`)
+with their case and check counts, how to run them, and the TestCatalogue
+sheet in the workbook. T01–T14 are `published` values; from 1.3.0 T15, T19,
+T21, T24, T25 and T28 and the eight `rsaccr-portfolio-*` cases are
+`independent`, computed by the R package `SACCR` 3.4 (`IMPL-R-SACCR`, #100);
 everything else is `illustrative` and validates nothing (see
 [Validation Approach](Validation-Approach)).
 
@@ -31,7 +35,8 @@ Inputs come from the template's NettingSets and Trades, valued on
 2026-09-30. The `cre99-example-*` cases are in **USD, unscaled**: CRE99
 prints USD thousands, so their amounts and expected values are the printed
 figures × 1,000, with a tolerance of half a printed unit (500 USD) for
-amounts. The other cases keep the template's figures, labelled EUR.
+amounts, except T15, which from 1.3.0 holds the R package's figure at full
+precision. The other cases keep the template's figures, labelled EUR.
 
 | Test | Case and regime | Quantity (trade) | Expected | Tolerance (abs / rel) | Class |
 | --- | --- | --- | --- | --- | --- |
@@ -49,20 +54,20 @@ amounts. The other cases keep the template's figures, labelled EUR.
 | T12 | `cre99-example-5.bcbs` | `aggregate_add_on` | 1,401,000 USD | 500 / 0 | published |
 | T13 | `cre99-example-5.bcbs` | `multiplier` | 0.958 | 0.0005 / 0 | published |
 | T14 | `cre99-example-5.bcbs` | `exposure_value` | 1,879,000 USD | 500 / 0 | published |
-| T15 | `cre99-example-5.crr` | `exposure_value` | 1,879,000 USD | 500 / 0 | illustrative |
+| T15 | `cre99-example-5.crr` | `exposure_value` | 1879212.63150155 USD | 1e-6 / 1e-9 | independent |
 | T16 | `illustrative-posted-vm-cap.bcbs` | `exposure_value` | 40774849.34860364 EUR | 1e-9 / 1e-9 | illustrative |
 | T17 | `illustrative-posted-vm-cap.crr` | `exposure_value` | 40774849.34860364 EUR | 1e-9 / 1e-9 | illustrative |
 | T18 | `illustrative-posted-vm-cap.crr` | `cap_applied` | `Y` | text | illustrative |
-| T19 | `illustrative-swaption-forward-1pct.crr` | `exposure_value` | 760.4939328393385 EUR | 1e-9 / 1e-9 | illustrative |
-| T20 | `illustrative-negative-ir-forward.crr` | `lambda_shift` (NIR-C) | 0.003 | 1e-12 / 0 | illustrative |
-| T21 | `illustrative-negative-ir-forward.crr` | `supervisory_delta` (NIR-C) | -0.9941752720429311 | 1e-9 / 1e-9 | illustrative |
+| T19 | `swaption-forward-1pct.crr` | `exposure_value` | 760.4939328393385 EUR | 1e-9 / 1e-9 | independent |
+| T20 | `negative-ir-forward.crr` | `lambda_shift` (NIR-C) | 0.003 | 1e-12 / 0 | illustrative |
+| T21 | `negative-ir-forward.crr` | `supervisory_delta` (NIR-C) | -0.9941752720429311 | 1e-9 / 1e-9 | independent |
 | T22 | `illustrative-negative-ir-forward.bcbs` | `trade_status` (NIR-C) | `EXCLUDED` | text | illustrative |
 | T23 | `illustrative-negative-commodity-price.crr` | `lambda_shift` (NCO-1) | 5.5 price | 1e-12 / 0 | illustrative |
-| T24 | `illustrative-other-risks.crr` | `add_on.other` | 880 EUR | 1e-9 / 0 | illustrative |
-| T25 | `illustrative-other-risks.crr` | `exposure_value` | 1,232 EUR | 1e-9 / 0 | illustrative |
+| T24 | `other-risks.crr` | `add_on.other` | 880 EUR | 1e-9 / 0 | independent |
+| T25 | `other-risks.crr` | `exposure_value` | 1,232 EUR | 1e-9 / 0 | independent |
 | T26 | `illustrative-other-risks.bcbs` | `trade_status` (OT-1) | `EXCLUDED` | text | illustrative |
 | T27 | `illustrative-climatic-commodity.crr` | `hedging_set` (CL-1) | `CO\|CLIMATIC\|STD` | text | illustrative |
-| T28 | `illustrative-credit-quality-step.crr` | `supervisory_factor` (B03) | 0.0042 | 1e-12 / 0 | illustrative |
+| T28 | `credit-quality-step.crr` | `supervisory_factor` (B03) | 0.0042 | 1e-12 / 0 | independent |
 
 A value matches when `|actual − expected| ≤ max(absolute, relative × |expected|)`.
 
@@ -71,18 +76,29 @@ A value matches when `|actual − expected| ≤ max(absolute, relative × |expec
 - `published` values were checked against the CRE99 text on 2026-10-09. T02
   is printed as −0.2694; the prototype catalogue had −0.27.
 - CRE99 Example 3 prints a residual maturity of 9 months for trade 1, so its
-  case runs with `DaysPerYear` 360 and 270 days, exactly 0.75 years.
+  case runs with `YearConvention` 360 (up to 1.2.0 `DaysPerYear` 360) and
+  270 days, exactly 0.75 years.
 - T16 was revised in #39 (#130) to the cap with C = NICA only; T16 and T17
   therefore expect the same capped EAD in both regimes.
 - T22 and T26 read trades `NIR-B` and `OT-X` in the workbook; the fixtures
   hold the same inputs as `NIR-C` and `OT-1`. T28 needs only trade `B03` of
   `NS-GAMMA`. Netting sets duplicated per regime in the workbook
   (`BCBS-EX5`/`CRR-EX5`, `BCBS-VMCAP`/`CRR-VMCAP`, `BCBS-NEGIR`/`CRR-NEGIR`)
-  are one fixture with an expected file per regime.
-- `illustrative` values of T15–T28 came from a Python implementation that is
-  not in the repository or from hand calculations; they stay illustrative
-  unless an external implementation registered as a source reproduces them
-  ([#100](https://github.com/danielep71/K-SACCR/issues/100)).
+  are one fixture with an expected file per regime, except where the CRR
+  values became `independent` (from 1.3.0): a case named `illustrative-*`
+  holds only illustrative values, so `negative-ir-forward` and `other-risks`
+  hold the CRR expected file and `illustrative-negative-ir-forward` and
+  `illustrative-other-risks` the BCBS one, on the same inputs; the CRR cases
+  `swaption-forward-1pct` and `credit-quality-step` lost the prefix too.
+- From 1.3.0 T15, T19, T21, T24, T25 and T28 are `independent`
+  ([#100](https://github.com/danielep71/K-SACCR/issues/100)): the R package,
+  run on their fixtures by `tools/rsaccr_crosscheck.py`, gives the same value
+  at full precision (T15 within the catalogue's rounding of CRE99's 1,879,000
+  USD, so the case now holds the package's figure). The other catalogue values
+  stay `illustrative`: the package gives no BCBS value where the regimes differ
+  (T22, T26), its agreement on the binding cap is not independent (T16–T18),
+  it does not report the lambda (T20), has no commodity option (T23) and
+  computes the climatic hedging set on another rule (T27).
 
 **Four more expected files** carry no catalogue ID:
 `illustrative-ir-sum-of-absolutes.bcbs` (the CRE52.57(5) sum of absolutes),
@@ -92,7 +108,8 @@ A value matches when `|actual − expected| ≤ max(absolute, relative × |expec
 **Thirteen expected files added in 1.0.2**, all `illustrative`, with values
 from the separate Python derivations in
 [`tests/derivations/`](https://github.com/danielep71/K-SACCR/tree/main/tests/derivations),
-which share no code with the engine:
+which share no code with the engine (the four client-clearing, five CCP and
+four settled-to-market files):
 
 | Fixture | Regimes | Shows | Derivation |
 | --- | --- | --- | --- |
@@ -106,33 +123,50 @@ which share no code with the engine:
 
 They check, depending on the case, MPOR, RC, deltas, add-ons, multiplier, EAD,
 cap flag, status, and the trade quantities `remaining_maturity`,
-`maturity_factor` and `maturity_factor_margined`. Together with the 16
-catalogue files and the four above this makes **33 expected files with 186
-checks**, which is
-exactly what `TEST_Cases` runs.
+`maturity_factor` and `maturity_factor_margined`.
+
+**Eight `independent` expected files added in 1.3.0**,
+`rsaccr-portfolio-*.crr` (rs-004, rs-010, rs-011, rs-014, rs-018, rs-024,
+rs-010-y250-target and rs-011-y250-target): netting sets of the synthetic
+portfolio of #352 whose values come from the R package `SACCR` 3.4. On six of
+them, on the default day count, a workbook run agreed on every figure; the two
+`-y250-target` files are two of the six on 250 business days of the TARGET
+calendar (#721), their fixtures setting `YearConvention` 250 and `Calendar`
+`TARGET`.
+
+Together, the 16 catalogue files, the 17 illustrative files without a
+catalogue ID and the 8 `rsaccr-portfolio-*` files make **41 expected files
+with 261 checks**, which is exactly what `TEST_Cases` runs.
 
 ---
 
-## 🧰 The ten suites
+## 🧰 The fifteen suites
 
-From `.github/excel-evidence-policy.json`: the harness and nine suites; counts
-are those of **64-bit Excel**.
+From the repository README (*Test suites*): the harness and fourteen suites;
+counts are those of **64-bit Excel**.
 
 | # | Suite | Entry point | Covers | Cases | Checks |
 | ---: | --- | --- | --- | ---: | ---: |
 | 1 | `TEST_Harness` | `TEST_Harness.RunTests` | Worksheet-function regression with a completeness and cleanup verdict (checks = assertions) | 4 | 6 |
-| 2 | `TEST_Formulas` | `TEST_Formulas.RunFormulaTests` | Domain and Excel-error contract of every `SACCR_*` function | 9 | 82 |
-| 3 | `TEST_MainState` | `TEST_MainState.RunMainStateTests` | Excel state, stale-result detection, failure paths of the macros, output-table names, the workbook protection, Restore parameters and the Ribbon's states | 37 | 572 |
-| 4 | `TEST_Cases` | `TEST_Cases.RunCaseTests` | The numerical cases generated from `tests/fixtures/` and `tests/expected/` | 33 | 186 |
-| 5 | `TEST_InputValidation` | `TEST_InputValidation.RunInputValidationTests` | Rejection of malformed inputs and the input conventions | 179 | 314 |
+| 2 | `TEST_Formulas` | `TEST_Formulas.RunFormulaTests` | Domain and Excel-error contract of every worksheet function, and the engine's calendar against `SACCR_BusinessDays` | 12 | 149 |
+| 3 | `TEST_MainState` | `TEST_MainState.RunMainStateTests` | Excel state, stale-result detection, failure paths of the macros, output-table names, the workbook protection, Restore parameters, the Ribbon's states, the navigation bar toggle, the refusal of a dirty workbook, Download prices from both sources and the rebase of the FX table, the filter buttons of the output sheets, the text hash of the fingerprints, the lambda format of the commodity rows of TradeCalc and the progress indicator | 50 | 751 |
+| 4 | `TEST_Cases` | `TEST_Cases.RunCaseTests` | The numerical cases generated from `tests/fixtures/` and `tests/expected/` | 41 | 261 |
+| 5 | `TEST_InputValidation` | `TEST_InputValidation.RunInputValidationTests` | Rejection of malformed inputs and the input conventions, FX conversion in several currencies, the counterparty input and the COREP C 34 run checks | 217 | 400 |
 | 6 | `TEST_Aggregation` | `TEST_Aggregation.RunAggregationTests` | Row-order independence, offsets and a mixed clearing population | 12 | 15 |
-| 7 | `TEST_Invariants` | `TEST_Invariants.RunInvariantTests` | Relations every result must satisfy | 4 | 23 |
-| 8 | `TEST_Reconcile` | `TEST_Reconcile.RunReconcileTests` | Netting-set and trade-leg reconciliation, the evidence export and the CSV templates | 21 | 180 |
-| 9 | `TEST_CsvReader` | `TEST_CsvReader.RunCsvReaderTests` | The VBA CSV reader against the findings the reference implementation pins (generated from `tests/csv/`) | 123 | 316 |
-| 10 | `TEST_Import` | `TEST_Import.RunImportTests` | Loading, validating and committing the staging sheets, and the import specification export | 38 | 227 |
-| | **Total** | | | **460** | **1921** |
+| 7 | `TEST_Invariants` | `TEST_Invariants.RunInvariantTests` | Relations every result must satisfy | 5 | 26 |
+| 8 | `TEST_Reconcile` | `TEST_Reconcile.RunReconcileTests` | Netting-set and trade-leg reconciliation, the evidence export, the CSV templates and Clear bank figures | 24 | 253 |
+| 9 | `TEST_CsvReader` | `TEST_CsvReader.RunCsvReaderTests` | The VBA CSV reader against every fixture, case, portfolio case, staged case and context case the reference implementation pins | 162 | 446 |
+| 10 | `TEST_Import` | `TEST_Import.RunImportTests` | Loading, validating and committing the staging sheets, the import specification export, and the format and height of committed rows | 40 | 250 |
+| 11 | `TEST_FormulaRandom` (1.3.0) | `TEST_FormulaRandom.RunFormulaRandomTests` | The FormulaTest sheet at scale: 1,000 reproducible random draws of each range set and draws around its branch points | 19 | 47 |
+| 12 | `TEST_Dashboard` (1.3.0) | `TEST_Dashboard.RunDashboardTests` | Every block of the Dashboard against the figures computed from the output and input sheets | 6 | 65 |
+| 13 | `TEST_Corep` (1.3.5) | `TEST_Corep.RunCorepTests` | The COREP C 34 sheets: reference portfolios and the demonstration run, cell by cell | 9 | 27 |
+| 14 | `TEST_Report` (1.3.0) | `TEST_Report.RunReportTests` | The formatted run report: number texts, refusals, the XLSX read back, the PDF with the charts, failed writes | 5 | 56 |
+| 15 | `TEST_Buttons` (1.3.5) | `TEST_Buttons.RunButtonTests` | The sheet buttons: the Help button of every visible sheet, the command buttons and their macros, the pressed look, simulated clicks | 10 | 30 |
+| | **Total** | | | **616** | **2782** |
 
-On 32-bit Excel `TEST_Formulas` skips two `LongLong` checks (80). Suites 4–7
+Up to 1.2.0 there were ten suites, 460 cases and 1,921 checks.
+
+On 32-bit Excel `TEST_Formulas` skips two `LongLong` checks (147). Suites 4–7
 need `TEST_CaseRunner`; suites 2–8 and 10 run the real engine or write to
 sheets, so **use a development workbook**. `TEST_CsvReader` touches no sheet.
 The harness's four cases are `replacement-cost.exact`, `maturity-factor.tolerance`,
@@ -235,24 +269,29 @@ In the Immediate window of a development workbook:
 Test_RunAll
 ```
 
-It runs the ten suites in the order above and prints one line per suite,
+It runs the fifteen suites in the order above and prints one line per suite,
 the failure lines of a suite that failed, and a final `RESULT=` line. An error
 raised by a suite counts as its failure and the next suite still runs. The
-run the repository README records for 1.2.0:
+run the repository README records at `v1.3.5`:
 
 ```text
-SACCR TEST SUMMARY 2026-11-06 17:23:09
+SACCR TEST SUMMARY 2026-11-19 09:36:50
   PASS  TEST_Harness          completeness=COMPLETE; cases=4; assertions=6; failures=0; cleanup=PASS  (0,0 s)
-  PASS  TEST_Formulas         cases=9; checks=82; failures=0  (0,4 s)
-  PASS  TEST_MainState        cases=37; checks=572; failures=0; caller_state=RESTORED  (28,4 s)
-  PASS  TEST_Cases            cases=33; checks=186; failures=0; restore=PASS  (6,0 s)
-  PASS  TEST_InputValidation  cases=179; checks=314; failures=0; restore=PASS  (26,4 s)
-  PASS  TEST_Aggregation      cases=12; checks=15; failures=0; restore=PASS  (3,2 s)
-  PASS  TEST_Invariants       cases=4; checks=23; failures=0; restore=PASS  (1,6 s)
-  PASS  TEST_Reconcile        cases=21; checks=180; failures=0  (9,9 s)
-  PASS  TEST_CsvReader        cases=123; checks=316; failures=0  (0,3 s)
-  PASS  TEST_Import           cases=38; checks=227; failures=0  (33,7 s)
-RESULT=PASS; suites=10; passed=10; failed=0; seconds=109,9
+  PASS  TEST_Formulas         cases=12; checks=149; failures=0; restore=PASS  (0,1 s)
+  PASS  TEST_MainState        cases=50; checks=751; failures=0; restore=PASS  (27,8 s)
+  PASS  TEST_Cases            cases=41; checks=261; failures=0; restore=PASS  (7,4 s)
+  PASS  TEST_InputValidation  cases=217; checks=400; failures=0; restore=PASS  (28,4 s)
+  PASS  TEST_Aggregation      cases=12; checks=15; failures=0; restore=PASS  (3,3 s)
+  PASS  TEST_Invariants       cases=5; checks=26; failures=0; restore=PASS  (1,6 s)
+  PASS  TEST_Reconcile        cases=24; checks=253; failures=0; restore=PASS  (10,7 s)
+  PASS  TEST_CsvReader        cases=162; checks=446; failures=0; restore=PASS  (0,3 s)
+  PASS  TEST_Import           cases=40; checks=250; failures=0; restore=PASS  (37,2 s)
+  PASS  TEST_FormulaRandom    cases=19; checks=47; failures=0; restore=PASS  (3,1 s)
+  PASS  TEST_Dashboard        cases=6; checks=65; failures=0; restore=PASS  (6,5 s)
+  PASS  TEST_Corep            cases=9; checks=27; failures=0; restore=PASS  (6,1 s)
+  PASS  TEST_Report           cases=5; checks=56; failures=0; restore=PASS  (19,8 s)
+  PASS  TEST_Buttons          cases=10; checks=30; failures=0; restore=PASS  (16,2 s)
+RESULT=PASS; suites=15; passed=15; failed=0; seconds=126,6
 ```
 
 Run by hand, `Test_RunAll` and each suite print to the Immediate window,
@@ -263,7 +302,9 @@ UTF-8 log file** (`harness.log`, `TEST_Formulas.log`, …, `summary.log`),
 first line `CANDIDATE=` and the commit SHA. The 200-line limit then no
 longer cuts a log.
 
-The certification of 1.2.0 ran that way at the tagged commit
+The release notes and the tag message of 1.3.5 record its certification: the
+harness and the fourteen suites each run on its own, the evidence validator
+and the 14 protection checks. The certification of 1.2.0 ran that way at the tagged commit
 [`45909ab`](https://github.com/danielep71/K-SACCR/commit/45909ab5d0d132ca7652ed4f4552aa83c11ca94d):
 the harness and the nine suites each on its own, then `Test_RunAll`, all
 passing (460 cases, 1,921 checks; see
@@ -299,14 +340,16 @@ It differs from the versioned cases above in units and one tolerance:
 | --- | --- | --- |
 | CRE99 amounts | USD **thousands**, as the demo portfolio enters them | USD unscaled (× 1,000) |
 | T02 | −0.2694, tolerance 0.00005 (since [#267](https://github.com/danielep71/K-SACCR/issues/267)) | −0.2694, tolerance 0.00005 |
-| T07 | 5,406, tolerance 2: the demo's 9-month leg is 274 days, 0.7507 years, as no date gives 0.75 years at 365 days, so the demo shows 5,404.62, 1.38 below; an input difference, not engine rounding (its Note says so from 1.0.2) | 5,406,000, tolerance 500 with exactly 0.75 years (`DaysPerYear` 360) |
+| T07 | 5,406, tolerance 2: the demo's 9-month leg is 274 days, 0.7507 years, as no date gives 0.75 years at 365 days, so the demo shows 5,404.62, 1.38 below; an input difference, not engine rounding (its Note says so from 1.0.2) | 5,406,000, tolerance 500 with exactly 0.75 years (`YearConvention` 360) |
 | Authority | A workbook view; values shown are from the last run | The versioned reference, validated by `tools/check.py` and run in Excel |
 
 Its source-status labels are "Official published value (rounded)" (T01–T14),
 "Illustrative - separate unreviewed calculation", "Illustrative - unreviewed
 hand calculation" and "Engineering scenario - not authoritative" (#274); the
-repository's classes are only `published` (T01–T14) and `illustrative` (the
-rest).
+repository's classes are `published` (T01–T14), from 1.3.0 `independent`
+(T15, T19, T21, T24, T25, T28) and `illustrative` (the rest); the sheet's
+labels were not changed (the template of 1.3.5 still labels T15
+"Illustrative - separate unreviewed calculation" with an expected 1,879).
 
 <details>
 <summary>Screenshot: TestCatalogue after the demonstration run</summary>

@@ -5,7 +5,7 @@
 ![Section](https://img.shields.io/badge/Section-Workbook-217346?style=flat-square)
 ![Statuses](https://img.shields.io/badge/Statuses-VALID_%C2%B7_INVALID_%C2%B7_INCOMPLETE_%C2%B7_NO_TRADES-1f3a5f?style=flat-square)
 ![Totals](https://img.shields.io/badge/Totals-one_per_regime-0969da?style=flat-square)
-![Release](https://img.shields.io/badge/Release-1.2.0-2ea44f?style=flat-square)
+![Release](https://img.shields.io/badge/Release-1.3.5-2ea44f?style=flat-square)
 
 </p>
 
@@ -20,7 +20,12 @@ only. From 1.2.0 the commands are on the K-SACCR Ribbon tab, and a completed
 run opens Results; a run that stops, and **Validate inputs**, open Checks;
 **Clear outputs** keeps the active sheet (#589). From 1.1.0 every output sheet is protected: none of its cells can be
 typed into, pasted into or cleared, while the macros still write them (see
-[Workbook Guide › Protection](Workbook-Guide#-protection)).
+[Workbook Guide › Protection](Workbook-Guide#-protection)). From 1.3.0 the
+five output sheets carry filter buttons on their header row, which work on the
+protected sheet; a run keeps them and applies a filter you set to the new
+rows. A completed run also writes the **Dashboard** (from 1.3.0) and, from
+1.3.5, the **COREP C 34 sheets**; both are emptied by every operation as the
+output tables are (see [below](#-dashboard-from-130)).
 
 ---
 
@@ -54,7 +59,11 @@ status in C5.
 | AA | RC (cap basis) | RC of the unmargined calculation |
 | AB | AddOn unmargined | Aggregate add-on with unmargined maturity factors |
 | AC | Multiplier (cap basis) | Multiplier of the unmargined calculation |
-| AD | Status | See below |
+| AD | EAD pre-CRM (from 1.3.5) | Alpha × (RC + PFE) computed as if the set were unmargined and held no collateral (`C = 0`, the unmargined maturity factors and the multiplier recomputed): the figure COREP C 34.02 reports, not the EAD. The TOTAL rows sum it |
+| AE | Status | See below (column AD up to 1.3.0) |
+
+From 1.3.5 Results has 29 columns. A process that reads Results by column
+letter must follow the move of **Status** to AE; read it by header instead.
 
 For a margined netting set, columns K–T show the **margined** figures and
 X the EAD after the cap; Z–AC show the unmargined calculation behind the cap
@@ -72,7 +81,7 @@ row in **light red**, so withheld EADs stand out; `VALID`, `NO TRADES` and the
 TOTAL rows are not highlighted. The format is part of the template: a workbook
 that only receives the synchronized VBA keeps its Results sheet without it.
 
-| Status (as written in AD) | Meaning | Figures |
+| Status (as written in AE) | Meaning | Figures |
 | --- | --- | --- |
 | `INVALID: N input error(s)` | A netting-set-level error: an invalid NettingSets field (from 1.0.2 also a missing or misplaced QCCP or retained-VM value), the ID listed twice, one reference given two sub-classes by its trades, or IR trades in a CRR set while `IRBucketOffset` is FALSE | **None**: EAD withheld |
 | `INVALID: multi-level client structure, not supported` (from 1.0.2) | Client clearing role `MULTI` | **None**: EAD withheld |
@@ -195,21 +204,38 @@ driver.
 ## 🚩 Checks
 
 Header in row 5: **Severity**, **Sheet**, **Row**, **Reference**, **Message**,
-and from 1.1.0 **Origin** (column H). Origin is `RUN` for the lines of
+from 1.1.0 **Origin** (column H), and from 1.3.0 **Code** (I) and **Field**
+(J). Origin is `RUN` for the lines of
 **Run SA-CCR** and **Validate inputs**, and `IMPORT` for those of
-**Validate staging**, which replace them. A completed run whose message
+**Validate staging**, which replace them.
+
+**Code** (from 1.3.0, #81) is the stable diagnostic code of the rule, such as
+`TR-MATURED`, `NS-CODE` or `CSV-TYPE`: case-sensitive, it keeps its meaning
+from version to version, while the wording of a message can change. INFO lines
+have codes too, such as `NS-MPOR-INFO`, and a clean run writes one line,
+`RUN-CLEAN`. The prefixes: `PRM-` and `LAYOUT-` for Params and the layout,
+`SF-` and `FX-` for the two tables, `TABLE-` for their rows, `NS-` for netting
+sets, `TR-` and `ECON-` for trades and economic trades, `RUN-` for the run,
+`CP-` for the counterparties and `C34-` for the COREP sheets (from 1.3.5),
+`CSV-` and `IMPORT-SUMMARY` for a staging validation. **Field** names the
+field the line concerns, such as `Sub-class` or `QCCP`, or is blank for a rule
+that spans fields or the whole run. Filter Checks by **Code**, not by the
+wording of a message. A completed run whose message
 reports errors or warnings ends it with `See the Checks sheet for details.`
 
 | Severity | Meaning | Examples |
 | --- | --- | --- |
-| `ERROR` | An input rejected, a netting set withheld, or the run stopped | `Trade excluded: trade has matured (maturity <= reporting date)` · `EAD withheld: 1 trade(s) rejected - see the Trades messages.` · `Reporting currency missing.` |
+| `ERROR` | An input rejected, a netting set withheld, or the run stopped | `trade has matured (maturity <= reporting date)` (code `TR-MATURED`; up to 1.2.0 prefixed `Trade excluded:`) · `EAD withheld: 1 trade(s) rejected - see the Trades messages.` · `Reporting currency missing.` |
 | `WARNING` | Input accepted with an assumption, or a what-if difference | `Parameter missing - default 10 used.` · `MPOR override 3 BD is below the regulatory floor - 10 BD applied.` · `What-if: Alpha is 1.2 (regulatory 1.4).` |
 | `INFO` | Information only | `Netting set has no trades - no EAD.` · `VM posted under a one-way margin agreement: …` · `Client facing its clearing member under CRR: MPOR floor 5 BD (CRR Art. 279c(1)).` · `Trade exposures to CCPs in this total: …` · `No issues found.` |
 
 `ERROR` and `WARNING` lines are the `errors` and `warnings` counts of the run
 message and the result line; `INFO` lines are counted only in the evidence
-CSV. A trade is listed once with **all** its reasons, separated by `;`. After
-**Validate inputs**, Checks is the only output. Common messages and what to do
+CSV. From 1.3.0 a rejected trade gets **one `ERROR` line for each rule it
+breaks**, each with its code (up to 1.2.0 one line joined every reason); its
+reason on TradeCalc still joins them. The error count therefore can be higher
+than the number of rejected trades. After **Validate inputs**, Checks is the
+only output. Common messages and what to do
 are on [Troubleshooting](Troubleshooting).
 
 **Role lines (from 1.0.2).** Every `CM`, `CLIENT` and `CCP` netting set gets
@@ -256,7 +282,7 @@ The meaning of each code is in the import specification page and in
 [CSV_CONTRACT.md](https://github.com/danielep71/K-SACCR/blob/main/docs/csv/CSV_CONTRACT.md) (Findings).
 IMPORT lines leave Results and the run fingerprints as they are, but Checks
 no longer shows the checks of the last run: until the next **Run SA-CCR**,
-`ResultsStatus()` reads `EDITED` and **Export evidence** refuses.
+`ResultsStatus()` reads `EDITED` and the two exports refuse.
 
 <details>
 <summary>Screenshot: Checks after the demonstration run</summary>
@@ -266,6 +292,79 @@ no longer shows the checks of the last run: until the next **Run SA-CCR**,
 ![Checks sheet after the demonstration run: six ERROR lines, four for the three trades excluded, with their Trades row and reason, and two for the netting sets whose EAD is withheld](https://raw.githubusercontent.com/danielep71/K-SACCR/main/docs/assets/SACCR_Checks.png)
 
 </details>
+
+---
+
+## 📊 Dashboard (from 1.3.0)
+
+The **Dashboard** sheet, the first output tab, gives the last run in one page
+(#675). A run that completes writes it after the two reconciliations; every
+operation (run, validate, clear) first empties it, so a run that fails leaves
+no Dashboard. It adds **no calculation**: every figure is a count, a sum, a
+share or a ranking of what the run wrote on Results, TradeCalc and Checks, of
+the NettingSets inputs, or of the reconciliation sheets.
+
+- Each regime apart: one column per regime, CRR then BCBS, never added.
+- Amounts, rankings and shares use the `VALID` netting sets; amounts are in
+  units of the reporting currency.
+- Four cards (EAD, RC, PFE per regime and the share of the ten largest netting
+  sets), then the run, key figures, counts and units, and eleven numbered
+  views: EAD by counterparty sector, EAD by clearing role, add-on by asset
+  class, EAD composition, ten largest netting sets, concentration (with the
+  Herfindahl index), maturity profile, trades by asset class, data quality and
+  diagnostic codes, reconciliation, and from notional to EAD.
+- Its status cell shows `Results!C5` and turns red when the inputs change.
+  The sheet is protected like the other output sheets.
+
+It is a summary for reading, not a source: use the figures of Results, not
+its rounded ones. The formatted run report copies it (see
+[Reconciliation and Evidence](Reconciliation-and-Evidence)).
+
+---
+
+## 🏛️ COREP C 34 sheets (from 1.3.5)
+
+Eight sheets after ReconSummary, with a teal tab, reproduce the layout of the
+EBA templates COREP C 34 of reporting framework 4.2 (#666). They are a working
+copy for reading and checking, **not a submission**: no XBRL is written and
+many cells stay empty.
+
+| Sheet | Template | Filled by a run |
+| --- | --- | --- |
+| `C_34.02.a(0001)` | C 34.02, CCR exposures by approach: all CCR exposures | Row 0030, SA-CCR for derivatives |
+| `C_34.02.a(0002)` | The same, excluding exposures to CCPs | Row 0030 |
+| `C_34.02.b(0001)`, `C_34.02.b(0002)` | C 34.02, part b: IMM, SFT methods and totals | None |
+| `C_34.03(0001)` | C 34.03, SA-CCR exposures by risk category | Every cell |
+| `C_34.03(0002)` | C 34.03 for the simplified SA-CCR | None yet |
+| `C_34.06` | C 34.06, the twenty largest counterparties by exposure value | Every cell but the risk-weighted amount |
+| `C_34.10` | C 34.10, exposures to CCPs | None |
+
+A filled cell is white; an orange cell reads `Not yet: #850` or
+`Not yet: #851` (simplified SA-CCR, original exposure method); a grey cell is
+not filled and its note says why; a hatched cell has no datapoint. Row 7 of
+each sheet explains the colours, and **Help** summarizes the sheet.
+
+- **CRR, `VALID` netting sets only.** Cell C8 says how many CRR netting sets
+  were read and how many were withheld; read it first. Row 5 shows the status
+  of the results, as on Results.
+- **Sources:** Results, TradeCalc and HedgingSets, and the inputs NettingSets,
+  Trades and Counterparties; amounts in the reporting currency, unscaled.
+- **When:** after the Dashboard; every run, **Validate inputs** and **Clear
+  outputs** first empty the filled cells and C8. A run that cannot write them
+  all fails with `COREP sheets not written: …`.
+- **Figures:** an economic trade counts once; the exposure value pre-CRM is
+  the sum of Results **EAD pre-CRM**; the incurred CVA loss is taken as zero,
+  so the exposure value post-CRM equals the exposure value.
+- **C 34.06** groups the netting sets by their **Counterparty ID**, ranks the
+  counterparties by exposure value and reports the first twenty with the name,
+  LEI or national code, sector, counterparty type and residency from
+  [Counterparties](Inputs#-counterparties-from-135); the enumerated cells hold
+  EBA data point model member codes.
+
+Run findings, all WARNING lines that change no EAD: `C34-CODE-MISSING`,
+`C34-SECTOR`, `C34-INVESTMENT-FIRM`, `C34-UNRANKED` and `CP-LEI-REQUIRED`.
+Some EBA validation rules on C 34.03, of severity warning, can fail on
+K-SACCR's figures; check those rows before relying on them.
 
 ---
 
@@ -320,15 +419,19 @@ statement that every input is valid, nor a regulatory approval.
 ### C4: run summary
 
 ```text
-Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 5, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | inputs 119D94E2 | <seconds> s | EAD withheld for 2 netting set(s): BCBS 2
+Last run <yyyy-mm-dd hh:mm:ss> | reporting date 2026-09-30 | ccy EUR | economic trades used 62 of 65, legs 62 of 65 | errors 6, warnings 0 | regulatory parameters CRE52-CRR-2026-10-09 | year 365 days, calendar TABLE | FX Manual | inputs 6423AAF0 | <seconds> s | EAD withheld for 2 netting set(s): …
 ```
 
-The figures are those of the demonstration run of a workbook built from the
-1.2.0 template. The fingerprint covers the input headers, so the clearing-role
-header of 1.2.0 (#560) changed it from `3B2754CA` (1.0.2 and 1.1.0) to
-`119D94E2` for the same inputs and EADs, as the new input columns of 1.0.2
-had changed it from `7B68D18F` (the 1.0.1 release workbook); the time and
-duration change at every run. The withheld netting sets are split
+The figures are those of the demonstration run of `INSTALLATION.md` at
+`v1.3.5` (`errors=6`, `inputs=6423AAF0`). From 1.3.0 the summary adds the day
+count and the source of the FX rates (`| year … days, calendar … | FX …`),
+with the entries and fingerprint of the table of closing days when the
+calendar uses it. The fingerprint covers the input headers and, from 1.3.5,
+the counterparties, so the same inputs can have another fingerprint in another
+version: the clearing-role header of 1.2.0 (#560) changed it from `3B2754CA`
+(1.0.2 and 1.1.0) to `119D94E2`, as the new input columns of 1.0.2 had changed
+it from `7B68D18F` (the 1.0.1 release workbook), and 1.3.0 and 1.3.5 give
+others again. The time and duration change at every run. The withheld netting sets are split
 by regime, for example `BCBS 1, CRR 1` (#276). Other forms:
 `Last validation … | outputs cleared: press Run SA-CCR to calculate`,
 `Last run … FAILED - see Checks sheet (N errors)`,
@@ -348,12 +451,15 @@ How it works: a completed run stores the **input fingerprint** (eight
 hexadecimal characters) in the hidden workbook name **`SACCR_RunInputs`**,
 which is emptied at the start of every run and validation, and by
 **Clear outputs**. The formula
-`=ResultsStatusText(SACCR_RunInputs, NettingSets!$C:$S, Trades!$C:$AC, Params!$1:$1048576)`
-(`$C:$Q` and `$C:$AA` up to 1.0.1) watches the input sheets and the whole
+`=ResultsStatusText(SACCR_RunInputs,NettingSets!$C:$U,Trades!$C:$AC,Params!$1:$1048576,Counterparties!$C:$L)`
+(from 1.3.5; `NettingSets!$C:$S` without Counterparties up to 1.2.0, and
+`$C:$Q` and `$C:$AA` up to 1.0.1) watches the input sheets and the whole
 of Params, recomputes the fingerprint and compares. The fingerprint covers
-NettingSets, Trades (every column before the Comment, so from 1.0.2 also the
-settlement type and next reset date), every Params parameter read through its name, the factor and FX
-tables, the input headers, the **type** of each value (the number `47756`
+Counterparties (from 1.3.5), NettingSets, Trades (every column before the
+Comment, so from 1.0.2 also the settlement type and next reset date), every
+Params parameter read through its name, the factor and FX tables, the day
+count, the weekend mask and the table of closing days, the record of an FX
+download, the input headers, the **type** of each value (the number `47756`
 and the text `'47756` differ, as do two error values) and the date system.
 Descriptions, references, comments and formatting do not count, nor does a
 header changed only in case or spacing. Params is read through its names, so
@@ -362,7 +468,7 @@ an edit is found also after its tables moved.
 C5 checks the **inputs only**. Watching the output sheets as well would
 recompute their fingerprint after every edit, for every row of a large
 portfolio. An output cell changed by hand after the run is reported by
-`ResultsStatus()` as `EDITED` (from 1.0.1), and the evidence export refuses it
+`ResultsStatus()` as `EDITED` (from 1.0.1), and the two exports refuse it
 (see [Reconciliation and Evidence](Reconciliation-and-Evidence)). When an
 input changed as well, `ResultsStatus()` says `STALE`. From 1.1.0 the output
 sheets are protected, so an output cell changes by hand only after a
@@ -372,15 +478,16 @@ A completed run also stores the **output fingerprint** in the hidden name
 **`SACCR_RunOutputs`**: the run summary, the reconciliation summaries and
 the tables the evidence CSV copies (Results, the two reconciliations,
 Checks). Every operation empties it first. An output cell edited after the
-run no longer matches it, and **Export evidence** refuses (see
+run no longer matches it, and **Export evidence** and **Export report** refuse (see
 [Reconciliation and Evidence](Reconciliation-and-Evidence)).
 
 **On the Ribbon (from 1.2.0).** The Results label of the K-SACCR tab reads
 C5: `Results: CURRENT`, `Results: OUT OF DATE` or `Results: NONE`
 (`Results: UNKNOWN` for any other text, such as `Status unavailable`). It
-never shows `EDITED`, which only `ResultsStatus()` and the export detect.
-**Export evidence** is disabled while the label reads `OUT OF DATE` or
-`NONE`; an enabled export can still refuse.
+never shows `EDITED`, which only `ResultsStatus()` and the exports detect.
+**Export evidence** and **Export report** are disabled while the label reads
+`OUT OF DATE` or `NONE`; an enabled export can still refuse. The Dashboard
+shows the same status as C5.
 
 > ⚠️ `NONE` does not prove every output cell is empty: a protected sheet may
 > keep old values after a failed clear. The run error says so separately.

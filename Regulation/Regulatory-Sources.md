@@ -16,11 +16,12 @@ recorded version, and keeps a copy of each checked version in the repository,
 with its SHA-256 hash. This page lists those texts, what each is relied on for,
 when it was checked, and what has deliberately not been checked.
 
-**Release baseline: `v1.2.0`; source-register update: 2026-10-22.**
+**Release baseline: `v1.3.5`; stored copies last added 2026-10-22; `IMPL-R-SACCR` registered 2026-11-11.**
 The tagged release contains nine stored source files: the six of `v1.0.1`,
 the `CRR-CCP` extract and the BCBS 279 PDF (both added on 2026-10-18), and the
-CRE50 chapter (added on 2026-10-22). Releases 1.1.0 and 1.2.0 add no source
-and change no stored file. Since 1.0.2, K-SACCR relies on `CRR-CCP`, `CRE50` and `CRE54`
+CRE50 chapter (added on 2026-10-22). Releases 1.1.0 to 1.3.5 add no stored
+source file and change none; 1.3.0 registers the R package SACCR as the
+source `IMPL-R-SACCR`, which has no stored copy. Since 1.0.2, K-SACCR relies on `CRR-CCP`, `CRE50` and `CRE54`
 for the trade exposures to a CCP (role `CCP`).
 
 A source register records what the methodology was checked against. It is not
@@ -63,7 +64,7 @@ an edit.
 | `CRR-CCP` | Regulation (EU) No 575/2013, Article 4(1)(88)–(91) and Part Three, Title II, Chapter 6, Section 9 (Articles 300–311), as amended by Regulation (EU) 2019/876 ([official text](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:02013R0575-20260626)) | Exposures to central counterparties: the clearing coverage and, for role `CCP`, the MPOR floor and horizon of trade exposures (Art. 304(3)(b), (d)), the QCCP status of column R (Art. 4(1)(88)) and the risk-weight rule stated on Checks (Art. 306(1)); default-fund contributions are not calculated | Consolidated text of 26.06.2026 (version 021.001) | Articles 4(1)(88)–(91) and 300–311 on 2026-10-18 |
 | `BCBS-279` | BCBS, *The standardised approach for measuring counterparty credit risk exposures* (2014) ([official text](https://www.bis.org/publ/bcbs279.htm)) | Background; Annex 4a worked examples (printed pages 22–30) | March 2014, revised April 2014 | Example 4 on 2026-10-09; stored copy registered 2026-10-18 |
 | `CRE99` | Basel Framework, chapter CRE99, *Application guidance*: the SA-CCR worked examples ([official text](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/99/inforce/2023-01-01/published/2020-03-27)) | Published values of the `cre99-example-*` cases, in USD thousands; intermediate results unrounded, displayed results and final EAD rounded (CRE99.20); 250 business days a year (CRE99.28) | Effective 1 January 2023, published 27 March 2020 | The values used by Examples 1–5 on 2026-10-09 |
-| `IMPL-R-SACCR` (after 1.2.0) | R package `SACCR` ("SA Counterparty Credit Risk under CRR2"), CRAN, GPL-3, with its trade classes from the R package `Trading`; an external implementation by another author, called but not copied | `independent` values of the `rsaccr-portfolio-*` cases (#100): replacement cost, add-ons of every asset class, multiplier, PFE and exposure value under CRR2 | SACCR 3.4 (published 2026-01-19), Trading 3.2, run under R 4.3.3 | Registered 2026-11-11 after the comparisons of #352. Known deviations, which no case uses: its commodity add-on loses the sign of a commodity type, and its multiplier uses min(V − C, V) |
+| `IMPL-R-SACCR` (from 1.3.0) | R package `SACCR` ("SA Counterparty Credit Risk under CRR2"), CRAN, GPL-3, with its trade classes from the R package `Trading`; an external implementation by another author, called but not copied | `independent` values of the `rsaccr-portfolio-*` cases (#100) and, since 2026-11-23, of the catalogue values T15, T19, T21, T24, T25 and T28 and 14 FormulaTest checks: replacement cost, add-ons of every asset class, multiplier, PFE and exposure value under CRR2 | SACCR 3.4 (published 2026-01-19), Trading 3.2, run under R 4.3.3 | Registered 2026-11-11 after the comparisons of #352. Known deviations, which no case uses: its commodity add-on loses the sign of a commodity type, and its multiplier uses min(V − C, V) |
 
 `CRE54` was registered on 2026-10-16 for the client-clearing MPOR review.
 On 2026-10-18, `CRR-CCP` was added for the clearing-coverage analysis and a
@@ -71,7 +72,7 @@ stored copy of the already registered `BCBS-279` source was added. `CRE50`
 was added on 2026-10-22, with a stored copy, for the QCCP status of role `CCP`.
 An `independent` expected value can come only from an external implementation
 registered as a source with an ID starting `IMPL-`. None is registered in 1.2.0;
-after it, `IMPL-R-SACCR` is ([#100](https://github.com/danielep71/K-SACCR/issues/100), below). A source's
+from 1.3.0, `IMPL-R-SACCR` is ([#100](https://github.com/danielep71/K-SACCR/issues/100), below). A source's
 registration date, a copy's retrieval date and a rule's checking date describe
 different events.
 
@@ -237,7 +238,7 @@ arrangement. See [Margining and MPOR](Margining-and-MPOR),
 
 CRE99 prints the five SA-CCR worked examples first published in Annex 4a of
 BCBS 279 (2014). Their printed figures are the only `published` reference
-values of v1.2.0 (T01–T14). Every published value is cited from CRE99. BCBS 279
+values of v1.3.5 (T01–T14). Every published value is cited from CRE99. BCBS 279
 is registered for background and for Example 4; its 37-page PDF (March 2014,
 revised April 2014), from the
 [BIS publication page](https://www.bis.org/publ/bcbs279.htm), is kept with the
@@ -291,7 +292,7 @@ matched the table above. The six source files in the `v1.0.1` tag have the
 same Git blob identities as their corresponding files in that collection; the
 two additional stored files were the CCP extract and BCBS 279 PDF. The CRE50
 copy, the ninth file, was added with its hash on 2026-10-22 and is in the
-`v1.0.2` tag. The nine files are unchanged in the `v1.1.0` and `v1.2.0` tags.
+`v1.0.2` tag. The nine files are unchanged in the `v1.1.0` and `v1.2.0` tags, and the same nine are in `v1.3.5`.
 
 A matching hash verifies that the stored bytes match the registered copy;
 it does not by itself establish regulatory interpretation, numerical
@@ -318,11 +319,11 @@ Only the first two qualify as numerical-validation references under the
 project's policy. Regression, boundary and rejection tests are evidence too,
 that the software behaves as specified, but not that a figure is correct.
 
-| Class | Meaning | In v1.2.0 |
+| Class | Meaning | In v1.3.5 |
 | --- | --- | --- |
 | **published** | Printed in a registered source, with an exact locator, compared within half a unit of the last printed digit | The 14 CRE99 values T01–T14, all Basel |
-| **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | None in 1.2.0. After 1.2.0, the six CRR cases `rsaccr-portfolio-*`, from `IMPL-R-SACCR` ([#100](https://github.com/danielep71/K-SACCR/issues/100)) |
-| **illustrative** | Shows a format or a behaviour; not a validated SA-CCR figure | Every other value: T15–T28 and the uncatalogued cases, including every CRR value and the clearing, CCP and settled-to-market values of 1.0.2 |
+| **independent** | Computed by an external implementation by another author, registered as a source with an ID starting `IMPL-`, from the same inputs; a `published` value never cites one | From 1.3.0, the eight CRR cases `rsaccr-portfolio-*`, the catalogue values T15, T19, T21, T24, T25 and T28 and 14 FormulaTest checks, from `IMPL-R-SACCR` ([#100](https://github.com/danielep71/K-SACCR/issues/100)); none in 1.2.0 |
+| **illustrative** | Shows a format or a behaviour; not a validated SA-CCR figure | Every other value: the rest of T15–T28 and the uncatalogued cases, including the other CRR values and the clearing, CCP and settled-to-market values of 1.0.2 |
 
 An illustrative value can come from a hand calculation, from a Python
 implementation that is not in the repository, from a separate derivation in
@@ -366,7 +367,7 @@ contains provisions outside the stored SA-CCR and CCP extracts.
 
 | Context | Reference | Boundary |
 | --- | --- | --- |
-| Eligibility for simplified methods | CRR Art. 273a–273b; methods in Art. 281–282 | Context only; simplified SA-CCR and OEM are not implemented in v1.2.0 |
+| Eligibility for simplified methods | CRR Art. 273a–273b; methods in Art. 281–282 | Context only; simplified SA-CCR and OEM are not implemented in v1.3.5 (their COREP C 34 cells wait for #850 and #851) |
 | Legal recognition of netting | CRR Art. 295–298; Basel CRE52.7–.8 and definitions in CRE50 | The user establishes legal recognition. The stored CRR extracts do not cover Art. 295–298; CRE50 is registered from 1.0.2, but only CRE50.2–.4 (the QCCP definition) were checked |
 | Collateral recognition | CRR Art. 276 and applicable credit risk mitigation provisions; Basel credit risk mitigation framework, including CRE22 | Eligibility and haircut derivation are not implemented; the workbook takes collateral after haircuts. CRE22 is not yet a registered archived source |
 | Leverage-ratio derivative exposure | CRR Art. 429c | A separate calculation context, not implemented; the article is outside the stored extracts |

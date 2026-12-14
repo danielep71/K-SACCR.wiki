@@ -11,7 +11,7 @@
 > 📌 **Guide, not policy.** [INSTALLATION.md](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md) (its troubleshooting table) and [tools/README.md](https://github.com/danielep71/K-SACCR/blob/main/tools/README.md#local-vba-synchronization) govern; where this page differs, the repository wins.
 
 Symptoms, what they mean and what to do, grouped by where you meet them.
-Message texts are quoted as the code at `v1.2.0` writes them; `…`
+Message texts are quoted as the code at `v1.3.5` writes them; `…`
 stands for the variable part. Suspected security problems go through
 [SECURITY.md](https://github.com/danielep71/K-SACCR/blob/main/SECURITY.md),
 not issues.
@@ -23,7 +23,7 @@ not issues.
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | The K-SACCR tab is shown but nothing on it works, a staging button does nothing, or "macros have been disabled" | Macros not enabled for the file | Open the `.xlsm` and click **Enable Content**, within your organisation's macro policy. Until then the links on Home and the sheet tabs reach every sheet |
-| "Microsoft has blocked macros from running because the source of this file is untrusted" | The file carries the downloaded-from-internet mark | Close it, right-click → **Properties** → tick **Unblock**, reopen (the README sheet's step 1). For the released `K-SACCR_1.2.0.xlsm`, check its SHA-256 against `SHA256SUMS.txt` first ([INSTALLATION.md › Released workbook](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#released-workbook)) |
+| "Microsoft has blocked macros from running because the source of this file is untrusted" | The file carries the downloaded-from-internet mark | Close it, right-click → **Properties** → tick **Unblock**, reopen (the README sheet's step 1). For the released `K-SACCR_1.3.5.xlsm`, check its SHA-256 against `SHA256SUMS.txt` (and, if you wish, its Sigstore signature) first ([INSTALLATION.md › Released workbook](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#released-workbook)) |
 | A Ribbon command or a staging button says the macro cannot be found | `M_Main` or `M_Ribbon` not imported, or the workbook saved as `.xlsx` | Save as `.xlsm`; import `M_Main`, `M_Ribbon` and the other production modules |
 | The workbook has no K-SACCR tab | Another workbook is active (the tab shows only while the K-SACCR workbook is active), or the workbook was built from a template older than 1.2.0 | Activate the K-SACCR workbook in desktop Excel for Windows; otherwise build a new workbook from the current template with **Save As** `.xlsm` |
 | Compile error or missing procedure | Components from different commits, or an extra reference | Re-import everything from one commit; keep only the four default references |
@@ -63,11 +63,12 @@ Errors raised by the macros appear as `Unexpected error <number>: …`.
 | `Workbook name '…_Header' is missing or no longer refers to the first header cell, in column C, of … - rebuild the workbook from the template.` (`ERR_OUTPUT_LAYOUT` for an output table, a Checks line for an input table) | The workbook was built from a template older than the `*_Header` names (#253), or a name was deleted or moved out of column C | **Rebuild the workbook from the current template** and copy your inputs in; syncing VBA does not add names |
 | `Workbook name '…' is missing or no longer refers to a cell (#REF!); every parameter is read through its name.` | A Params name was deleted | Rebuild from the template, or restore the name |
 | `Header must be '…' (found …) - a column was inserted, deleted or moved, or the header renamed.` | Columns of NettingSets or Trades changed | Undo the column change; the engine reads by column number |
-| The same message for `QCCP (Y/N)` or `Settlement type (N/STM)` | A workbook built from a 1.0.1 or earlier template, run with the VBA of 1.0.2 or later: it lacks NettingSets R:S or Trades AB:AC (from 1.0.2) | Rebuild from the current template and move the inputs by header ([Getting Started › Moving inputs from 1.1.0](Getting-Started#-moving-inputs-from-110)) |
-| The same message for `Client clearing role (N / CM / CLIENT / CCP; MULTI rejected)`, at NettingSets F6 | A workbook built from the 1.1.0 or an earlier template, run with the VBA of 1.2.0: its header still reads `Client clearing role (N / CM / CLIENT)` (#560) | Build a new workbook from the current template and move the data rows into it, never the header row ([Getting Started › Moving inputs from 1.1.0](Getting-Started#-moving-inputs-from-110)) |
+| The same message for `QCCP (Y/N)` or `Settlement type (N/STM)` | A workbook built from a 1.0.1 or earlier template, run with the VBA of 1.0.2 or later: it lacks NettingSets R:S or Trades AB:AC (from 1.0.2) | Rebuild from the current template and move the inputs by header ([Getting Started › Moving inputs](Getting-Started#-moving-inputs-from-130)) |
+| The same message for `Client clearing role (N / CM / CLIENT / CCP; MULTI rejected)`, at NettingSets F6 | A workbook built from the 1.1.0 or an earlier template, run with the VBA of 1.2.0: its header still reads `Client clearing role (N / CM / CLIENT)` (#560) | Build a new workbook from the current template and move the data rows into it, never the header row ([Getting Started › Moving inputs](Getting-Started#-moving-inputs-from-130)) |
 | `Excel did not finish recalculating the inputs, so the operation was not started and the previous results are no longer reported as current.` (`ERR_RECALC_PENDING`) | The pre-run recalculation was interrupted (for example with **Esc**) or did not finish | Let Excel finish (F9 in manual calculation), then **Run SA-CCR** again |
 | `The workbook uses the 1904 date system, which is not supported. Clear 'Use 1904 date system' in File > Options > Advanced and check the dates.` | The workbook (often one that came from a Mac) uses the 1904 system | Clear the option **and check every date**, as the message says: the same serial number means a different date in the two systems (about four years apart) |
-| `Rate of the reporting currency must be 1 (found …): rates are units of the reporting currency per unit.` | The FX table gives the reporting currency a rate other than 1 | Set it to 1; rates are units of reporting currency per unit |
+| `Rate of the reporting currency must be 1 (found …): rates are units of the currency per 1 unit of the reporting currency, so that of the reporting currency is 1. After a change of the reporting currency, accept the rebase of the FX table the workbook offers, press Download prices, or divide every rate by that of the reporting currency.` (`FX-REPORTING-RATE`; up to 1.2.0 the rates were units of the reporting currency per unit) | The FX table gives the reporting currency a rate other than 1, typically after `ReportingCcy` was changed without a rebase | Accept the rebase offered when you change the reporting currency, press **Download prices**, or divide every rate by that of the reporting currency |
+| A run stops with `PRM-DAYCOUNT`, `PRM-CALENDAR`, `PRM-WEEKEND` or `PRM-HOLIDAY` (from 1.3.0 and 1.3.5) | A `YearConvention` or `Calendar` outside its list, `TARGET` with a reporting date before 1999, a weekend mask of 127 or not a whole number from 0 to 126, or an entry of the table of closing days that is not a date | Correct the cell the message names on Params |
 | `Reporting date missing or not a date (enter a date, or text in the form yyyy-mm-dd; found …)` | `AsOfDate` blank or locale-dependent text | Enter a real date or `yyyy-mm-dd` |
 | `Reporting currency must be three letters A to Z, e.g. EUR (found …)` / `Reporting currency missing.` | `ReportingCcy` invalid | Enter a three-letter code |
 | `… must be from … to … (found …).` | A Params value outside its range | Correct it (see [Inputs](Inputs)) |
@@ -83,9 +84,11 @@ Errors raised by the macros appear as `Unexpected error <number>: …`.
 
 ## 🚩 Common Checks messages
 
-### Rejected trades (`ERROR`, `Trade excluded: …`)
+### Rejected trades (`ERROR`, Sheet `Trades`)
 
-A trade is listed once with all its reasons. Its netting set becomes
+From 1.3.0 a rejected trade gets one `ERROR` line for each rule it breaks,
+each with its code (such as `TR-MATURED`) and the reason as its message; up to
+1.2.0 one `Trade excluded: …` line joined every reason. Its netting set becomes
 `INCOMPLETE` and its EAD is **withheld** — fix the trade rather than reading
 an EAD from the rest.
 
@@ -154,8 +157,8 @@ Excel refuses a blocked edit with its own message. See
 | Excel refuses to change a cell | The cell is locked: a header, a formula, an output cell, a grey Params value or a staging status | Change only the yellow input cells |
 | A row cannot be deleted, or a column inserted, resized or formatted | Not allowed on a protected sheet | Clear the row's cells instead of deleting it; change the layout only by a deliberate maintenance unlock |
 | A sheet cannot be added, renamed, moved, hidden or deleted | The workbook structure is protected | Leave the structure as it is; no operation of the workbook needs to change it |
-| Filtering is refused | Only Trades and Basel_vs_CRR allow it, through their existing AutoFilter | Filter there; a protected sheet cannot get a new AutoFilter |
-| A grey reference parameter on Params must change (for a what-if run) | It is locked | In a copy: **Review → Unprotect Sheet**, change it, then run `ProtectWorkbook` or simply the next operation, which protects again. The run is `WHAT-IF`, except for `DaysPerYear` and `IRBucketOffset`. **Restore parameters** puts the set back without an unlock |
+| Filtering is refused | Only Trades, Basel_vs_CRR and, from 1.3.0, the five output sheets allow it, through their existing AutoFilter; the two reconciliation sheets are not protected at all | Filter there; a protected sheet cannot get a new AutoFilter |
+| A grey reference parameter on Params must change (for a what-if run) | It is locked | In a copy: **Review → Unprotect Sheet**, change it, then run `ProtectWorkbook` or simply the next operation, which protects again. The run is `WHAT-IF`, except for `DaycountConvention` (up to 1.2.0 `DaysPerYear`) and `IRBucketOffset`. **Restore parameters** puts the set back without an unlock |
 | A sheet unprotected by hand is protected again | `Auto_Open`, when the workbook opens with macros enabled, and every operation run `ProtectWorkbook` first | Intended; the change itself is kept |
 | Nothing works with macros disabled, but the sheets are protected | The workbook is saved protected | Enable macros as your policy allows; the Home links still open every sheet |
 
@@ -196,10 +199,10 @@ See [Workbook Guide › The K-SACCR Ribbon tab](Workbook-Guide#-the-k-saccr-ribb
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| A command is greyed out | An operation is still running, or there is nothing it can act on: no staged rows (**Validate staging**), no `VALID` staging sheet (**Commit import**), Results `OUT OF DATE` or never run (**Export evidence**) | Wait for the operation; otherwise do what the Status labels show is missing, for example run again before exporting |
+| A command is greyed out | An operation is still running, or there is nothing it can act on: no staged rows (**Validate staging**), no `VALID` staging sheet (**Commit import**), Results `OUT OF DATE` or never run (**Export evidence** and **Export report**) | Wait for the operation; otherwise do what the Status labels show is missing, for example run again before exporting |
 | A Status label does not match its sheet | Calculation is set to manual, so Results C5 was not recalculated, or the tab was not read again since the change | Press **F9**, then select another sheet |
 | The Status labels and enabled states stop changing after a VBA error message | The error reset the project, and the tab could not be recovered in this session | The commands still work and check their own conditions. Save, close and reopen the workbook; `?M_Ribbon.RibbonLoaded()` in the Immediate window tells whether the session holds the tab |
-| **Export evidence** is enabled but the export is refused | The tab reads Results C5 only, which checks the inputs; edited outputs, a staging validation on Checks or a stale reconciliation are found by the export itself | Read the reason (see [Export refused](#-export-refused)) |
+| **Export evidence** or **Export report** is enabled but the export is refused | The tab reads Results C5 only, which checks the inputs; edited outputs, a staging validation on Checks or a stale reconciliation are found by the export itself | Read the reason (see [Export refused](#-export-refused)) |
 | `This workbook has no sheet for the Ribbon entry …` | The workbook has no sheet with the CodeName of that **Go to** entry; nothing changed | Build a new workbook from the current template |
 | `The Ribbon command could not be run: …` / `The sheet could not be opened: …` | The callback met an error; the description says which | Read the description and correct its cause |
 
@@ -226,6 +229,7 @@ See [Workbook Guide › The K-SACCR Ribbon tab](Workbook-Guide#-the-k-saccr-ribb
 | C5 reads `OUT OF DATE` right after **Commit import** | A commit replaces the inputs and calculates nothing | Press **Run SA-CCR** |
 | `Status unavailable: Workbook name '…' is missing …` | A Params name is broken | Rebuild from the template |
 | C5 reads `OUT OF DATE` right after **Restore parameters** | The restore changed Params and calculates nothing | Press **Run SA-CCR** |
+| C5 reads `OUT OF DATE` right after **Download prices** or a rebase of the FX table (from 1.3.0) | The record of the download is part of the input fingerprint, even when the rates are the same | Press **Run SA-CCR** |
 | Reconciliation C5 `OUT OF DATE - bank figures or inputs changed …; press Run SA-CCR (on the K-SACCR tab).` | A bank figure, setting or input changed | Run SA-CCR again |
 
 ---
@@ -243,6 +247,13 @@ See [Workbook Guide › The K-SACCR Ribbon tab](Workbook-Guide#-the-k-saccr-ribb
 | `the outputs of the last run were not recorded; press Run SA-CCR first` | Run SA-CCR |
 | `an output cell on Results, Checks or a reconciliation sheet was changed after the run; press Run SA-CCR first` | Do not edit output sheets; run again |
 | `Could not write …` | The file is read-only, open elsewhere, or the folder is not writable; choose another path |
+
+From 1.3.0 **Export report** refuses in the same cases, as `Report not
+exported: <reason>.`, and also when a figure of the Dashboard was changed after
+the run; a file name that does not end in `.pdf` or `.xlsx` is refused too.
+From 1.3.5 a recalculation that was merely pending is no reason to refuse:
+both exports recalculate first, and refuse only when that recalculation does
+not finish (#930).
 
 A **Reconciliation not run …: the amount scale (BankNS_Scale) must be greater
 than zero** (or a tolerance message) in Reconciliation C4 means the bank

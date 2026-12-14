@@ -9,13 +9,13 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [desktop/preview/README.md](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/desktop/preview/README.md)
+> 📌 **Guide, not policy.** [desktop/preview/README.md](https://github.com/danielep71/K-SACCR/blob/main/desktop/preview/README.md)
 > governs; where this page differs, the repository wins.
 
 The desktop preview is a mock-up of the desktop application planned for
-v2.0.0 (#694 to #700). It is kept as design input for the architecture
+v2.0.0 (#694 to #699). It is kept as design input for the architecture
 decision of #694. It is a single Python program,
-[`ksaccr_desktop_preview.py`](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/desktop/preview/ksaccr_desktop_preview.py),
+[`ksaccr_desktop_preview.py`](https://github.com/danielep71/K-SACCR/blob/main/desktop/preview/ksaccr_desktop_preview.py),
 built with PySide6 (Qt for Python).
 
 ---
@@ -51,7 +51,7 @@ You need Windows, Python 3.10 or later and a checkout of the repository on the
 active release branch. Do this once, from the repository root:
 
 ```powershell
-cd C:\Dev\RISK\COUNTERPARTY\SACCR\K-SACCR
+cd C:\path\to\K-SACCR
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install PySide6
 ```
@@ -65,7 +65,7 @@ There are two ways to start it.
 **From a terminal:**
 
 ```powershell
-cd C:\Dev\RISK\COUNTERPARTY\SACCR\K-SACCR
+cd C:\path\to\K-SACCR
 .\desktop\preview\Start-Desktop-Preview.cmd
 ```
 
@@ -88,8 +88,9 @@ cd C:\Dev\RISK\COUNTERPARTY\SACCR\K-SACCR
 
 ## 📊 From the workbook
 
-The **Desktop preview** group, the last of the workbook's **K-SACCR** Ribbon
-tab (#861), copies the launcher's full path to the clipboard and tells you
+The **K-SACCR Desktop** button, in the **Python app** group, the last of the
+workbook's **K-SACCR** Ribbon tab (#861; named Desktop preview until #905),
+copies the launcher's full path to the clipboard and tells you
 where to paste it:
 
 1. Paste it in the File Explorer address bar, or in Run (**Windows+R**).
@@ -110,7 +111,7 @@ For a workbook saved outside the checkout, set the variable once, then
 restart Excel:
 
 ```powershell
-cd C:\Dev\RISK\COUNTERPARTY\SACCR\K-SACCR
+cd C:\path\to\K-SACCR
 [Environment]::SetEnvironmentVariable("KSACCR_HOME", (Get-Location).Path, "User")
 ```
 

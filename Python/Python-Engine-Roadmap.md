@@ -3,25 +3,28 @@
 <p align="center">
 
 ![Section](https://img.shields.io/badge/Section-Python_Interface-3776ab?style=flat-square&logo=python&logoColor=white)
-![Milestone](https://img.shields.io/badge/Milestone-v2.0.0-6f42c1?style=flat-square)
-![Window](https://img.shields.io/badge/Plan-2027--01--04_to_2027--03--31-d97706?style=flat-square)
+![Milestone](https://img.shields.io/badge/Milestones-v2.0.0_%C2%B7_v2.1.0-6f42c1?style=flat-square)
+![Window](https://img.shields.io/badge/Plan-2026--12--14_to_2027--06--30-d97706?style=flat-square)
 
 </p>
 
 > 📌 **Guide, not policy.** The [v2.0.0 milestone](https://github.com/danielep71/K-SACCR/milestone/15) and its
 > issues govern; dates are planning targets, not commitments or evidence.
 
-**v2.0.0, *Python Desktop Application and Standalone Python Engine*** adds a
-Python SA-CCR engine beside the VBA engine, and a Windows desktop application
-that can run either engine.
+The README roadmap at `v1.3.5` splits the Python work in two milestones:
+**v2.0.0, Python desktop application** on the certified Excel/VBA engine,
+which calculates nothing itself, and **v2.1.0, standalone Python engine**, a
+Python SA-CCR engine beside the VBA engine, to which the desktop application
+then switches (#700).
 
-- **Planned window:** 2027-01-04 to 2027-03-31.
-- **Deadline:** 2027-03-31.
+- **Planned windows** (the README's release plan, as of 2026-12-08): v2.0.0
+  from 2026-12-14 to 2027-06-30; v2.1.0 from 2027-02-01 to 2027-06-30. The
+  due dates are planning targets, not release commitments.
 - **Packaging and final evidence:** 2027-03-15 to 2027-03-28 are reserved for packaging, documentation, final Excel/Python evidence and corrections.
 
 ---
 
-## 🧮 Standalone Python engine (#450 to #459)
+## 🧮 Standalone Python engine (#450 to #459) — v2.1.0
 
 | Issue | Workstream |
 | --- | --- |
@@ -43,7 +46,7 @@ that can run either engine.
 - **Traceability.** It exposes the trade, bucket, hedging-set, asset-class and netting-set intermediates.
 - **Agreement is not validation.** Agreement between the engines is not independent regulatory validation. Published references, independently derived expectations and cross-engine reconciliation are kept apart in the evidence.
 
-## 🖥️ Desktop application (#694 to #700)
+## 🖥️ Desktop application (#694 to #699) — v2.0.0
 
 | Issue | Workstream |
 | --- | --- |
@@ -53,15 +56,21 @@ that can run either engine.
 | [#697](https://github.com/danielep71/K-SACCR/issues/697) | Guided counterparty, netting-set and trade input screens |
 | [#698](https://github.com/danielep71/K-SACCR/issues/698) | Calculation workflow, EAD dashboard and traceable results |
 | [#699](https://github.com/danielep71/K-SACCR/issues/699) | A Windows executable and its install lifecycle |
-| [#700](https://github.com/danielep71/K-SACCR/issues/700) | The Python engine adapter and desktop/VBA/Python parity acceptance |
+| [#700](https://github.com/danielep71/K-SACCR/issues/700) | The Python engine adapter and desktop/VBA/Python parity acceptance (v2.1.0) |
 
-Related issues of the milestone:
+The 1.3.5 source already holds first parts of #695, #696, #697 and #698 and
+the Settings page (#950), in `desktop/ksaccr_desktop`, `desktop/ksaccr_app`
+and `desktop/ksaccr_engine` (see the CHANGELOG of 1.3.5); the application is
+not a released product.
+
+Related issues:
 
 | Issue | Status | What it covers |
 | --- | --- | --- |
-| [#861](https://github.com/danielep71/K-SACCR/issues/861) | Done | Opening the preview from the Ribbon |
-| [#871](https://github.com/danielep71/K-SACCR/issues/871) | Done | The Settings pages |
-| [#875](https://github.com/danielep71/K-SACCR/issues/875) | In review | The currency list |
+| [#861](https://github.com/danielep71/K-SACCR/issues/861) | Done (in 1.3.5) | Opening the preview from the Ribbon |
+| [#871](https://github.com/danielep71/K-SACCR/issues/871) | Done (in 1.3.5) | The Settings pages of the preview |
+| [#875](https://github.com/danielep71/K-SACCR/issues/875) | Done (in 1.3.5) | The currency list |
+| [#950](https://github.com/danielep71/K-SACCR/issues/950) | In the 1.3.5 source | The Settings page of the desktop application |
 | [#865](https://github.com/danielep71/K-SACCR/issues/865) | Open | Storing the application's portfolios in SQLite with enforced foreign keys |
 
 ## 🏁 Exit criteria (summary)

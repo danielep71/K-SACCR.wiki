@@ -17,12 +17,15 @@ page follows it from the multiplier down to each trade, then back up through
 buckets, hedging sets and asset classes, with every supervisory parameter the
 engine uses.
 
-**Status at `v1.2.0`:** version 1.2.0, released on 2026-11-07
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)).
+**Status at `v1.3.5`:** version 1.3.5, released on 2026-12-08
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.3.5)).
 The add-on rules and parameters are unchanged from 1.0.1; 1.0.2 changed the
 maturity factor of settled-to-market trades and of trades in a `CCP` netting
 set whose CCP retains VM ([Margining and MPOR](Margining-and-MPOR)), and
-1.1.0 and 1.2.0 change no calculation.
+1.1.0 and 1.2.0 change no calculation. Release 1.3.0 changes one rule: each
+regime has its own credit scale, and a single-name credit trade on the other
+regime's scale is rejected (`TR-FACTOR-REGIME`, #659). Release 1.3.5 changes
+no SA-CCR rule.
 Parameter values as checked on 2026-10-09 and built into the parameter set
 `CRE52-CRR-2026-10-09`.
 
@@ -219,7 +222,10 @@ commodity trade selects its row by asset class and sub-class (for example
 | Other risks (CRR only) | `OT` | 8% | — | 150% | CRR Art. 280f(2), 279a Table 1 |
 
 - **Credit scales.** Basel prints ratings, the CRR credit quality steps; the
-  factors are the same on both scales. An unrated name is entered as `CQS3`
+  factors are the same on both scales. From 1.3.0 the rows `CR_AAA` to
+  `CR_CCC` apply under `BCBS` only and `CR_CQS1` to `CR_CQS6` under `CRR`
+  only; a single-name credit trade on the other regime's scale is rejected
+  (`TR-FACTOR-REGIME`, #659). The index rows apply under both. An unrated name is entered as `CQS3`
   (0.54%), `CQS5` (1.6%) where CRR Art. 128 applies, or the step mapped from
   an internal rating (Art. 280c(5)(a)); there is no unrated sub-class.
 - **Credit indices and baskets.** The two fixed index factors do not cover
@@ -396,17 +402,17 @@ leaving the declaration blank does not establish eligibility.
 
 | Rule | Basel | CRR |
 | --- | --- | --- |
-| Supervisory duration, adjusted notional (CRE52.34) | Validated, T01 | Validated by production reconciliation after 1.2.0 (#667); exercised by the independent implementation (#100) |
-| Option delta (CRE52.40) | Validated, T02 | Validated by production reconciliation after 1.2.0, with the lambda shift of interest-rate options (#667); exercised by the independent implementation for interest-rate and equity options (#100); commodity lambda illustrative (T23) |
-| Interest rate, formula with offsets (CRE52.57) | Validated, T03 | Validated by production reconciliation and by the independent implementation after 1.2.0 (#667, #100) |
-| Multiplier (CRE52.23); aggregate add-on (CRE52.25) | Validated, T05, T13; T09, T12 | Validated by production reconciliation and by the independent implementation after 1.2.0 (#667, #100) |
-| Credit, commodity aggregation; CRE52.72 factors used by the examples | Exercised | Credit, and commodity with positions of one sign in a hedging set: validated by the independent implementation after 1.2.0 (#100); the offset of opposite commodity positions not validated; the factors exercised |
-| FX, equity | Not validated | Validated by production reconciliation and by the independent implementation after 1.2.0 (#667, #100) |
+| Supervisory duration, adjusted notional (CRE52.34) | Validated, T01 | Validated by production reconciliation from 1.3.0 (#667); exercised by the independent implementation (#100) |
+| Option delta (CRE52.40) | Validated, T02 | Validated by production reconciliation from 1.3.0, with the lambda shift of interest-rate options (#667); exercised by the independent implementation for interest-rate and equity options (#100); commodity lambda illustrative (T23) |
+| Interest rate, formula with offsets (CRE52.57) | Validated, T03 | Validated by production reconciliation and by the independent implementation from 1.3.0 (#667, #100) |
+| Multiplier (CRE52.23); aggregate add-on (CRE52.25) | Validated, T05, T13; T09, T12 | Validated by production reconciliation and by the independent implementation from 1.3.0 (#667, #100) |
+| Credit, commodity aggregation; CRE52.72 factors used by the examples | Exercised | Credit, and commodity with positions of one sign in a hedging set: validated by the independent implementation from 1.3.0 (#100); the offset of opposite commodity positions not validated; the factors exercised |
+| FX, equity | Not validated | Validated by production reconciliation and by the independent implementation from 1.3.0 (#667, #100) |
 | CDO delta, basis, volatility, sum of absolutes | Not validated | Not validated |
-| Climatic conditions, other risks | — | Other risks validated by the independent implementation after 1.2.0 (#100); climatic conditions not validated (T24–T27, illustrative) |
+| Climatic conditions, other risks | — | Other risks validated by the independent implementation from 1.3.0 (#100); climatic conditions not validated (T27, illustrative); T24 and T25 `independent` from 1.3.0 |
 | Equity add-on and option delta in client-clearing and settled-to-market cases (from 1.0.2) | Not validated (`illustrative-clearing-*-listed`, `illustrative-settled-to-market-*`) | Not validated (the same cases) |
 
-The Basel statuses, and the CRR ones not marked otherwise, refer to the tests adopted in the v1.2.0 catalogue; they do
+The Basel statuses, and the CRR ones not marked otherwise, refer to the tests adopted in the v1.3.5 catalogue; they do
 not certify every product, input convention or parameter combination.
 Published values are rounded: retain full precision in intermediate
 calculations. Numerical checks do not validate the user's risk mapping,

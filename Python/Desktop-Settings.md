@@ -8,12 +8,18 @@
 
 </p>
 
-> 📌 **Guide, not policy.** [desktop/preview/README.md](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/desktop/preview/README.md)
+> 📌 **Guide, not policy.** [desktop/preview/README.md](https://github.com/danielep71/K-SACCR/blob/main/desktop/preview/README.md)
 > governs; where this page differs, the repository wins.
 
 The workbook keeps every setting of a run on its **Params** sheet. The desktop
 preview splits that sheet into three pages, as the owner designed it (#871),
 and keeps the application's own settings on a fourth page.
+
+> ℹ️ This page describes the **preview** (`desktop/preview`). The desktop
+> application in development (`desktop/ksaccr_desktop`, #950) has its own
+> Settings page, with Run Settings and Application only (Supervisory
+> Parameters and FX Rates say they are planned), saved in
+> `%APPDATA%\K-SACCR\settings.json`.
 
 ---
 
@@ -93,7 +99,7 @@ and keeps the application's own settings on a fourth page.
     - **TARGET**, the calendar of the EUR payment system: the days of the Weekend and its holidays;
     - **WEEKENDS**: the days of the Weekend only, with no holiday and no first year.
   - **Closing days.** Those from the reporting date for 50 years, with date, description and weekday. They follow a change of the reporting date and of the Weekend. TARGET lists its holidays; WEEKENDS lists every day of the weekend, as TARGET lists its holidays, and the note under the list names the days.
-  - **Source.** They come from the Python reference [`tools/business_calendar.py`](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/tools/business_calendar.py), the same rule as the workbook (#721). The preview does not repeat the rule.
+  - **Source.** They come from the Python reference [`tools/business_calendar.py`](https://github.com/danielep71/K-SACCR/blob/main/tools/business_calendar.py), the same rule as the workbook (#721). The preview does not repeat the rule.
   - **Rule and weekends.** The TARGET rule holds from 1999, and later years assume it does not change. A holiday on a day of the weekend is grey, because weekends never count.
   - **When it is not used.** With Bank holidays `NO HOLIDAYS` or `TABLE`, the panel is grey and says so.
   - **Copy to table.** It adds the calendar's days to the table, after asking. Each date appears once, and a day already in the table keeps its own description. The table shows the copied days at once (#882). It is off for WEEKENDS, which has no holiday to copy.
@@ -161,7 +167,7 @@ and keeps the application's own settings on a fourth page.
 ## 💾 Where the values come from and where they go
 
 - **Starting values.** They are those of the workbook template.
-  [`tools/preview_params.py`](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/tools/preview_params.py) extracts them from
+  [`tools/preview_params.py`](https://github.com/danielep71/K-SACCR/blob/main/tools/preview_params.py) extracts them from
   `src/workbook/SACCR_Template.xlsx` into `desktop/preview/demo_params.json`.
   It finds every cell by the workbook name that the VBA reads, never by row
   number. Its `--check`, part of `tools/check.py`, fails when the file is out
@@ -183,5 +189,5 @@ and keeps the application's own settings on a fourth page.
 
 The reading, checking and writing, the CSV files of the closing days included,
 live in
-[`preview_support.py`](https://github.com/danielep71/K-SACCR/blob/release/1.3.5/desktop/preview/preview_support.py), which needs no
+[`preview_support.py`](https://github.com/danielep71/K-SACCR/blob/main/desktop/preview/preview_support.py), which needs no
 PySide6. `tools/test_desktop_preview.py` tests them.

@@ -1,5 +1,7 @@
 ### 🏦 [K-SACCR](Home)
 
+📦 [Release 1.3.5](https://github.com/danielep71/K-SACCR/releases/tag/v1.3.5) · 2026-12-08 · [what's new](Home)
+
 **⚖️ Regulation**
 
 - 📐 [SA-CCR Overview](SA-CCR-Overview)

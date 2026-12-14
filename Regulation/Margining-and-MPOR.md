@@ -18,9 +18,13 @@ This page gives both factors, every MPOR floor the engine applies, how
 remargining, disputes and large or illiquid netting sets change the MPOR, and
 where the engine's choice is a recorded decision.
 
-**Status at `v1.2.0`:** version 1.2.0, released on 2026-11-07
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)).
-The maturity factor and MPOR rules are unchanged from 1.0.2. New in 1.0.2: the 10-day floor of trade exposures to a CCP and the per-trade
+**Status at `v1.3.5`:** version 1.3.5, released on 2026-12-08
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.3.5)).
+The maturity factor and MPOR rules are unchanged from 1.0.2. From 1.3.0 the
+years of S, E, M and T follow a day count chosen on Params (`YearConvention`
+and `Calendar`, from 1.3.5 also `ACTUAL` and `WeekendMask`); the default,
+calendar days over 365, gives the same years as 1.2.0, and the floors and
+periods counted in business days still use `BusinessDaysPerYear` (250). New in 1.0.2: the 10-day floor of trade exposures to a CCP and the per-trade
 horizon where the CCP retains VM, the role `MULTI`, settled-to-market trades,
 and an INFO line on Checks for every client-clearing and CCP netting set.
 
@@ -36,11 +40,14 @@ $$
 
 M is the trade's remaining maturity in years, floored at 10 business days and
 capped at one year (CRE52.48–.49; CRR Art. 279c(1)(a)). In the workbook, M is
-the maturity date, or else the end date, or else the option expiry, in years of
-`DaysPerYear` (365) from the reporting date; the floor is `MinMaturityBD` (10)
+the maturity date, or else the end date, or else the option expiry, in years
+from the reporting date on the day count of Params: by default calendar days
+over a `YearConvention` of 365 (`DaysPerYear` 365 before 1.3.0); the floor is `MinMaturityBD` (10)
 over `BusinessDaysPerYear` (250). These are the default conventions used in
 the formulas and tables; 250 is a business-day conversion convention, not
-an exchange holiday calendar. The month examples below use M = 0.25, 0.5
+an exchange holiday calendar. From 1.3.0 a business-day calendar (`TARGET`,
+from 1.3.5 also `WEEKENDS`) with a `YearConvention` of 252 or 250 can be
+chosen instead ([Inputs](Inputs)); it does not change the floors. The month examples below use M = 0.25, 0.5
 and 0.75 exactly; actual input dates need not give those exact year fractions.
 
 **Choose M from the contractual obligations, not merely a fallback date.**
@@ -344,14 +351,14 @@ Every case except T11 is illustrative.
 
 ## 🧪 CRE99 Example 5
 
-The margined example adopted in the published validation catalogue (unchanged in v1.2.0): the trades of Examples 1 and 3 under a
+The margined example adopted in the published validation catalogue (unchanged in v1.3.5): the trades of Examples 1 and 3 under a
 margin agreement with **weekly** remargining, threshold 0, MTA 5, independent
 amount 150 and total collateral 200, of which 50 is VM (USD thousands,
 CRE99.80–.81). CRE99.83 gives MPOR = 9 + 5 = **14** business days, the
 engine's 10 + 5 − 1. With MF = 1.5 × sqrt(14 / 250) = 0.354965 for every trade,
 CRE99 prints an aggregate add-on of 1,401, a multiplier of 0.958 and an EAD of
 **1,879** (T12–T14). The cap does not bind: under CRR the same inputs give the
-same EAD (T15, illustrative). Details are on [Worked Examples](Worked-Examples).
+same EAD (T15, `independent` from 1.3.0: 1,879,212.63 USD by the R package SACCR). Details are on [Worked Examples](Worked-Examples).
 Use unrounded intermediate values to reproduce the calculation; published
 figures are rounded. CRE99.84 also directly presents the maturity-factor
 calculation. CRE99.98–.115 contains additional margined RC examples, so
@@ -363,14 +370,14 @@ Example 5 is not the only published example involving margin agreements.
 
 | Rule | Status |
 | --- | --- |
-| MPOR with remargining, F + N − 1 (CRE52.50) | Basel validated by T11; CRR validated by production reconciliation for daily remargining after 1.2.0 (#667), and exercised by the independent implementation for remargining every 1 and 5 business days (#100) |
-| Margined maturity factor (CRE52.52; CRR Art. 279c(1)(b)) | Basel exercised by T14; CRR validated by production reconciliation after 1.2.0 (#667) and exercised by the independent implementation (#100) |
-| Unmargined maturity factor (CRE52.48; CRR Art. 279c(1)(a)) | Basel exercised by T07; CRR validated by production reconciliation after 1.2.0 (#667) and exercised by the independent implementation (#100) |
-| Client-clearing floors, disputes, large or illiquid (CRE52.51; CRE54; CRR Art. 279c(1), 285(3)–(5)) | CRR client floor and 20-day floor of a netting set flagged large: validated by production reconciliation after 1.2.0 (#667). Otherwise not validated: illustrative `TEST_InputValidation` cases and the illustrative `illustrative-clearing-*-listed` cases |
+| MPOR with remargining, F + N − 1 (CRE52.50) | Basel validated by T11; CRR validated by production reconciliation for daily remargining from 1.3.0 (#667), and exercised by the independent implementation for remargining every 1 and 5 business days (#100) |
+| Margined maturity factor (CRE52.52; CRR Art. 279c(1)(b)) | Basel exercised by T14; CRR validated by production reconciliation from 1.3.0 (#667) and exercised by the independent implementation (#100) |
+| Unmargined maturity factor (CRE52.48; CRR Art. 279c(1)(a)) | Basel exercised by T07; CRR validated by production reconciliation from 1.3.0 (#667) and exercised by the independent implementation (#100) |
+| Client-clearing floors, disputes, large or illiquid (CRE52.51; CRE54; CRR Art. 279c(1), 285(3)–(5)) | CRR client floor and 20-day floor of a netting set flagged large: validated by production reconciliation from 1.3.0 (#667). Otherwise not validated: illustrative `TEST_InputValidation` cases and the illustrative `illustrative-clearing-*-listed` cases |
 | CCP floor and retained-VM horizon (CRE54.8(2)–(3); CRR Art. 304(3)(b), (d)) | Not validated: no published case; illustrative `illustrative-ccp-*` cases and `netting-set-ccp-*` cases, values from `tests/derivations/ccp_trade_exposure.py` |
 | Settled-to-market remaining maturity (CRE52.37(5); CRR Art. 279c(2)) | Not validated: illustrative `illustrative-settled-to-market-*` cases, values from `tests/derivations/settled_to_market.py` |
 
-The statuses describe checks actually adopted by the v1.2.0 catalogue, not
+The statuses describe checks actually adopted by the v1.3.5 catalogue, not
 the availability of published reference calculations. In particular,
 CRE99.84 supplies a margined maturity-factor reference; adding a dedicated
 expected MF and source locator to a passing test would be needed to promote

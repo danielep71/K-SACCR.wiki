@@ -16,11 +16,16 @@ calculates, what the first release covers and leaves out, how a run is
 classified against the regulatory parameter set, what counts as validation, and
 what remains the user's responsibility.
 
-**Status at `v1.2.0`:** version 1.2.0 was released on 2026-11-07
-([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.2.0)).
-It adds the K-SACCR Ribbon tab, a Home sheet and a **Restore parameters**
-command, corrects two points of the input contract (the NettingSets
-clearing-role header and zero notionals), and leaves the SA-CCR calculation
+**Status at `v1.3.5`:** version 1.3.5 was released on 2026-12-08
+([GitHub Release](https://github.com/danielep71/K-SACCR/releases/tag/v1.3.5)).
+It adds the COREP C 34 sheets, a Counterparties input sheet, the `ACTUAL`
+year, the `NONE` and `WEEKENDS` calendars and a weekend mask; the SA-CCR rules
+are those of 1.3.0. Release 1.3.0 changed one rule, each regime's own credit
+scale (#659), added a choice of day count and calendar, and from it the FX
+rates are quoted as units of the currency per one unit of the reporting
+currency. Release 1.2.0 added the K-SACCR Ribbon tab, a Home sheet and a **Restore parameters**
+command, corrected two points of the input contract (the NettingSets
+clearing-role header and zero notionals), and left the SA-CCR calculation
 as in 1.0.2, as 1.1.0 did with its CSV import and workbook protection. Release 1.0.2 implemented the clearing
 work specified in the
 [clearing coverage and accepted decisions](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/CLEARING_COVERAGE.md#decisions):
@@ -29,7 +34,7 @@ rejection of declared multi-level client structures, and an INFO line on
 Checks for every client-clearing and CCP netting set. Implemented does not
 mean validated: these rules are tested on illustrative values only.
 Statements on later milestones were checked against the README roadmap at
-`v1.2.0`; linked milestones may change.
+`v1.3.5`; linked milestones may change.
 
 ---
 
@@ -69,10 +74,10 @@ The settled positions, from the methodology's
 | Sources | `CRR` uses the consolidated CRR of 26.06.2026 (version 021.001), Delegated Regulation (EU) 2021/931 as amended by (EU) 2025/855, and the interpretative EBA Q&A 2023_6962. `BCBS` uses CRE52 effective 1 January 2023, last updated 5 June 2020; CRE54 supplies the client-clearing and CCP rules, and CRE50 the definition of a QCCP. Articles 4(1)(88)–(91) and 300–311 of the consolidated CRR (`CRR-CCP`) cover exposures to CCPs. See [Regulatory Sources](Regulatory-Sources) for the registered extracts and their limits | [#33](https://github.com/danielep71/K-SACCR/issues/33) |
 | Scope | Supported parts of full SA-CCR only. Declared unsupported structures are rejected where an input and check exist; unsupported characteristics not represented by the input model cannot reliably be detected | #33 |
 | Margined netting sets | In scope, with VM, NICA, threshold, MTA and MPOR as inputs | #33 |
-| Day count | Default: S, E, M and T in years of 365 calendar days (`DaysPerYear`); floors and MPOR converted using 250 business days a year (`BusinessDaysPerYear`); no holiday calendars. These are implementation conventions, not universal regulatory mandates for every contract | #33 |
-| Currency | Amounts are converted into the reporting currency with the FX table on Params, whose rates the user supplies | #33 |
+| Day count | Default: S, E, M and T in years of 365 calendar days; from 1.3.0 the denominator is `YearConvention` (366, 365, 364, 360, 252 or 250, from 1.3.5 also `ACTUAL`, ACT/ACT ISDA) and the days are counted on a `Calendar` (`TABLE`, `TARGET`, `TARGET+TABLE`, from 1.3.5 also `NONE`, `WEEKENDS` and `WEEKENDS+TABLE`, with a `WeekendMask`); before 1.3.0 `DaysPerYear` and no holiday calendar. Floors and MPOR are converted using 250 business days a year (`BusinessDaysPerYear`). These are implementation conventions, not universal regulatory mandates for every contract | #33 |
+| Currency | Amounts are converted into the reporting currency with the FX table on Params, whose rates the user supplies, or, from 1.3.0, downloads with **Download prices**; from 1.3.0 a rate is the units of the currency per 1 unit of the reporting currency and the amount is divided by it (#725) | #33 |
 | Test cases | VBA generated from the JSON test files by a checked tool; cases run through the input sheets | [#44](https://github.com/danielep71/K-SACCR/issues/44) |
-| Evidence | v1.2.0, like 1.0.0 to 1.1.0, validates rules only with the `published` values of CRE99; no `independent` values, which can come only from an external implementation registered as a source; no independent review is required | #44, #410 |
+| Evidence | v1.2.0, like 1.0.0 to 1.1.0, validates rules only with the `published` values of CRE99; no `independent` values, which can come only from an external implementation registered as a source; no independent review is required. Since v1.3.0 the production reconciliation of #667 and the `independent` values of the R package SACCR (#100) validate the CRR rules they cover | #44, #410, #100, #667 |
 | Interest-rate aggregation | Basel: formula with offsets or sum of absolute bucket values (`IRBucketOffset`); CRR: formula with offsets only | #33 |
 | Specific treatments | Climatic conditions 18%; no unrated credit sub-class; one other-risks hedging set per identical primary risk driver; inflation as interest rate (`EUR-INFL`); optional reductions for sold options and sold protection not applied | #33 |
 | Cap and one-way agreements | Cap with C = NICA in both regimes; VM held on an unmargined set rejected; VM posted on an unmargined set kept in C under Basel, rejected under CRR | [#39](https://github.com/danielep71/K-SACCR/issues/39) |
@@ -86,7 +91,7 @@ The settled positions, from the methodology's
 
 ## 🗂️ First-release scope
 
-What v1.2.0 calculates, in summary. The full
+What v1.3.5 calculates, in summary. The full
 [support matrix](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#support-matrix)
 says how each item is entered.
 
@@ -99,7 +104,7 @@ says how each item is entered.
 | Netting sets | Unmargined and margined; VM, NICA, threshold, MTA; MPOR floors, remargining, disputes, large or illiquid sets, client clearing role; the cap |
 | Clearing (from 1.0.2) | A clearing member's trade exposures to a CCP (role `CCP`), with QCCP status and retained VM; the risk-weight rule stated, not applied |
 | Settlement (from 1.0.2) | Settled-to-market trades in unmargined netting sets, with their next reset date |
-| Credit factors | Ratings `AAA`–`CCC` (Basel), credit quality steps `CQS1`–`CQS6` (CRR), quoted IG and SG indices |
+| Credit factors | Ratings `AAA`–`CCC` (Basel only), credit quality steps `CQS1`–`CQS6` (CRR only, from 1.3.0, #659), quoted IG and SG indices |
 | Run control | `REGULATORY` or `WHAT-IF` classification; statuses `VALID`, `INVALID`, `INCOMPLETE`, `NO TRADES` |
 
 ### 🚫 Out of scope, with the later milestones
@@ -113,7 +118,7 @@ entered as ordinary option legs may escape that distinction. The
 [milestones](https://github.com/danielep71/K-SACCR/milestones) hold the
 current schedule.
 
-| Item | Treatment in v1.2.0 | Planned in |
+| Item | Treatment in v1.3.5 | Planned in |
 | --- | --- | --- |
 | Digital options | No digital instrument; option legs are an ordinary combination (neither the CRR payoff-sized collar nor the Basel cap of the effective notional is applied) | [#120](https://github.com/danielep71/K-SACCR/issues/120), v1.4.0 |
 | Simplified SA-CCR (CRR Art. 281) | Cannot be entered | [#107](https://github.com/danielep71/K-SACCR/issues/107), v1.5.0 |
@@ -201,7 +206,7 @@ Changing a locked value needs a deliberate maintenance unlock of Params
 ([workbook protection](https://github.com/danielep71/K-SACCR/blob/main/docs/workbook/WORKBOOK_PROTECTION.md)),
 and a run on the changed value is `WHAT-IF`. From 1.2.0 **Restore
 parameters** on the K-SACCR tab writes this set back to Params, with
-`DaysPerYear` 365 and `IRBucketOffset` TRUE, without an unlock; it leaves the
+`DaysPerYear` 365 (from 1.3.0 `DaycountConvention` `ACTUAL`) and `IRBucketOffset` TRUE, without an unlock; it leaves the
 alpha overrides as they are
 ([Inputs › Restore parameters](Inputs#restore-parameters-from-120)).
 
@@ -214,7 +219,8 @@ difference is a warning beginning "What-if:" on Checks.
 
 | Parameter | Why it is not compared | What still applies |
 | --- | --- | --- |
-| `DaysPerYear` | A day-count convention, any value from 360 to 366. CRE99 Example 3 needs 360 to enter its printed 9 months as exactly 0.75 years | The default is 365 (day-count convention) |
+| `DaycountConvention` (from 1.3.0; `DaysPerYear` before) | The numerator of the day count, `ACTUAL`, a convention | Locked; `ACTUAL` is the only value |
+| `YearConvention`, `Calendar`, `WeekendMask` (from 1.3.0, the mask from 1.3.5) | Run settings, like the reporting date. CRE99 Example 3 needs a `YearConvention` of 360 to enter its printed 9 months as exactly 0.75 years | The default is 365 calendar days with an empty table of closing days; the run records the day count, and results on two day counts are different results |
 | `IRBucketOffset` | The bank's option under CRE52.57(5) | `FALSE` is valid only under Basel: a `CRR` netting set with interest-rate trades is then `INVALID` and its EAD withheld |
 
 The reporting currency's FX rate must be 1, or the run stops; it is a condition
@@ -232,7 +238,7 @@ lists each difference, so the result can be read as a sensitivity.
 
 ## ✅ Validation boundary
 
-Release 1.2.0, like 1.0.0 to 1.1.0, validates rules only with values
+Release 1.2.0, like 1.0.0 to 1.1.0, validated rules only with values
 printed in a registered source, and the only such values are the Basel worked
 examples of CRE99, tests **T01–T14**. There are no `independent` values: from
 1.0.2 they can come only from an external implementation registered as a
@@ -242,15 +248,15 @@ CRR rules are not numerically validated under this evidence policy** in
 v1.2.0. The client-clearing, CCP and settled-to-market rules are implemented
 and tested on illustrative values in both regimes, from the derivations in
 `tests/derivations/`. Excluded rules remain not
-implemented; the statement does not claim complete CRR coverage. After 1.2.0,
-on the active release branch, the CRR rules a real bank portfolio exercises are
-validated by a production reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667); [Validation Approach](Validation-Approach#-production-reconciliation-after-120)),
-and the CRR rules that the outputs of six synthetic cases name by an
-independent implementation, the R package SACCR ([#100](https://github.com/danielep71/K-SACCR/issues/100); [Validation Approach](Validation-Approach#-independent-implementation-after-120)).
+implemented; the statement does not claim complete CRR coverage. From 1.3.0,
+the CRR rules a real bank portfolio exercises are
+validated by a production reconciliation ([#667](https://github.com/danielep71/K-SACCR/issues/667); [Validation Approach](Validation-Approach#-production-reconciliation-from-130)),
+and the CRR rules that the outputs of eight synthetic cases (and six catalogue
+values) name by an independent implementation, the R package SACCR ([#100](https://github.com/danielep71/K-SACCR/issues/100); [Validation Approach](Validation-Approach#-independent-implementation-from-130)).
 
 The [traceability table](https://github.com/danielep71/K-SACCR/blob/main/docs/methodology/README.md#traceability)
 uses four statuses at 1.2.0, and a fifth after it: **validated** (a published output of the rule passes in that
-regime; after 1.2.0 also an `independent` one, "validated by an independent implementation", #100), **validated by production reconciliation** (after 1.2.0, #667), **exercised** (no published or independent output names the rule, but such a
+regime; from 1.3.0 also an `independent` one, "validated by an independent implementation", #100), **validated by production reconciliation** (from 1.3.0, #667), **exercised** (no published or independent output names the rule, but such a
 value that passes depends on it), **not validated** (implemented; any cases are
 illustrative) and **not implemented**.
 
@@ -259,7 +265,7 @@ illustrative) and **not implemented**.
 | Validated | EAD and alpha (CRE52.1); unmargined RC (CRE52.10, T08); multiplier (CRE52.23, T05, T13); aggregate add-on (CRE52.25, T09, T12); supervisory duration and adjusted notional (CRE52.34, T01); option delta (CRE52.40, T02); MPOR with remargining (CRE52.50, T11); interest-rate formula with offsets (CRE52.57, T03) |
 | Exercised | Margined RC (CRE52.18); PFE (CRE52.20); unmargined and margined maturity factor (CRE52.48–.49, .52); credit (CRE52.60–.64); commodity (CRE52.69–.70); the CRE52.72 factors used by the examples |
 | Not validated | The cap (no published example makes it bind); sum of absolute bucket values; CDO delta; basis and volatility transactions; FX; equity; MPOR exceptions (disputes, large or illiquid) and the client-clearing floors; the CCP floor and retained-VM horizon (CRE54.8); the remaining maturity of settled-to-market trades (CRE52.37) |
-| **CRR** | At 1.2.0: implemented rules not validated, including the lambda shift, climatic conditions and other risks. After 1.2.0, validated by production reconciliation (#667): EAD and alpha, RC, multiplier, PFE, aggregate add-on, supervisory duration, option delta and the lambda shift of interest-rate options, maturity factors and MPOR (daily remargining, client clearing, the 20-day floor), interest-rate, FX and equity aggregation and their factors. Also after 1.2.0, validated by an independent implementation, the R package SACCR (#100): EAD and alpha, unmargined and margined RC (with threshold, MTA and NICA), multiplier, PFE, aggregate add-on, and the interest-rate, FX, credit, equity, commodity (positions of one sign in a hedging set) and other-risks add-ons; it exercises supervisory duration, option delta, maturity factors, MPOR and the factors. Still not validated: the cap, the offset of opposite commodity positions, the climatic hedging set, CDO, basis, volatility, settled-to-market, the CCP floor and disputes. Exclusions remain not implemented |
+| **CRR** | At 1.2.0: implemented rules not validated, including the lambda shift, climatic conditions and other risks. From 1.3.0, validated by production reconciliation (#667): EAD and alpha, RC, multiplier, PFE, aggregate add-on, supervisory duration, option delta and the lambda shift of interest-rate options, maturity factors and MPOR (daily remargining, client clearing, the 20-day floor), interest-rate, FX and equity aggregation and their factors. Also from 1.3.0, validated by an independent implementation, the R package SACCR (#100): EAD and alpha, unmargined and margined RC (with threshold, MTA and NICA), multiplier, PFE, aggregate add-on, and the interest-rate, FX, credit, equity, commodity (positions of one sign in a hedging set) and other-risks add-ons; it exercises supervisory duration, option delta, maturity factors, MPOR and the factors. Still not validated: the cap, the offset of opposite commodity positions, the climatic hedging set, CDO, basis, volatility, settled-to-market, the CCP floor and disputes. Exclusions remain not implemented |
 
 Illustrative cases never count toward validation. Engine behaviour that is not
 a regulatory figure, such as a status, is tested too, but validates no rule.
