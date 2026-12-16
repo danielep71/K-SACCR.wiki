@@ -133,3 +133,4 @@ calculates SA-CCR itself.
 | [CHANGELOG.md](https://github.com/danielep71/K-SACCR/blob/main/CHANGELOG.md) | What each release delivers |
 | [Release 1.3.5](https://github.com/danielep71/K-SACCR/releases/tag/v1.3.5) | The production workbook, the user manual PDF, `SHA256SUMS.txt` and the Sigstore signatures |
 | [Issues](https://github.com/danielep71/K-SACCR/issues) | Open work by milestone |
+
