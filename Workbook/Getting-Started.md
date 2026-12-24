@@ -143,6 +143,28 @@ netting set `VALID`.
   took 1.79 s with the used range inflated to row 105,005, against 0.33 s):
   delete stray rows, not just their contents, and save.
 
+**Whole steps at bank scale** (phase benchmark of #917, `release/1.3.6`, not
+released yet). On 2026-12-24 the `benchmark` mode of the Excel quick check
+timed every step a user takes on the pseudo-real portfolio and on ladders cut
+from it, each in its own 64-bit Excel (Intel Core i7-1165G7, 16 GB), after
+#1054 shortened the end of a run:
+
+| Legs | Run SA-CCR | Validate inputs | Record run | Export report (.xlsx) | Peak memory |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 3.1 s | 1.2 s | 0.4 s | 6.2 s | 576 MB |
+| 10,000 | 9.1 s | 2.3 s | 1.9 s | 26.2 s | 690 MB |
+| 18,159 (pseudo-real) | 17.8 s | 3.4 s | 4.4 s | 66.8 s | 1,068 MB |
+| 50,000 | 44.6 s | 7.5 s | 12.0 s | 158.8 s | 2,056 MB |
+| 100,000 | 90.6 s | 12.1 s | 25.4 s | 328.8 s | 3,568 MB |
+
+Run SA-CCR here is the whole command (calculation, reconciliations,
+Dashboard, Reports, Limits, COREP and status cells), not only the engine; it
+took 160.3 s at 100,000 legs before #1054. Against the threshold of 60 s,
+Run SA-CCR exceeds it at 100,000 legs and the `.xlsx` report from the
+pseudo-real portfolio (#1055). Records:
+[2026-12-24](https://github.com/danielep71/K-SACCR/blob/release/1.3.6/docs/excel-runs/2026-12-24-benchmark-46a301a.md),
+[2026-12-23](https://github.com/danielep71/K-SACCR/blob/release/1.3.6/docs/excel-runs/2026-12-23-benchmark-6c87a54.md).
+
 Details: [INSTALLATION.md › Portfolio size](https://github.com/danielep71/K-SACCR/blob/main/INSTALLATION.md#portfolio-size).
 
 ---

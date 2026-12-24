@@ -166,6 +166,15 @@ counts are those of **64-bit Excel**.
 
 Up to 1.2.0 there were ten suites, 460 cases and 1,921 checks.
 
+**On `release/1.3.6`** (not released yet; counts of 2026-12-24, from the
+repository README): **sixteen suites, 665 cases and 3,173 checks**. 1.3.6 adds
+`TEST_ReportViews` (the Reports sheet: Overview, Counterparty type, Top 10,
+Limits and Netting set views, 23 cases, 150 checks) and grows `TEST_MainState`
+(53 cases, 839 checks), `TEST_InputValidation` (221, 421), `TEST_Reconcile`
+(29, 335), `TEST_CsvReader` (174, 486), `TEST_Dashboard` (6, 70),
+`TEST_Corep` (10, 30) and `TEST_Buttons` (11, 32); the other suites keep the
+counts above.
+
 On 32-bit Excel `TEST_Formulas` skips two `LongLong` checks (147). Suites 4–7
 need `TEST_CaseRunner`; suites 2–8 and 10 run the real engine or write to
 sheets, so **use a development workbook**. `TEST_CsvReader` touches no sheet.

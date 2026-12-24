@@ -29,7 +29,9 @@ trade exposures to a CCP. It is a workbook with reviewable VBA source: no add-in
 no installer, and no real portfolio data in the repository. A synthetic
 portfolio of **500,000 trade legs** in 1,000 netting sets calculates in
 **under two minutes** on the supported 64-bit Excel host
-([portfolio size](Getting-Started#-portfolio-size)).
+([portfolio size](Getting-Started#-portfolio-size)); on `release/1.3.6` the
+whole **Run SA-CCR** takes 17.8 s on the pseudo-real portfolio (18,159 legs)
+and 90.6 s at 100,000 legs.
 
 **Status: version 1.3.5 released on 2026-12-08** (tag `v1.3.5`), after 1.3.0
 on 2026-11-28, 1.2.0 on 2026-11-07, 1.1.0 on 2026-11-05, 1.0.2 on 2026-10-23,

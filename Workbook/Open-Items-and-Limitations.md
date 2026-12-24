@@ -245,9 +245,11 @@ support matrix:
   calculated in about 114 seconds on a 64-bit test machine. The drop-down
   lists and input validation cover NettingSets rows 5 to 10,004 and Trades
   rows 5 to 100,004, and a used range far below the data slows every run
-  ([portfolio size](Getting-Started#-portfolio-size)). The time of the
-  reconciliations, the Dashboard and the report on large portfolios has not
-  been measured.
+  ([portfolio size](Getting-Started#-portfolio-size)). On `release/1.3.6`
+  the phase benchmark (#917) times the whole steps: on 2026-12-24 **Run
+  SA-CCR**, reconciliations, Dashboard, Reports and COREP included, took
+  17.8 s on the pseudo-real portfolio and 90.6 s at 100,000 legs, and the
+  `.xlsx` report 66.8 s and 328.8 s (#1055).
 
 ### Not calculated
 
