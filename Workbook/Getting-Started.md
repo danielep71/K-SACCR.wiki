@@ -151,17 +151,19 @@ from it, each in its own 64-bit Excel (Intel Core i7-1165G7, 16 GB), after
 
 | Legs | Run SA-CCR | Validate inputs | Record run | Export report (.xlsx) | Peak memory |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1,000 | 3.1 s | 1.2 s | 0.4 s | 6.2 s | 576 MB |
-| 10,000 | 9.1 s | 2.3 s | 1.9 s | 26.2 s | 690 MB |
-| 18,159 (pseudo-real) | 17.8 s | 3.4 s | 4.4 s | 66.8 s | 1,068 MB |
-| 50,000 | 44.6 s | 7.5 s | 12.0 s | 158.8 s | 2,056 MB |
-| 100,000 | 90.6 s | 12.1 s | 25.4 s | 328.8 s | 3,568 MB |
+| 1,000 | 3.1 s | 1.2 s | 0.4 s | 2.4 s | 576 MB |
+| 10,000 | 9.1 s | 2.3 s | 1.9 s | 5.0 s | 690 MB |
+| 18,159 (pseudo-real) | 17.8 s | 3.4 s | 4.4 s | 9.8 s | 1,068 MB |
+| 50,000 | 44.6 s | 7.5 s | 12.0 s | 22.2 s | 2,056 MB |
+| 100,000 | 90.6 s | 12.1 s | 25.4 s | 47.5 s | 3,568 MB |
 
 Run SA-CCR here is the whole command (calculation, reconciliations,
 Dashboard, Reports, Limits, COREP and status cells), not only the engine; it
-took 160.3 s at 100,000 legs before #1054. Against the threshold of 60 s,
-Run SA-CCR exceeds it at 100,000 legs and the `.xlsx` report from the
-pseudo-real portfolio (#1055). Records:
+took 160.3 s at 100,000 legs before #1054. The `.xlsx` report column is the
+run of 2026-12-25, after #1055 (66.8 s on the pseudo-real portfolio and
+328.8 s at 100,000 legs before). Against the threshold of 60 s, only Run
+SA-CCR exceeds it, at 100,000 legs. Records:
+[2026-12-25](https://github.com/danielep71/K-SACCR/blob/release/1.3.6/docs/excel-runs/2026-12-25-benchmark-d6f5e99.md),
 [2026-12-24](https://github.com/danielep71/K-SACCR/blob/release/1.3.6/docs/excel-runs/2026-12-24-benchmark-46a301a.md),
 [2026-12-23](https://github.com/danielep71/K-SACCR/blob/release/1.3.6/docs/excel-runs/2026-12-23-benchmark-6c87a54.md).
 

@@ -248,8 +248,8 @@ support matrix:
   ([portfolio size](Getting-Started#-portfolio-size)). On `release/1.3.6`
   the phase benchmark (#917) times the whole steps: on 2026-12-24 **Run
   SA-CCR**, reconciliations, Dashboard, Reports and COREP included, took
-  17.8 s on the pseudo-real portfolio and 90.6 s at 100,000 legs, and the
-  `.xlsx` report 66.8 s and 328.8 s (#1055).
+  17.8 s on the pseudo-real portfolio and 90.6 s at 100,000 legs; on
+  2026-12-25 the `.xlsx` report took 9.8 s and 47.5 s (#1055).
 
 ### Not calculated
 
